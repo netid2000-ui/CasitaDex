@@ -1,0 +1,77 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Please assess the attached exact source and prior owner decisions. Which objections withdraw or remain, and what must still be tested? Be concise. No paid usage. Give Qwen equal standing for credible evidence, not model-size ranking.
+
+just now
+
+
+
+Claude responded: Disposition after the source and owner history
+Withdrawing the Home time-zone hypothesis and re-checking the interface evidence
+
+Withdrawing the Home time-zone hypothesis and re-checking the interface evidence
+Disposition after the source and owner history
+
+I can’t open the repo, so I take the quoted files, lines and commits as supplied. I did not run anything. One correction first: I said I weighted Qwen lowest because of its model size, and I withdraw that. Each claim stands or falls on its evidence.
+
+Withdrawn
+Plus/backup contradiction. The policy is consistent: restore is free at 20 or fewer, and full backup needs Plus (plus-access.ts, plus-feature-gate.ts). The Figma frame omits the marker that the build conditionally shows (eng-screens.tsx 477–480). That is a Figma-versus-build reconciliation task, not a product conflict.
+Photo cap as a Plus conflict. plus.tsx doesn’t claim unlimited photos per memory, and the 5-photo limit is code-backed. A copy question remains (see below).
+Olive branch. The Home botanical art is owner-approved, and the Photos olive branch was removed.
+Date + weekday. The year may remain.
+Recently deleted and Archived in two places. You asked for recovery from Find, so both paths stay.
+Removing the Material chooser. You requested Subtle / Enhanced / Expressive. I drop the removal idea.
+Strictly increasing More items by tier. The adaptive profile varies by event kind, so strict growth isn’t the right test.
+The “date bug” hypothesis. The disposition file explains the 11:06 PM event with an Asia/Bangkok zone. My suspected bug was wrong.
+Qwen’s “dietary unlabeled” and “required vs optional absent.” Both are contradicted by EC-add-guest and GuestsScreen.tsx 287–295. Qwen’s 48×84 claim is unsupported, because frame bounds measure text geometry, not hit target.
+Remain (my observations, plus claims from both peers)
+CD iOS “could not be loaded” banner (ChatGPT’s CD-UX-01, which I missed).
+Observed: it appears on iOS and not on Android.
+Source claim: one message covers both a load failure and a QA-seed failure.
+Still unknown: the cause. Treat it as a P0 for investigation, not as data loss.
+Search affordance: Figma shows a bordered CTA, native shows a quiet row. Both peers’ readings agree with mine.
+Reminders: stacked status cards and duplicated copy (CD-reminders-large, CD-reminders-warning-dark).
+Add Memory field order: Qwen, ChatGPT and I agree on form density. Qwen supplied no evidence beyond that.
+EC Home: the duplicate “Event details” row plus “View event details ›” button, and the large review card pushing the next action down. A persistent one-line row versus the large card is an owner tradeoff.
+EC Add guest length and Guest details with two dark filled actions.
+EC back-control styles in Figma: boxed, plain-link and the double-chevron “Back to More ›”. Native is unverified.
+“Keep private copy: No” styled as a button.
+What “Collaboration” opens, under local-first. The supplied source doesn’t address it, so this is a question, not a finding.
+Event time zone on native Home. Both captures show “November 28, 2026 · 11:06 PM” with no zone, while the Figma guest preview shows “5:00 PM CST”. That makes the apparent date mismatch a UI clarity issue even though the logic is explained.
+Material contrast: 624 opaque checks (minimum 4.522:1) are real evidence against Qwen’s unmeasured dark-mode and tint claims. They exclude blur, photos and Liquid Glass. Qwen’s claim stays unproven but also isn’t refuted for those cases.
+Owner decisions still material
+Whether Plus copy should state the 5-photo-per-memory cap, since your constraint says “unlimited memories/photos”.
+Whether the review prompt shows a compact row or the larger card.
+Whether to show the event time zone on Home when it differs from the device’s.
+Tests still needed
+CD iOS banner: relaunch and read existing records without cleanup, then separate seed failure from store failure in logs.
+Plus gating: on a build with Plus enabled, at 19/20/21 memories, check restore, full backup and the text report. Then try a 6th photo on free and Plus.
+Hit targets: with Accessibility Scanner and Accessibility Inspector, measure search, Settings, filter, Add and chevron regions.
+Large text: check 200% on Reminders, Add Memory, Add Guest and Home, with Reduce Transparency and Increase Contrast on iOS.
+Material and photos: test photo headers and blur in every palette, light and dark.
+EC routing: compare the two Event details routes, and run system back and iOS edge-swipe from every screen.
+EC modules: check More for birthday, gathering and wedding at each guest-count boundary (10/11, 30/31, 100/101).
+Time zones: run clock, DST and zone crossings, plus the review prompt’s persistence across relaunch.
+Guest copy leakage: share a guest copy and confirm no host notes, dietary or contact details appear.
+Zoom/return and reminder-save return: these are still untested.
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

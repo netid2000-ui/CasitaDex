@@ -1,0 +1,213 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Independent UI/UX review: CasitaDex and Event Command
+Prioritizing the cross-platform fixes and the Plus and backup changes
+
+Prioritizing the cross-platform fixes and the Plus and backup changes
+Independent UI/UX review: CasitaDex and Event Command
+Scope and limits
+Inspected: five contact sheets, 29 Figma frames and 4 native captures (CD Android and iOS, EC Android and iOS). All text is read from the sheets.
+Not done: I ran no interaction tests. I cannot see animation, zoom/return, scrolling, focus order, VoiceOver/TalkBack, or any populated native state. Native CD shows only an empty/error state, and native EC shows only a QA fixture.
+Contrast: I measured none. The sheets are downscaled, so every contrast or size concern below is a hypothesis with a test.
+Research limits:
+Apple material came through search excerpts of HIG and WWDC pages, not full-page reads.
+Android’s 48dp target and contrast figures came from third-party summaries. I did not retrieve a primary m3.material.io or Android accessibility page.
+Competitor sources are marketing, help and App Store pages, not usability studies.
+No paid services were used.
+I don’t know which frames are accepted versus REVIEW, so I treat all as proposals.
+What the research supports
+Apple tab bars: Liquid Glass is meant as a functional layer for navigation that floats above content. It forms a distinct functional layer for controls and navigation, like tab bars and sidebars, floating above the content layer. Apple advises removing custom bar backgrounds so the system decides the appearance, and using Liquid Glass sparingly on custom controls. HIG also says tab labels shouldn’t share a similar color with content-layer backgrounds. developer.apple.com
+ +2
+
+Contrast fallback: Liquid Glass adapts to Reduce Transparency, Increase Contrast and Reduce Motion, and native components get Dynamic Type and these behaviors for free. That comes from an Apple developer-forum summary. Custom-drawn bars need these handled by hand. apple
+
+Legibility risk: Critics reported transparency hurting readability, and Apple raised opacity on chrome in later betas. This is Wikipedia, so treat it as secondary. Wikipedia
+
+Larger text: A HIG mirror says to support enlarging text by at least 200 percent, with a default iOS control size of 44×44 pt. Apple warns that developers often skip testing the largest sizes, causing truncation and overlap. unpkg
+
+apple
+
+Material 3 Expressive: Google’s own page says expressive design is especially preferred by ages 18–24 and highlights personalization. Summaries of the guidance say to use expressive tactics selectively at hero moments, with 4.5:1 text contrast and 48×48dp targets. I could not verify that second source against Google’s primary pages. android
+
+skills
+
+Competitors:
+Partiful centers on link-based RSVPs that guests can answer without the app, plus date polling and payment links. It lets hosts change guests’ RSVPs manually without notifying them. apple
+
+partiful
+
+WhatsApp events hide the host’s number from strangers and hide the address until RSVP. Engadget
+
+Sortly sells custom folders, item photos and offline access. sortly
+
+Nest Egg is on-device and offers no subscription or ads, categories and locations, and up to ten photos per item. Its paid app lists $6.99 with small add-on purchases. apple
+
+apple
+
+CasitaDex
+P0
+
+1. Constraint conflicts visible in the frames (observed)
+
+Plus vs backup: The Plus frame says free users can restore a backup within the limit. Plus is described as adding full backups and restore without the count limit. The Settings > Backup & restore frame shows “Save full backup (with draft and photos)” with no Plus marker. Either backup is free, which contradicts your Plus definition, or gating is missing from the frame.
+Photo cap: Add Memory shows “Photos · 0/5”. The Plus copy never mentions a photo cap.
+Olive branch: The home illustration has leafy sprigs beside the house and on a tile. I can’t tell whether you’d call that an olive branch. Confirm or swap it.
+Date format: The date line includes the year (“Thursday, Nov 19, 2026”). Decide if that matches your “date+weekday only.”
+Test: Trace every Plus-gated action on a free build at 19, 20 and 21 memories. Each must show a consistent gate and message.
+
+2. Search affordance diverges from Figma (observed)
+
+Figma Home has a bordered “Search Memories ›” box in light and dark. Both native captures show small unboxed text. Search is the app’s core verb, and on native it reads like a caption.
+Use a real search field, with a magnifier, that is at least 44pt (iOS) / 48dp (Android) tall.
+Test: At 200% text, find the control without reading. Accessibility Scanner on Android and Accessibility Inspector on iOS must report no target-size warnings.
+
+3. Reminders screen leaks implementation language (observed)
+
+The frames stack up to four notice boxes (“Check device alerts”, “Reminder update”, “Needs attention”, “Alert warning”) before the Upcoming list.
+“Device settings may affect delivery” appears twice in one frame, and so does “Alerts queued for 2 of 2 eligible reminders”.
+“Coverage is finite” is jargon. I suspect it reflects an OS cap on scheduled local notifications. That is from my own knowledge, not this research.
+The large-text frame clips a sentence at the top (“renew them, device settings may affect delivery.”).
+Keep the honesty, show at most one banner, and put the list first. For example: “Reminders are saved on this phone. Open the app every so often to keep them going.”
+Test: Revoke notification permission, then add a reminder. At the largest text size, the first reminder row must be visible without scrolling and no text may clip.
+P1
+
+4. Add Memory form order (observed + hypothesis)
+
+Observed: eight fields appear above the fold, with Space, Categories and Location before Description.
+This is not “inline add” as I understand your constraint. Make Title (required) and Description the first things shown, then Photos, then a “More details” group for the chooser rows.
+Contradicting evidence: Sortly and Nest Egg treat folders, categories and locations as the retrieval backbone. Collapsing them could hurt findability. Pre-fill the last-used Space to offset that.
+Test: Time a memory with a title and one photo, from Home to saved. Check that alphabetical choosers show Create New at the top. Test a Create New round trip that doesn’t lose typed text.
+
+5. Find: filters take a third of the screen (observed)
+
+The grey filter panel occupies roughly a third of the screen for one result. Collapse it to a single “Filters” button with a count badge.
+Recently deleted appears both as a Find tab and under Settings. Choose one entry point.
+
+6. Plus screen looks like a wireframe (observed)
+
+Every element is an outlined box, and “Plus purchases unavailable” looks like a tappable button.
+Give it one clear primary action, a quiet Restore link, and no disabled-looking pill.
+Show a count (“14 of 20”) only in Settings or at roughly 80% of the cap. Keep it off Home.
+Pricing evidence against you: the Nest Egg listing shows a much lower paid price. The App Store framing may be a bigger risk than the UI.
+
+7. Backup & restore has too many near-duplicates (observed)
+
+There are seven rows plus a dense warning paragraph. “Review limited text backup (photos excluded)” and “Save text report (no photos; not a backup)” are nearly the same idea.
+Show Back up and Restore as the two primary actions, and move text exports under an Advanced row. Keep the honest line that a local copy isn’t a separate copy.
+
+8. Memory details order (observed)
+
+The detail frame is strong. But “Set Reminder” sits half cut off at the bottom, and the reminder workflow is one of your core constraints.
+Space and Category read as plain labels with no chevron, so they don’t look tappable. Pair View All Photos and Add Photo with Set Reminder in one action row.
+Test: Photo zoom/return and reminder save returning to the same memory are not verifiable from stills. Test pinch-zoom, double-tap, back and rotate. After saving a reminder, you must land on that memory with scroll position kept.
+P2
+Home, populated: I only saw the empty state. Once memories exist, show recent memories or the next reminder. Keep the illustration for empty states only.
+Photos tab: “Resume unfinished photo memory” and “Add Photo Memory” are stacked dark buttons. Make Resume a dismissible banner. Test whether Compact is needed.
+Dark mode: Dark frames exist only for Home and Reminders. Add dark versions of Add Memory, Details, Plus and Backup.
+Serif legibility (hypothesis): If the display serif is thin at row-title sizes, HIG says to go larger for thin custom fonts. Test at the largest text size in both modes.
+Header targets (hypothesis): “Settings ›” looks small. Test target size.
+Keep
+
+The Settings grouping, the Memory details hero and large-type “20 × 25 × 1”, the Photos grid with counts, the tab set and order, the honest backup language, and the platform-appropriate nav bars on native.
+
+Event Command
+P0
+
+1. Native and Figma diverge, and fixture context is inconsistent (observed)
+
+Figma Home is a peach hub with a Next action card, three rows and a large “Preview guest copy” button. Native Home is a white card over cream with “Your gathering plan”. The header also differs: serif wordmark in Figma, bold sans with a calendar icon in native.
+Figma headers read “Maya & Alex’s wedding” over Thanksgiving-dinner content. Potluck says “Sunday family dinner”. Home says Pumpkin pie is unclaimed while Potluck shows Dessert assigned to the Rivera household.
+Probably fixture drift. If the header actually binds to the wrong event, it’s a bug.
+Test: Open the Thanksgiving event, then walk Guests, Tasks, More, Potluck and Run of Show. Header, name and dish status must agree everywhere.
+
+2. “More” is a drawer of eight items (observed)
+
+The list is Event details, Budget, Who’s bringing what, Vendors, Documents, Collaboration, Run of Show and Preferences & plans. A Thanksgiving for 10 or fewer doesn’t need Vendors or Budget.
+Your size tiers are the right lever. The Create-event frame already shows “Guest count · 11–30” and “More planning options”.
+Show only modules enabled for the event, and put an “Add planning tool” row at the bottom.
+“Collaboration” conflicts with local-first and no live sharing. Remove it or rename it to what it really does.
+Contradicting evidence: hiding items hurts discoverability, which is why the “Add planning tool” row matters.
+Test: Create events at each size tier and record the visible More items. Each tier should show strictly more.
+
+3. Remove the user-facing “Material appearance” chooser (observed)
+
+The sheet shows Subtle / Enhanced · Recommended / Expressive across Liquid Glass and Material 3, light and dark. That’s a 3×4 matrix of choices nobody asked to make.
+Let the platform choose its material and offer just Palette plus System/Light/Dark. Per Apple, custom bar effects should usually yield to the system.
+Contradicting evidence: Google’s research favors expressive and personalized design, so restraint here is my judgment, not a research finding.
+Test: On iOS, enable Reduce Transparency and Increase Contrast. On Android, set font scale to 200% and run Accessibility Scanner. The tab bar and selected state must stay distinguishable.
+P1
+
+4. Home has two competing primary actions (observed)
+
+The Next action card has its own “Assign a dish” button, and a full-width dark “Preview guest copy” sits below it. For a host with unclaimed dishes, Preview is secondary. Make Next action the single primary and Preview a row.
+The rows Guest list, Who’s bringing what and Event details duplicate tabs and More.
+Test: A five-second test with new users: “What should you do next?”
+
+5. Navigation and affordance inconsistencies (observed)
+
+Boxed “‹ Back to more” buttons appear in Budget, Vendors, Run of Show and Guest details, while other frames use a plain “‹ My events” text link.
+Potluck shows “‹ Back to More ›”, with a back chevron and a forward chevron on the same control.
+Potluck rows have no chevron or box, so they don’t look tappable, but Vendors, Tasks and Budget rows do.
+Use native stack headers and the system back gesture, and make row chevrons mean “opens something” everywhere.
+Test: Android system back and iOS edge-swipe from every screen must return to the logical parent with state preserved.
+
+6. Add Guest and Guest details (observed)
+
+Add Guest shows about thirteen fields in one scroll. Keep Name, Invited people and Contact up front and group dietary, accessibility and host-only notes under “More details”. The frame is also much smaller than the others, so check whether text is genuinely tiny or just scaled.
+Guest details has six buttons, and both “Text invitation” and “Edit guest” are filled dark. Move Edit to a top-right toolbar action and keep one filled action matching the preferred contact method. “Prepared — sending not verified” is honest; keep it.
+Test: Create a guest with dietary and host-only notes. Share the guest copy to Messages and Notes. Neither the notes nor the dietary text may appear.
+
+7. Post-event review banner (observed)
+
+Figma shows Mark completed / Set an end / Keep open as centered plain text with no button shape. Native adds chevrons, which is better.
+Native places this card above the plan, taking about half the first screen. Compress it into a dismissible one-line banner that opens a sheet. Keep “Nothing changes automatically”.
+Contradicting evidence: your no-silent-deletion rule argues for persistence. Check that the banner returns until resolved.
+Test: Set the device date past an event with no end. The prompt must appear, nothing may change on dismiss, and Keep open must hold across relaunch.
+
+8. Seasonal and personalized themes: rules, not freedom
+
+Palette should tint header, accent and background. Body text surfaces should stay neutral and high-contrast. Error, warning and destructive colors must never change with the palette. Photo headers need a scrim.
+Observed hotspots: a peach card on a peach background in Figma Home, and small grey-green text in the mint “Planning remains open” panel.
+Test: For each palette in light and dark, compute text contrast (4.5:1 body, 3:1 large and UI per the summaries above) from the token values. Re-run with a bright photo header.
+
+9. “Keep private copy: No” is a button (observed)
+
+It is a filled dark button with state written into its label. Use a switch.
+P2
+Consider a Guests | Dishes segmented control so potluck lives with its people (hypothesis).
+Guest copy shows “Location: Our home”. Consider letting the host withhold the address from the copy, as WhatsApp does.
+Serif for list-row titles (Vendors, Budget, Run of Show) carries the same thin-type risk as CD. Use it for large titles.
+Keep
+The Create event flow, including the size range and “Who’s bringing what” toggle.
+The Budget screen. I checked its numbers: $8,000 estimate plus the $250 catering overrun against a $9,000 limit gives $750 under.
+The guest preview, which shows description, date, time with zone and location, with “Include unclaimed dishes” defaulting to Off.
+Simple Tasks and Run of Show, and the honest “no live sharing” backup wording.
+Differentiation
+
+Partiful wins on link-based RSVP and date polling, which EC’s local-first design can’t match. EC’s lane is private host-side planning (dietary privacy, potluck, calm, no account). Manual RSVP entry is not a gap, since Partiful also supports host-edited RSVPs.
+
+Cross-app
+Platform materials: Both native captures already follow the right pattern: capsule bar on iOS, pill indicator on Android. Favor native tab components where your Expo stack allows. I did not research the Expo specifics.
+Dark mode: CD’s dark Home looks good by eye, but unverified. EC has no dark frames in the sheets except in the appearance sheet, where the text is unreadable at this scale.
+Highest-value next step: Run the large-text, Reduce Transparency and Increase Contrast tests on both native builds. They will settle most of the contrast hypotheses.
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

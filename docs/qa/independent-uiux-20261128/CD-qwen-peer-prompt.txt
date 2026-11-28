@@ -1,0 +1,125 @@
+You are Qwen independent reviewer. Your prior raw findings are preserved. Challenge Claude and ChatGPT as peers, not defer to them. Revise or retain your own original claims with reasons, distinguishing exact evidence from hypotheses. No image vision, native testing or independent browsing. Identify disagreements and proposed acceptance tests. Keep owner constraints.
+Original Qwen:
+### 1. **Simplicity and Clarity**
+   - **Frame ID:** 1632:651
+   - **Issue:** The Add Memory screen is cluttered with too many input fields and options, making it difficult for users to understand what information is required and how to proceed.
+   - **Impact:** Users may feel overwhelmed and give up on adding memories, leading to a poor user experience.
+   - **Acceptance Check:** Conduct a usability test with a small group of users to see if they can easily add a memory without frustration.
+
+### 2. **Accessibility**
+   - **Frame ID:** 1632:651
+   - **Issue:** The text fields and buttons are too small, especially the "Add Memory" button, which is only 48x84 pixels. This does not meet the 48dp touch target size requirement for accessibility.
+   - **Impact:** Users with motor disabilities may struggle to interact with the app, leading to frustration and potentially dropping the app.
+   - **Acceptance Check:** Use an accessibility tool to check if all text fields and buttons meet the 48dp touch target size requirement.
+
+### 3. **Dark Mode**
+   - **Frame ID:** 1624:345
+   - **Issue:** The dark mode design does not provide sufficient contrast between text and background, which can make it difficult to read.
+   - **Impact:** Users may experience eye strain and difficulty in using the app in low-light conditions.
+   - **Acceptance Check:** Use a color contrast checker to ensure that all text and background colors meet the WCAG 2.2 contrast requirements.
+
+### 4. **Platform-Specific Material**
+   - **Frame ID:** 1679:953 (Android) and 1679:793 (iOS)
+   - **Issue:** The design does not follow the platform-specific material guidelines, such as using glass for navigation controls and retaining section state in tab bars.
+   - **Impact:** The app may not feel native to the platform, leading to a poor user experience.
+   - **Acceptance Check:** Compare the design to the platform-specific material guidelines and make necessary adjustments.
+
+### 5. **Product Differentiation**
+   - **Frame ID:** 1693:861
+   - **Issue:** The Free plan does not differentiate itself from other similar apps in terms of features and functionality.
+   - **Impact:** Users may not see the value in the app and may choose a competitor instead.
+   - **Acceptance Check:** Conduct a market research survey to understand how users perceive the app's value proposition and make necessary adjustments.
+
+### 6. **Interaction/Navigation**
+   - **Frame ID:** 1679:953 and 1679:793
+   - **Issue:** The navigation is inconsistent across different screens, with some screens using a tab bar and others using a list of options.
+   - **Impact:** Users may find it difficult to navigate the app and may become frustrated.
+   - **Acceptance Check:** Conduct a usability test with a small group of users to see if they can easily navigate the app and make necessary adjustments.
+Claude independent:
+
+1. Constraint conflicts visible in the frames (observed)
+
+Plus vs backup: The Plus frame says free users can restore a backup within the limit. Plus is described as adding full backups and restore without the count limit. The Settings > Backup & restore frame shows “Save full backup (with draft and photos)” with no Plus marker. Either backup is free, which contradicts your Plus definition, or gating is missing from the frame.
+Photo cap: Add Memory shows “Photos · 0/5”. The Plus copy never mentions a photo cap.
+Olive branch: The home illustration has leafy sprigs beside the house and on a tile. I can’t tell whether you’d call that an olive branch. Confirm or swap it.
+Date format: The date line includes the year (“Thursday, Nov 19, 2026”). Decide if that matches your “date+weekday only.”
+Test: Trace every Plus-gated action on a free build at 19, 20 and 21 memories. Each must show a consistent gate and message.
+
+2. Search affordance diverges from Figma (observed)
+
+Figma Home has a bordered “Search Memories ›” box in light and dark. Both native captures show small unboxed text. Search is the app’s core verb, and on native it reads like a caption.
+Use a real search field, with a magnifier, that is at least 44pt (iOS) / 48dp (Android) tall.
+Test: At 200% text, find the control without reading. Accessibility Scanner on Android and Accessibility Inspector on iOS must report no target-size warnings.
+
+3. Reminders screen leaks implementation language (observed)
+
+The frames stack up to four notice boxes (“Check device alerts”, “Reminder update”, “Needs attention”, “Alert warning”) before the Upcoming list.
+“Device settings may affect delivery” appears twice in one frame, and so does “Alerts queued for 2 of 2 eligible reminders”.
+“Coverage is finite” is jargon. I suspect it reflects an OS cap on scheduled local notifications. That is from my own knowledge, not this research.
+The large-text frame clips a sentence at the top (“renew them, device settings may affect delivery.”).
+Keep the honesty, show at most one banner, and put the list first. For example: “Reminders are saved on this phone. Open the app every so often to keep them going.”
+Test: Revoke notification permission, then add a reminder. At the largest text size, the first reminder row must be visible without scrolling and no text may clip.
+P1
+
+4. Add Memory form order (observed + hypothesis)
+
+Observed: eight fields appear above the fold, with Space, Categories and Location before Description.
+This is not “inline add” as I understand your constraint. Make Title (required) and Description the first things shown, then Photos, then a “More details” group for the chooser rows.
+Contradicting evidence: Sortly and Nest Egg treat folders, categories and locations as the retrieval backbone. Collapsing them could hurt findability. Pre-fill the last-used Space to offset that.
+Test: Time a memory with a title and one photo, from Home to saved. Check that alphabetical choosers show Create New at the top. Test a Create New round trip that doesn’t lose typed text.
+
+5. Find: filters take a third of the screen (observed)
+
+The grey filter panel occupies roughly a third of the screen for one result. Collapse it to a single “Filters” button with a count badge.
+Recently deleted appears both as a Find tab and under Settings. Choose one entry point.
+
+6. Plus screen looks like a wireframe (observed)
+
+Every element is an outlined box, and “Plus purchases unavailable” looks like a tappable button.
+Give it one clear primary action, a quiet Restore link, and no disabled-looking pill.
+Show a count (“14 of 20”) only in Settings or at roughly 80% of the cap. Keep it off Home.
+Pricing evidence against you: the Nest Egg listing shows a much lower paid price. The App Store framing may be a bigger risk than the UI.
+
+7. Backup & restore has too many near-duplicates (observed)
+
+There are seven rows plus a dense warning paragraph. “Review limited text backup (photos excluded)” and “Save text report (no photos; not a backup)” are nearly the same idea.
+Show Back up and Restore as the two primary actions, and move text exports under an Advanced row. Keep the honest line that a local copy isn’t a separate copy.
+
+8. Memory details order (observed)
+
+The detail frame is strong. But “Set Reminder” sits half cut off at the bottom, and the reminder workflow is one of your core constraints.
+Space and Category read as plain labels with no chevron, so they don’t look tappable. Pair View All Photos and Add Photo with Set Reminder in one action row.
+Test: Photo zoom/return and reminder save returning to the same memory are not verifiable from stills. Test pinch-zoom, double-tap, back and rotate. After saving a reminder, you must land on that memory with scroll position kept.
+P2
+Home, populated: I only saw the empty state. Once memories exist, show recent memories or the next reminder. Keep the illustration for empty states only.
+Photos tab: “Resume unfinished photo memory” and “Add Photo Memory” are stacked dark buttons. Make Resume a dismissible banner. Test whether Compact is needed.
+Dark mode: Dark frames exist only for Home and Reminders. Add dark versions of Add Memory, Details, Plus and Backup.
+Serif legibility (hypothesis): If the display serif is thin at row-title sizes, HIG says to go larger for thin custom fonts. Test at the largest text size in both modes.
+Header targets (hypothesis): “Settings ›” looks small. Test target size.
+Keep
+
+The Settings grouping, the Memory details hero and large-type “20 × 25 × 1”, the Photos grid with counts, the tab set and order, the honest backup language, and the platform-appropriate nav bars on native.
+
+ChatGPT independent and evidence response:
+# CasitaDex — independent visual assessment and Qwen adjudication (provisional)
+Pinned current source: 0810eb39d388a40c522d09cc5ccf094d766024ef; last runtime-code commit 57d18aeaa562dd6cfb43f2481f882d8bb49d4dca. Native screenshots captured 12:27 CST on Mac development simulator/emulator; synthetic QA state. Build identity is contextual, not independently verified by a new build/install in this review. Figma master 39uzN0SZX8nlmcGDcHdQhr. Twelve selected Figma images, two native screenshots, exact node geometry and raw independent Qwen outputs enclosed. No native workflow execution/acceptance, no design/source edit. Claude first-assessment BLOCKED, so no three-reviewer consensus or final adjudication yet.
+
+## ChatGPT initial observations (from images, before reading Qwen output)
+- CD-UX-01 P0 OPEN: current iOS capture displays "Your saved memories could not be loaded. No data was changed." Android capture doesn't. Source src/app/index.tsx catches both load and optional QA-seed/photo failures and uses same message. Not evidence of data loss or root cause; preserve fixture, investigate logs and distinguish QA seeding vs store load on exact candidate, retry/relaunch/read existing records on both platforms without destructive cleanup; add clear recovery affordance if unavoidable. Do not declare gate passed.
+- CD-UX-02 P1 OPEN: Add Memory 1632:651 has title and description interleaved with Space/Categories/Location, Notes, Reference, Photos. Keep required title and description easy to reach, quick save, optional organizing details under clearly labelled progressive group without removing inline controls or owner-approved behavior. Test a simple spare-key memory and complex photo/multi-label memory, keyboard, draft resume, cancel, focus and save/return at large text on both platforms.
+- CD-UX-03 P1 OPEN: Figma Home 1624:291 / 1624:345 shows outlined prominent search CTA; native screen captures show a visually quieter row. Preserve search prominence, approved four tabs and editorial warmth, do not add actions to tab bar. Reconcile actual source FigmaHome.tsx Button with accepted full state; confirm tap area and consistent primary/secondary action hierarchy. Branding illustration contains a branch motif; don't assume it is the previously rejected standalone olive branch; owner-approved asset is referenced, consult owner only if genuine conflict after asset history check.
+- CD-UX-04 P1 OPEN: reminder warning frame 1699:522 and large-text frame 1699:306 show multiple status paragraphs/cards competing with reminder list; prioritize one short actionable status summary with optional details, never hide unresolved warnings, no false delivery/backup promise. Test denied/revoked notification permission, queued versus delivered distinction, warning persistence, long labels, scroll and screen reader.
+- CD-UX-05 P1 NEEDS_EVIDENCE: Find 1679:793/1679:953 tiny visual tab/filter labels, compact filter controls and visually distinct iOS/Android nav. Retain section order and recognizable platform-native styling; explicit active state plus label, readable controls, content never hidden under bar, large text / reduced transparency / TalkBack and VoiceOver measurement. Material evidence: iOS pill and Android bar are already visibly distinct; actual glass/M3 API behavior and retained tab state not shown by still images.
+- CD-UX-06 P2 OPEN: Photos 1632:291 photo-first grid and compact switch are strong differentiators; preserve and ensure unattached photos discoverable, filters/zoom/return, draft status. Plus 1693:861 densely explains free/paid and recovery restrictions; distinguish unlimited/backup and free 20 with transparent one-time cost, retained data, no misleading claims, no pressure. Maintain prior owner decisions rather than changing price or tier.
+
+## Qwen original findings and ChatGPT evidence response
+Raw findings preserved; model qwen2.5-coder:7b digest dae161e27b0e, ctx 8192, completed 5320 prompt tokens / 672 response tokens. Qwen only read extracted Figma text/bounds and supplied research, not screenshots or native interactions.
+1. Add form clutter — credible, corroborated CD-UX-02 and NN/g; reopen simplicity gate and test.
+2. "48x84 pixels" Add Memory button at 1632:651 — unsupported measurement; frame is add form with Save/Cancel, text bounds cannot measure interactive area; even 48x84 pixels is not itself 48 dp evidence. Accept the accessibility question, measure actual hit regions against Apple 44pt default, Android 48dp. NEEDS_EVIDENCE rather than accepting invented measurement.
+3. Dark mode low contrast 1624:345 — NEEDS_EVIDENCE; images look readable, but not measured, particularly muted/date/filter text; contrast test actual composited colors in representative themes and reduced transparency.
+4. Platform material + tab retained state — credible questions, but screenshots already visibly distinguish bars; test state and actual behavior, not certify absence/presence from pixels. Apple says glass for navigation layer; no reason for decorative glass everywhere.
+5. Free plan lacks differentiation — insufficient competitor evidence; Sortly supports photo inventory, not same recall mission. Preserve free value, clarify benefits and test understanding; no pricing change.
+6. Inconsistent navigation across screens — no evidence of exact defect in cited Find frames (same four labelled destinations on both); confirm modal versus top-level routes and return context without flattening platform differences.
+
+## Next
+Claude chat https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5 was submitted with all five labelled sheets, then paused at 12:31 CST before findings; UI says free messages return at 3 PM Central. Continue then and preserve raw independent output before supplying Qwen and ChatGPT positions. Exchange evidence and invite challenges; consult Francisco only for unresolved material product tradeoffs. No upgrade, purchase or release authorization.
