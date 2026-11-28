@@ -13,14 +13,16 @@ function FigmaNativeHome(){
  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
  const [error,setError]=useState('');
  const [loadAttempt,setLoadAttempt]=useState(0);
+ const [loading,setLoading]=useState(true);
  const {colors}=useTheme();
  useFocusEffect(useCallback(()=>{
   let active=true;
+  setLoading(true);setError('');
   void (async()=>{
    let store:Awaited<ReturnType<typeof getEngStore>>, loaded:EngSnapshot;
    try {store=await getEngStore();loaded=await store.load();}
-   catch(error){console.warn('Home store load failed',loadAttempt,error);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');}return;}
-   if(active){setSnapshot(loaded);setError('');}
+   catch(error){console.warn('Home store load failed',loadAttempt,error);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}return;}
+   if(active){setSnapshot(loaded);setError('');setLoading(false);}
    if(Constants.expoConfig?.extra?.parityQaSeed===true){
     try {
      if(!loaded.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();loaded=await store.load();}
@@ -30,14 +32,14 @@ function FigmaNativeHome(){
     }catch(error){
      console.warn('Home QA fixture preparation failed',error);
      try {const refreshed=await store.load();if(active){setSnapshot(refreshed);setError('Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}}
-     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');}}
+     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}}
     }
    }
   })();
   return ()=>{active=false;};
  },[loadAttempt]));
  const action=(kind:HomeActionKind)=>{
-  if(!snapshot){Alert.alert(error?'Memories not loaded':'Loading saved memories',error?'Try loading saved memories before editing.':'Please wait until your saved memories are loaded.');return;}
+  if(loading||!snapshot){Alert.alert(loading?'Loading saved memories':'Memories not loaded',loading?'Please wait until your saved memories are loaded.':'Try loading saved memories before editing.');return;}
   if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
   const target=kind==='photo'?'/add?mode=photo':'/add';
   const draft=snapshot?.draft;
@@ -54,7 +56,8 @@ function FigmaNativeHome(){
   ]);
  };
  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
-  {error?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' onPress={()=>setLoadAttempt(n=>n+1)}/></>:null}
+  {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
+  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' onPress={()=>{setLoading(true);setError('');setLoadAttempt(n=>n+1);}}/></>:null}
 
   <FigmaHome showFirstMemoryPrompt={!!snapshot && !error && !snapshot.draft && snapshot.data.memories.length===0 && Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}})}/>
 
