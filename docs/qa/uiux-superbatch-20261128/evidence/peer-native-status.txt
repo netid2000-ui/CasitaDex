@@ -1,0 +1,16 @@
+CD peer-corrected source PASS
+CD peer-corrected Android build/install identity PASS
+CD peer-corrected iOS build/install identity PASS
+EC peer-corrected source PASS
+EC peer-corrected Android build/install identity PASS
+EC peer-corrected iOS build/install identity PASS
+CD peer android flow PASS
+CD peer ios flow PASS
+EC peer android review flow PASS
+EC peer android guest flow PASS
+EC peer ios review flow PASS
+EC peer ios guest flow FAIL
+EC peer iOS guest retest FAIL
+CD peer Samsung install identity PASS; visual capture
+CD peer Samsung workflow FAIL
+EC peer Samsung install identity PASS; visual capture

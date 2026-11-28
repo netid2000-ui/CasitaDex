@@ -1,0 +1,156 @@
+diff --git a/src/app/index.tsx b/src/app/index.tsx
+index cad4b31..015b4eb 100644
+--- a/src/app/index.tsx
++++ b/src/app/index.tsx
+@@ -2,21 +2,42 @@ import {beginFreshFind} from "../find-context";
+ import Constants from "expo-constants";
+ import {qaIllustrationBytes} from '../qa-illustration-bytes';
+ import React,{useCallback,useState} from 'react';
+-import {Alert,ScrollView,Text} from 'react-native';
++import {Alert,ScrollView} from 'react-native';
+ import {router,useFocusEffect} from 'expo-router';
+ import {getEngStore} from '../eng-runtime';
++import {Button,Copy,useTheme} from '../ui';
+ import {FigmaHome} from '../figma-first/FigmaHome';
+ import type {EngSnapshot} from '../eng-types';
+ import type {HomeActionKind} from '../figma-first/HomeActionCard';
+ function FigmaNativeHome(){
+  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
+  const [error,setError]=useState('');
++ const [loadAttempt,setLoadAttempt]=useState(0);
++ const {colors}=useTheme();
+  useFocusEffect(useCallback(()=>{
+   let active=true;
+-  getEngStore().then(async store=>{let s=await store.load();if(Constants.expoConfig?.extra?.parityQaSeed===true){if(!s.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();s=await store.load();}const fixtures=[{id:"sb26qa_001",image:"home"},{id:"sb26qa_007",image:"find"},{id:"sb26qa_013",image:"backup"}];for(const item of fixtures){const m=s.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));s=await store.load();}}}return s;}).then(s=>{if(active){setSnapshot(s);setError('');}}).catch((error)=>{console.warn('SB40 Home startup/load failed',error);if(active)setError('Your saved memories could not be loaded. No data was changed.')});
+-  return ()=>{active=false};
+- },[]));
++  void (async()=>{
++   let store:Awaited<ReturnType<typeof getEngStore>>, loaded:EngSnapshot;
++   try {store=await getEngStore();loaded=await store.load();}
++   catch(error){console.warn('Home store load failed',loadAttempt,error);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');}return;}
++   if(active){setSnapshot(loaded);setError('');}
++   if(Constants.expoConfig?.extra?.parityQaSeed===true){
++    try {
++     if(!loaded.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();loaded=await store.load();}
++     const fixtures=[{id:"sb26qa_001",image:"home"},{id:"sb26qa_007",image:"find"},{id:"sb26qa_013",image:"backup"}];
++     for(const item of fixtures){const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
++     if(active)setSnapshot(loaded);
++    }catch(error){
++     console.warn('Home QA fixture preparation failed',error);
++     try {const refreshed=await store.load();if(active){setSnapshot(refreshed);setError('Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}}
++     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');}}
++    }
++   }
++  })();
++  return ()=>{active=false;};
++ },[loadAttempt]));
+  const action=(kind:HomeActionKind)=>{
++  if(!snapshot){Alert.alert('Memories not loaded','Try loading saved memories before editing.');return;}
+   if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
+   const target=kind==='photo'?'/add?mode=photo':'/add';
+   const draft=snapshot?.draft;
+@@ -33,7 +54,7 @@ function FigmaNativeHome(){
+   ]);
+  };
+  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
+-  {error?<Text accessibilityLiveRegion='polite' style={{padding:16,color:'#7C2929'}}>{error}</Text>:null}
++  {error?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' onPress={()=>setLoadAttempt(n=>n+1)}/></>:null}
+ 
+   <FigmaHome showFirstMemoryPrompt={!!snapshot && !error && !snapshot.draft && snapshot.data.memories.length===0 && Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}})}/>
+ 
+diff --git a/src/app/plus.tsx b/src/app/plus.tsx
+index d07f646..dd0d845 100644
+--- a/src/app/plus.tsx
++++ b/src/app/plus.tsx
+@@ -68,9 +68,9 @@ export default function Plus(){
+   <ScrollView contentContainerStyle={{padding:16,gap:16}}>
+    <Text accessibilityRole="header" style={{...text,fontSize:28*scale,fontWeight:'700'}}>CasitaDex plans</Text>
+    <Text accessibilityRole="header" style={{...text,fontWeight:'700'}}>Free</Text>
+-   <Text style={text}>Save up to 20 active and archived memories with photos. Recently Deleted does not count. Restore a backup within the limit, including photos. Search, edit, share individual memories and selected photos, or export a readable text report (not a backup).</Text>
++   <Text style={text}>Save up to 20 active and archived memories with up to five photos per memory. Recently Deleted does not count. Restore a backup within the limit, including photos. Search, edit, share individual memories and selected photos, or export a readable text report (not a backup).</Text>
+    <Text accessibilityRole="header" style={{...text,fontWeight:'700'}}>Plus · US$25.99 once</Text>
+-   <Text style={text}>Remove the memory-count limit. Create and share full backups, including photos, and restore without the memory-count limit.</Text>
++   <Text style={text}>Remove the memory-count limit. Attach up to five photos per memory, create and share full backups, including photos, and restore without the memory-count limit.</Text>
+    <Text style={{...text,color:fg.secondaryInk}}>{playCatalogEnabled?(localPlusCheckout?'Google Play test checkout. Select a test payment method.':'Google Play price preview. Checkout is unavailable in this build.'):appleSandbox?'Apple sandbox test purchase.':localPlusCheckout?'Local StoreKit testing only · No real charge. Full backup creation and capacity-limited Free restoration are connected. Other Plus features and the free-plan limit are still being implemented.':'Preview · Plus features are being implemented. Purchases and the free-plan limit are not enabled in this build.'}</Text>
+    <Pressable accessibilityRole="button" onPress={leave} style={button}><Text style={text}>Not now</Text></Pressable>
+   </ScrollView>
+diff --git a/src/eng-screens.tsx b/src/eng-screens.tsx
+index dcdb73e..7d2c12c 100644
+--- a/src/eng-screens.tsx
++++ b/src/eng-screens.tsx
+@@ -267,6 +267,7 @@ export function EngAdd(){
+   
+   const [discard,setDiscard]=useState(false);
+   const [showDraftActions,setShowDraftActions]=useState(false);
++  const [showMemoryDetails,setShowMemoryDetails]=useState(false);
+   const current=useRef<EngDraft|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),initialized=useRef(false),done=useRef(false),blocked=useRef(false);
+   const [working,setWorking]=useState(false);const alive=useRef(true);
+   const write=useCallback(async(d:EngDraft)=>{
+@@ -345,11 +346,14 @@ export function EngAdd(){
+         {(form?.photos.length??0)>0?<Copy kind="small">Tap a photo to view or remove it. Maximum five.</Copy>:null}
+       </View>:null}
+       <Copy kind="small" style={{color:colors.muted}}>{editingPhotoDraft?"Attach at least one photo; up to five photos per memory.":"Add a description or a photo to save your memory."}</Copy>
++      <Pressable accessibilityRole="button" accessibilityState={{expanded:showMemoryDetails,disabled}} disabled={disabled} onPress={()=>setShowMemoryDetails(v=>!v)} style={{minHeight:48,paddingVertical:10,borderBottomWidth:1,borderColor:colors.separator}}><Copy style={{fontWeight:"700"}}>{showMemoryDetails?"Hide memory details ↑":"Memory details ›"}</Copy><Copy kind="small">Space, categories, location, notes and reference (optional){form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?" · Details saved in draft":""}</Copy></Pressable>
++      {showMemoryDetails?<View style={{gap:10}}>
+       <TaxonomyPicker label="Space" noun="Space" choices={e.snapshot?.data.spaces??[]} selected={form?.spaceId?[form.spaceId]:[]} disabled={disabled} onSelect={ids=>change({spaceId:ids[0]??null})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("space",name);id=next.data.spaces.at(-1)!.id;});return id;}}/>
+       <TaxonomyPicker label="Categories" noun="Category" choices={e.snapshot?.data.categories??[]} selected={form?.categoryIds??[]} multiple disabled={disabled} onSelect={ids=>change({categoryIds:ids})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("category",name);id=next.data.categories.at(-1)!.id;});return id;}}/>
+ 
+       <LocationPicker data={e.snapshot?.data} spaceId={form?.spaceId??null} value={form?.location??""} disabled={disabled} onSelect={location=>change({location})} onCreate={async name=>{let ok=false;await action(async store=>{await store.taxonomy("location",name,undefined,current.current?.spaceId??null);ok=true;});return ok;}}/>
+       {(["notes","source"] as const).map(key=><MemoryEditOptionalField key={key} editorial iosTextView={plusFeatureEnforcementEnabled} disabled={disabled} maxLength={key==="source"?200:4000} label={key==="source"?"Reference":"Notes"} multiline={key==="notes"} value={form?.[key]??""} onChangeText={value=>change({[key]:value})} />)}
++      </View>:null}
+ 
+ 
+     </>:null}
+diff --git a/src/figma-first/FigmaHome.tsx b/src/figma-first/FigmaHome.tsx
+index 6675f0c..75865bc 100644
+--- a/src/figma-first/FigmaHome.tsx
++++ b/src/figma-first/FigmaHome.tsx
+@@ -1,7 +1,7 @@
+ import React from "react";
+ import {Image,Pressable,Text,View} from "react-native";
+ import type {HomeActionKind} from "./HomeActionCard";
+-import {useTheme,Button,Copy} from "../ui";
++import {useTheme,Copy} from "../ui";
+ import {useData} from "../state";
+ import {editorialFonts} from "../theme";
+ export type FigmaHomeProps={showFirstMemoryPrompt?:boolean;draftPending:boolean;onAction:(kind:HomeActionKind)=>void;onSettings:()=>void;onFind:()=>void};
+@@ -9,7 +9,7 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt}:FigmaHomeProps
+  const {colors}=useTheme(),{large}=useData();const scale=large?1.6:1;
+  return <View style={{flexGrow:1,backgroundColor:colors.paper,paddingHorizontal:18,paddingBottom:24,gap:16}}>
+  <Text accessibilityRole="header" style={{fontFamily:editorialFonts.heading,fontSize:51*scale,color:colors.ink}}>Find a memory</Text>
+- <Button label="Search Memories" onPress={onFind} trailing={<Text accessible={false} style={{color:colors.ink,fontSize:22}}>›</Text>}/>
++ <Pressable accessibilityRole="button" accessibilityLabel="Search Memories" onPress={onFind} style={({pressed})=>({minHeight:50,paddingHorizontal:16,paddingVertical:12,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:colors.focus,borderRadius:12,backgroundColor:pressed?colors.accent:colors.paper})}><Text accessible={false} style={{color:colors.ink,fontSize:20}}>⌕</Text><Text style={{flex:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text><Text accessible={false} style={{color:colors.ink,fontSize:22}}>›</Text></Pressable>
+  {showFirstMemoryPrompt?<View style={{gap:4}}><Copy accessibilityRole="header">What’s one thing you always have to look up?</Copy><Copy kind="small">A filter size, a paint color, or where you put the spare key.</Copy></View>:null}
+  <View>{([{kind:"memory",label:"Add Memory",icon:"＋"},{kind:"photo",label:"Add Photo Memory",icon:"▧"},{kind:"reminder",label:"Add Reminder",icon:"▣"}] as const).map(a=><Pressable key={a.kind} accessibilityRole="button" accessibilityLabel={a.label} onPress={()=>onAction(a.kind)} style={{minHeight:49,paddingVertical:10,borderTopWidth:1,borderBottomWidth:a.kind==="reminder"?1:0,borderColor:colors.separator,flexDirection:"row",alignItems:"center",gap:12}}><Text style={{fontSize:19,color:colors.ink}}>{a.icon}</Text><Text style={{flex:1,fontFamily:editorialFonts.heading,fontSize:22*scale,color:colors.ink}}>{a.label}</Text><Text style={{fontSize:22,color:colors.ink}}>›</Text></Pressable>)}</View>
+  <View style={{flexGrow:1,minHeight:240,paddingVertical:24,gap:16,alignItems:"center",justifyContent:"center"}}><Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={require("../../assets/approved-hero/home-botanical.png")} resizeMode="contain" style={{width:"100%",maxWidth:350,height:160}}/><Copy style={{textAlign:"center",maxWidth:350}}>{"Your little home\nfor what you want to remember."}</Copy></View>
+diff --git a/src/figma-first/FigmaReminders.tsx b/src/figma-first/FigmaReminders.tsx
+index f8bbde7..0d42eb3 100644
+--- a/src/figma-first/FigmaReminders.tsx
++++ b/src/figma-first/FigmaReminders.tsx
+@@ -31,7 +31,11 @@ export function FigmaReminders({status,error,coverage,showTitles=false,privacyBu
+  return <ScrollView stickyHeaderIndices={compactHeader?[]:[0]} contentContainerStyle={{backgroundColor:fg.page,paddingBottom:24}}><View style={{backgroundColor:fg.page,paddingHorizontal:18,paddingVertical:16,gap:14}}>
+   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:8}}>{action('Add Reminder ›',onAdd)}</View>
+   <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>{(['upcoming','overdue','completed','memoryDates'] as const).map(value=><View key={value} style={{flexGrow:1,flexBasis:compactHeader?"45%":"22%",minWidth:0}}><Pressable accessibilityRole='button' accessibilityLabel={labels[value]+' ('+counts[value]+')'} accessibilityState={{selected:tab===value}} onPress={()=>{setTab(value);setExpanded(null)}} style={({pressed})=>({flexGrow:1,minHeight:48,paddingHorizontal:7,paddingVertical:9,borderRadius:0,borderWidth:0,borderBottomWidth:tab===value?3:1,borderColor:tab===value?fg.headingInk:fg.secondaryInk,backgroundColor:'transparent',justifyContent:'center',alignItems:'center',opacity:pressed?0.75:1})}><Text style={{fontFamily:'Inter_400Regular',fontSize:12*textScale,textAlign:'center',color:fg.headingInk}}>{labels[value]}{counts[value] > 0 ? ' (' + counts[value] + ')' : ''}</Text></Pressable></View>)}</View>
+-  </View><View style={{paddingHorizontal:18,gap:10}}>{onToggleTitles?<View style={{gap:8}}><Button compact editorial variant="quiet" label={alertSettings?"Hide alert settings":"Alert settings ›"} onPress={()=>setAlertSettings(v=>!v)}/>{alertSettings?<><Copy>Reminder titles are hidden in notification text by default. Showing titles may expose them on your lock screen.</Copy><Button label={showTitles?"Show notification titles: On":"Show notification titles: Off"} selected={showTitles} disabled={privacyBusy} onPress={onToggleTitles}/><Copy>Alerts are queued for a limited period. Reopen Reminders to renew them; device settings may affect delivery.</Copy>{onRenewAlerts?<Button label="Check device alerts" disabled={privacyBusy} onPress={onRenewAlerts}/>:null}</>:null}</View>:null}{error?<View testID="reminder-error-feedback" style={{borderColor:fg.secondaryInk,borderWidth:1,borderRadius:8,padding:12,gap:4}}><Copy style={{fontWeight:'700'}}>Needs attention</Copy><Copy accessibilityLiveRegion="polite">{error}</Copy></View>:null}{status?<View testID="reminder-status-feedback" style={{backgroundColor:status.level==='warning'?'transparent':fg.brandSurface,borderColor:fg.secondaryInk,borderWidth:status.level==='warning'?1:0,borderRadius:8,padding:12,gap:4}}><Copy style={{fontWeight:'700'}}>{status.level==='warning'?'Alert warning':'Reminder update'}</Copy><Copy accessibilityLiveRegion="polite">{status.message}</Copy></View>:null}{onToggleTitles?(coverage?.available?<Copy kind="small">Alerts queued for {coverage.armed} of {coverage.eligible} eligible reminders.{coverage.armed<coverage.eligible?" Some reminders have no queued alert.":""}</Copy>:<Copy kind="small">Alert coverage not checked.</Copy>):null}<Copy kind="section">{labels[tab]}</Copy>
++  </View><View style={{paddingHorizontal:18,gap:10}}>{onToggleTitles?<View style={{gap:8}}><Button compact editorial variant="quiet" label={alertSettings?"Hide alert settings":"Alert settings ›"} onPress={()=>setAlertSettings(v=>!v)}/>{alertSettings?<><Copy>Reminder titles are hidden in notification text by default. Showing titles may expose them on your lock screen.</Copy><Button label={showTitles?"Show notification titles: On":"Show notification titles: Off"} selected={showTitles} disabled={privacyBusy} onPress={onToggleTitles}/><Copy>Alerts are queued for a limited period. Reopen Reminders to renew them; device settings may affect delivery.</Copy>{onRenewAlerts?<Button label="Check device alerts" disabled={privacyBusy} onPress={onRenewAlerts}/>:null}</>:null}</View>:null}{error||status?<View style={{borderColor:fg.secondaryInk,borderWidth:error||status?.level==='warning'?1:0,backgroundColor:!error&&status?.level==='info'?fg.brandSurface:'transparent',borderRadius:8,padding:12,gap:5}}>
++  {error?<View testID="reminder-error-feedback"><Copy style={{fontWeight:'700'}}>Needs attention</Copy><Copy accessibilityLiveRegion="polite">{error}</Copy></View>:null}
++  {status?<View testID="reminder-status-feedback"><Copy style={{fontWeight:'700'}}>{status.level==='warning'?'Alert warning':'Reminder update'}</Copy><Copy accessibilityLiveRegion="polite">{status.message}</Copy></View>:null}
++  {onRenewAlerts&&(error||status?.level==='warning')?<Button label="Check device alerts" disabled={privacyBusy} onPress={onRenewAlerts}/>:null}
++ </View>:null}{onToggleTitles&&(!status||!status.verified||error)?(coverage?.available?<Copy kind="small">Alerts queued for {coverage.armed} of {coverage.eligible} eligible reminders.{coverage.armed<coverage.eligible?" Some reminders have no queued alert.":""}</Copy>:<Copy kind="small">Alert coverage not checked.</Copy>):null}<Copy kind="section">{labels[tab]}</Copy>
+   {tab==='memoryDates'&&unlinkedMemoryDue.length>0?<View style={{gap:10}}><Text style={{fontSize:15*textScale,color:fg.secondaryInk}}>These dates belong to saved memories. They are not scheduled notifications or completed reminders.</Text>{unlinkedMemoryDue.map(m=><View key={m.id} style={{padding:16,borderRadius:16,backgroundColor:fg.brandSurface,gap:8}}><Text style={{fontSize:18,fontWeight:'700',color:fg.headingInk}}>{m.title}</Text><Text style={{color:fg.secondaryInk}}>{m.due} · {new Date(m.due+'T23:59:59').getTime()<now.getTime()?'Past date · ':''}Notification not yet set</Text><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{onSetMemoryReminder?action('Set Alert',()=>onSetMemoryReminder(m.id),true):null}{onOpenMemory?action('View Memory',()=>onOpenMemory(m.id)):null}</View></View>)}</View>:null}
+   {visible.length===0&&!(tab==='memoryDates'&&unlinkedMemoryDue.length)?<Text style={{color:fg.secondaryInk,paddingVertical:18}}>{tab==='completed'?'No completed reminders.':tab==='overdue'?'No overdue reminders.':tab==='memoryDates'?'No unlinked memory dates.':'No upcoming reminders.'}</Text>:visible.map(r=><View key={r.id} style={{paddingVertical:14,borderBottomWidth:1,borderColor:fg.secondaryInk,gap:10}}>
+    <Pressable accessibilityRole="button" accessibilityLabel={'Edit '+r.title} onPress={()=>onEdit(r.id)}><Text style={{fontFamily:'CormorantGaramond_700Bold',fontSize:24*textScale,color:fg.headingInk}}>{r.title}</Text><Text style={{fontSize:15*textScale,color:fg.secondaryInk,marginTop:5}}>{formatReminderDate(r.dueDate,r.dueTime)}{r.repeat==='once'?'':' · '+r.repeat}</Text></Pressable>
+diff --git a/tests/home-function-first.test.mjs b/tests/home-function-first.test.mjs
+index 9c27f8e..44a78ad 100644
+--- a/tests/home-function-first.test.mjs
++++ b/tests/home-function-first.test.mjs
+@@ -5,7 +5,8 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+ test('Home presents one prominent Find action without an orphaned duplicate',()=>{
+  const home=read('../src/app/index.tsx');
+  const figma=read('../src/figma-first/FigmaHome.tsx');
+- assert.match(figma,/label="Search Memories"/);
++ assert.match(figma,/accessibilityLabel="Search Memories"/);
++ assert.match(figma,/minHeight:50[^}]*borderWidth:1/);
+  assert.doesNotMatch(home,/>Find a memory<\/Text>/);
+  assert.match(home,/onFind=.*fresh:beginFreshFind\(\)/);
+ });

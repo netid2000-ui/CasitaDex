@@ -1,0 +1,42 @@
+000f8c7dafd2ae966c958968f7df88aeea7bffeaf1556f99c68a7be3c2a326c4  CD-acceptance-android-build.txt (61088 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-acceptance-android-build.txt)
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 15s
+718 actionable tasks: 60 executed, 658 up-to-date
+
+28809832c31018e667cdf357e83c13bcdd7c9cd5951cd358e6d25dd4ebb825da  CD-acceptance-ios-build.txt (938808 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-acceptance-ios-build.txt)
+PruneExplicitPrecompiledModules /Volumes/FA-Development/Designs-by-FA/QA-Evidence/owner-review-corrections-20261127/CD-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+
+63db58e009ba6d32dfb1520a7711e580c4bc71cd7e7b8f7658f9fac8efd6df41  CD-android-build-retry.txt (59927 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-android-build-retry.txt)
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 24s
+718 actionable tasks: 72 executed, 646 up-to-date
+
+659742c0cdfec910c90d21758f5f4539ee77293365a988fe164666ea2d9349ac  CD-android-build.txt (61569 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-android-build.txt)
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 18s
+717 actionable tasks: 60 executed, 657 up-to-date
+
+3db43ea7d9e17db566059bc0956542384366bb173dd42eaab06ee0d887b2bb66  CD-ios-build.txt (938808 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-ios-build.txt)
+PruneExplicitPrecompiledModules /Volumes/FA-Development/Designs-by-FA/QA-Evidence/owner-review-corrections-20261127/CD-derived/SDKExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+
+cf2cd509522bc4e36a97451b941fe50ee65d4d1b5113f2407688f0a388d03415  CD-peer-android-build.txt (61088 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-peer-android-build.txt)
+For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 15s
+718 actionable tasks: 60 executed, 658 up-to-date
+
+c693d151764b41fdcd97d2f2016dbd440addbe987c739a807ec0f2707b343d4a  CD-peer-ios-build.txt (938808 bytes; full local log at /Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-peer-ios-build.txt)
+PruneExplicitPrecompiledModules /Volumes/FA-Development/Designs-by-FA/QA-Evidence/owner-review-corrections-20261127/CD-derived/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+** BUILD SUCCEEDED **
+
+

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="EventCommandGuestQA" tests="1" failures="1" time="39.034" timestamp="2026-11-28T16:38:47">
+    <testcase id="Search and optional memory details, no saved record modification" name="Search and optional memory details, no saved record modification" classname="Search and optional memory details, no saved record modification" file="/Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-uiux-smoke.yaml" time="39.024" timestamp="2026-11-28T16:38:47" status="ERROR">
+      <failure>Assertion is false: "Choose Space" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+CD source PASS
+EC source PASS
+CD Android build/install identity PASS
+CD iOS build/install identity PASS
+EC Android build/install identity PASS
+EC iOS build/install identity PASS
+Both native candidates built and installed; interaction QA remains
+EC final source PASS
+CD android workflow FAIL
+EC final rebuild both platforms PASS
+CD ios workflow PASS
+CD android workflow retest PASS

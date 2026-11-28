@@ -1,0 +1,99 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Francisco approved A/A/A and requested meaningful alternatives with tradeoffs in future. Independently challenge the implemented changes in both exact-source diffs supplied as attachments, focusing on usability, state correctness, persistent explicit review sheet, no mutation from opening/dismissing, timezone formatting, draft retention, truthful 5-photo policy, reminder warnings, native accessibility and remaining tests. Identify actual regression risks and exact evidence not hypothetical unsupported defects. Native screenshot captures from earlier build showed both apps opening, CD previous loading warning absent, EC time zone + compact review; final EC rebuild in progress. Do not claim native execution. No paid usage. Prior review positions preserved; no Qwen correction findings have been provided.
+
+3 minutes ago
+
+
+
+Claude responded: Review of the implemented changes (diffs only)
+Added to memory
+
+Added to memory
+Review of the implemented changes (diffs only)
+
+Limits: I read the diffs, not the repo. I did not run anything. Where a finding depends on code outside the diffs (usesTool, MoreMenu, the status type, the Add form’s title and photo sections), I say so. The 44pt and 48dp targets are from my earlier research. The React Native point about accessibilityLiveRegion is from my own knowledge, not retrieved this session, so verify it in the RN docs.
+
+What the diffs get right
+Review sheet: Opening and dismissing only change reviewKey and confirmReview. Only Keep open (via setEventDayKeepOpen) and Confirm Mark completed (via setLifecycle('completed')) mutate. Set an end closes the sheet and navigates. The card persists while postDay !== 'none'. The effect closes the sheet if the event, day key or postDay changes.
+CD Home loading: Store-load failure and QA-seed failure are now separate. The store snapshot is set before seeding, and Retry is wired to loadAttempt.
+Guest form: Dietary and assistance values stay in state when collapsed, so they still save. The summary reads “Details entered · host only”.
+Backup switch: The label is truthful and the container is at least 48 high.
+Plus copy: “Five photos per memory” is consistent with draftPhotoLimit=5 and eng-store line 355 as you described them.
+Actual regression risks, by priority
+
+P1: observed in the diff
+
+CD Home shows a false error during normal loading.
+snapshot starts as null, and action() now begins if(!snapshot){Alert.alert('Memories not loaded',…)}.
+A tap in the first moments after launch shows “Try loading saved memories before editing”, even though nothing failed.
+The guard is right, because the old code could skip the draft-resume prompt. The message is wrong.
+Fix: separate “loading” from “failed”, or disable the rows until loaded.
+Test: Tap Add Memory immediately on cold start on a slow device, and again after a forced store failure.
+Duplicate “Check device alerts” buttons (CD Reminders).
+The alert-settings section still renders Check device alerts when onRenewAlerts exists. The new merged box renders a second one whenever error||status.level==='warning'.
+With settings expanded during a warning, two identical actions appear. Voice-control and screen-reader users hit an ambiguous label.
+“Check device alerts” also appears on unrelated errors.
+The condition is onRenewAlerts&&(error||warning). If error is, say, a reminder save failure, an alerts-check button is shown that doesn’t address it. Gate it on the warning level or on an alert-specific error code.
+Coverage line can hide a real gap.
+The line now shows only when !status||!status.verified||error. If a verified status coexists with armed < eligible, the “Some reminders have no queued alert” text disappears.
+Unseen: whether status.message states the gap. That hiding is only safe if it does.
+Test: Verified success with 1 of 2 alerts armed. The gap must still be disclosed.
+Fixed accessibilityLabel on the guest-needs toggle (EC).
+The label stays “Dietary and accessibility details (optional)” while the visible text becomes “Hide guest needs”. Voice Control users saying “Tap Hide guest needs” won’t match, and VoiceOver and TalkBack read different text than what’s on screen.
+The new tests also depend on the constant label, so fixing it means updating them.
+
+P2: observed in the diff, modest
+
+Plus copy reads like a Plus feature. It sits in the Plus sentence (“Attach up to five photos per memory, create and share…”), though Free has the same cap. Say “Same five photos per memory as Free”, or move it to a shared line.
+Glyphs inside accessible text (CD Add Memory). The details row puts › and ↑ in the label text itself. Screen readers may read the glyph names. Home’s rows hide such glyphs with accessible={false}.
+accessibilityLiveRegion is Android-only (my knowledge). If so, warnings in CD Reminders and the CD Home error are not announced on iOS. This predates the diffs, but the diffs add new live-region messages. Check whether an iOS announcement call exists elsewhere.
+Tests are thin where behavior changed.
+Home test: a source-string regex, minHeight:50[^}]*borderWidth:1. It doesn’t measure hit regions.
+No tests in the diffs cover the review sheet state machine, the reminders merge, the Add Memory collapse and draft round trip, or the More folding.
+
+P2: depends on code I can’t see
+
+More folding broadened.
+The old fold applied only to simpleEvent (birthday or gathering). The new foldPlanningTools=!!plan.size||simpleEvent applies to any event with a size.
+Vendors and Documents fold unless usesTool(plan,'vendors',kind), an enabled module, or existing records say otherwise. Existing records stay visible, which is right.
+Unknown: usesTool’s logic per kind and size, and whether MoreMenu offers a way to unfold and add the first vendor or document.
+Test: wedding, birthday and gathering at 10/11, 30/31, 100/101. For each, confirm Vendors and Documents can be reached and a first record added.
+Time zone label.
+It prints the raw IANA ID (“Event time zone: Asia/Bangkok”), while the Figma guest preview shows “5:00 PM CST”. Choose one style.
+eventTimeZoneLabel compares resolved IDs, so two zones with the same offset still show the label. That’s harmless.
+Unseen: whether event.date and event.time are formatted in the event zone. The label is only truthful if so.
+Tests cover three cases and not invalid or alias zones.
+Native checks still needed
+Review sheet safe areas: the sheet has padding:20 and no inset handling. Check the “Close review” button against the iOS home indicator and Android 3-button and gesture nav, at 200% text.
+Review sheet, Android back: in the confirm step, back closes the whole sheet, while Cancel steps back one level. Decide which is intended.
+Keyboard: expand the CD details row and the EC guest-needs row with the keyboard open. Content may land below the fold.
+CD Add Memory draft round trip: save with details, kill the app, resume. The row stays collapsed but says “Details saved in draft”. Check that the pickers keep state across collapse.
+Search glyph ⌕: check rendering on several Android devices, since font coverage varies. The existing ＋ ▧ ▣ glyphs appeared in the earlier Android capture, but this one hasn’t been seen.
+Search control: hit region of at least 44pt (iOS) / 48dp (Android) at 200% text, and the border contrast against the page in every palette, light and dark.
+Switch: Text and Switch both announce the same label. Verify VoiceOver and TalkBack don’t read it twice.
+Alternatives that need an owner decision
+Guest needs collapsed vs open: Collapsing shortens the form but puts allergy entry one tap away. A middle path is to keep it collapsed with a visible prompt like “Add allergies or needs”.
+Quiet Preview button: Home now has three same-weight rows (View event details, Preview guest copy, Show planning overview). This clears the old dual-primary conflict but flattens hierarchy, so test whether hosts find Preview.
+Review prompt: The compact row plus sheet resolves the first-screen space problem. The cost is one extra tap and a modal. A banner that expands inline is the alternative.
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

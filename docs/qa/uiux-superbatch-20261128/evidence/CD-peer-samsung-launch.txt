@@ -1,0 +1,10 @@
+  bash arg: -p
+  bash arg: com.designsbyfa.casitadex.platformqa
+  bash arg: 1
+args: [-p, com.designsbyfa.casitadex.platformqa, 1]
+ arg: "-p"
+ arg: "com.designsbyfa.casitadex.platformqa"
+ arg: "1"
+data="com.designsbyfa.casitadex.platformqa"
+Events injected: 1
+## Network stats: elapsed time=69ms (0ms mobile, 0ms wifi, 69ms not connected)

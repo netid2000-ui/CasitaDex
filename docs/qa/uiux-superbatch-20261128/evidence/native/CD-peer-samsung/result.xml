@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="R5GL83X0K3N" tests="1" failures="1" time="31.371" timestamp="2026-11-28T16:51:29">
+    <testcase id="Search and optional memory details, no saved record modification" name="Search and optional memory details, no saved record modification" classname="Search and optional memory details, no saved record modification" file="/Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-superbatch-20261128/CD-peer-samsung.yaml" time="31.363" timestamp="2026-11-28T16:51:29" status="ERROR">
+      <failure>Assertion is false: "Search Memories" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

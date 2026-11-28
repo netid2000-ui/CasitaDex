@@ -1,0 +1,37 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Search and optional memory details, no saved record modification
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    text: "Cancel"
+    optional: true
+- tapOn:
+    text: "Home"
+    optional: true
+- assertVisible: "Search Memories"
+- assertNotVisible: "Saved memories could not be loaded.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- takeScreenshot: CD-find
+- tapOn: "Home"
+- tapOn: "Add Memory"
+- tapOn:
+    text: "Resume draft"
+    optional: true
+- assertVisible: "Memory name (Required)"
+- scrollUntilVisible:
+    element: "Memory details.*"
+    direction: DOWN
+    timeout: 12000
+- takeScreenshot: CD-memory-details-collapsed
+- tapOn: "Memory details.*"
+- scrollUntilVisible:
+    element: "Choose Space.*"
+    direction: DOWN
+    timeout: 12000
+- assertVisible: "Choose Space.*"
+- takeScreenshot: CD-memory-details-expanded
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

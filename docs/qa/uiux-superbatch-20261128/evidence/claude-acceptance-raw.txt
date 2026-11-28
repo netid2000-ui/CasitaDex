@@ -1,0 +1,72 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Final evidence challenge: current code patch addresses your accessibility summary and stale retry observations by accessibilityValue and explicit loading/retry state. The earlier exact candidate separately passed both CD native search/disclosure flows, EC review sheet on Android+iOS (close/cancel/keep open/reopen), Android guest flow; iOS guest flow failed at asserting summary due accessibility label, hence fix. Source tests and final native rebuild/retest in progress. Exact diffs attached. Please identify only material remaining code objections; distinguish missing native acceptance, no paid use, no claims you executed tests.
+
+Message collapsed
+Show more
+just now
+
+
+
+Claude responded: Remaining objections after the final patch
+Weighing a stale draft check against faster refocus
+
+Weighing a stale draft check against faster refocus
+Remaining objections after the final patch
+
+I read only the diffs. I ran nothing, and the native passes and the iOS guest failure are your reports, not something I verified.
+
+Addressed by this patch
+Stale retry state: loading now starts true, Retry sets loading and clears error, and every failure path calls setLoading(false). The “false error during initial load” and “stuck banner during retry” issues are resolved in the code.
+Summaries lost to accessibilityLabel: Both toggles now carry them in accessibilityValue. The EC test asserts the “Details entered · host only” value after collapse. That matches the iOS failure you described, where the assertion broke on the old label.
+Material remaining code objection
+
+CD Home sets loading on every focus, not just the first load.
+
+Evidence: useFocusEffect runs setLoading(true);setError('') each time Home gains focus, and action() now begins if(loading||!snapshot). The new “Loading saved memories…” row is rendered above FigmaHome inside the ScrollView.
+Consequences on return visits, even with a valid snapshot already on screen:
+A tap on Add Memory, Add Photo Memory or Add Reminder shows the “Loading saved memories” alert until the reload finishes.
+The page shifts down by one text row, then back up.
+On Android, the live region may announce it again each time (iOS likely won’t, since accessibilityLiveRegion is Android-only; see the earlier caveat).
+Alternatives, with tradeoffs:
+A. Keep as is. The guard forces a fresh read of snapshot.draft before each action, so a stale draft can’t trigger the wrong prompt. The cost is the flicker and the brief block.
+B. Set loading only when there is no snapshot. Refresh silently on later focuses. This removes the shift and blocked taps, but a tap during a slow refresh may use a stale draft state.
+C. Do B but re-check the draft right before navigating. It needs one extra async read and some code, but it is the most robust of the three.
+This is a design choice for you, and I’d lean toward C if the Home reload can be slow with many memories. I can’t tell how slow it actually is.
+Unchanged by this patch, still open from earlier
+
+These are not new findings. I list them only because the patch doesn’t address them.
+
+More folding: usesTool and the path to unfold and add the first vendor or document.
+Safe-area provider: useSafeAreaInsets needs a SafeAreaProvider, and the dashboard test harness is not shown.
+Time zone label: raw IANA string vs “CST” style, and whether date and time are formatted in the event zone.
+iOS live-region announcements: my earlier RN-docs caveat applies (from my knowledge; I did not retrieve the docs).
+Native acceptance still missing
+TalkBack on both toggles: with accessibilityState.expanded and accessibilityValue.text together, confirm it still announces expanded/collapsed. Some RN Android versions combine these in ways I can’t verify here.
+VoiceOver on both toggles: label, then value, then state.
+Voice Control on the EC toggle: “Tap Hide guest needs” and the collapsed label both work.
+CD Retry: force a store failure, press Retry, and confirm focus lands somewhere sensible after the Retry button unmounts. The loading text replaces it.
+Cold-start tap and return visit: tap an action row immediately after launch, then after returning from Add, and check the alert and layout shift described above.
+EC iOS guest flow after this fix, plus the empty case (“No details entered”) and the expanded state, which the new test doesn’t assert.
+Everything from your source test and final rebuild runs: I haven’t seen those results.
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response
