@@ -37,7 +37,7 @@ function FigmaNativeHome(){
   return ()=>{active=false;};
  },[loadAttempt]));
  const action=(kind:HomeActionKind)=>{
-  if(!snapshot){Alert.alert('Memories not loaded','Try loading saved memories before editing.');return;}
+  if(!snapshot){Alert.alert(error?'Memories not loaded':'Loading saved memories',error?'Try loading saved memories before editing.':'Please wait until your saved memories are loaded.');return;}
   if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
   const target=kind==='photo'?'/add?mode=photo':'/add';
   const draft=snapshot?.draft;
