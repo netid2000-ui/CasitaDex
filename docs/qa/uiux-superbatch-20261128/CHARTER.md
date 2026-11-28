@@ -1,0 +1,7 @@
+# Owner-approved coordinated UI/UX improvement superbatch
+November 28, 2026 Central. Francisco accepted the independently reviewed package and A/A/A:
+- Keep maximum 5 photos per memory in both plans, disclose honestly; no price or entitlement change.
+- Event Command persistent compact review entry, opens explicit three choices; no automatic lifecycle transition or deletion.
+- Show event time zone on Home when it differs from the device zone.
+Owner additionally directed that future recommendations include meaningful alternatives, comparison of tradeoffs and a recommendation before a decision. No paid services, production writes, deployment, release merge, store publication, or live purchases. Preserve accepted builds, current source baselines, Figma authority and existing user data. Native testing Mac mini only, synthetic QA builds.
+Prior reviews: CasitaDex a9148ade4f6cfc4bc8da370ad8787849fc65e402 and Event Command 317a0b8b3705e392b4372d4ba5ca5e664a988887, docs/qa/independent-uiux-20261128. Full findings, acceptance tests, alternatives and original reviewer positions preserved there. Use FA-02, FA-03, FA-04, FA-06, FA-08, FA-10, FA-11, FA-13, FA-14 (EC also FA-01). Primary Apple Materials, Android accessibility/M3, NN/g progressive disclosure: research.md in review directory. Existing current platform controls retained. Explicitly record partial or blocked work; no test PASS without execution.

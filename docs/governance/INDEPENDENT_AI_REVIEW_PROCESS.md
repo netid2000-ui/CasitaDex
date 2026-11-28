@@ -34,3 +34,6 @@ For each finding use a stable ID with:
 - Francisco: final product/technology decision-maker, consulted on unresolved material differences and changes to approved specifications. Final native iPhone acceptance remains his authority.
 
 Use the [professional standards and knowledge index](PROFESSIONAL_STANDARDS.md) and applicable project handoff. This process is additive to all established source/Figma/native QA/cost controls; it does not narrow any original must-have or declare either release ready.
+
+## Owner decision presentation — November 28, 2026
+When requesting a product or technical decision, present meaningful alternatives (including retaining the existing state when viable), tradeoffs, user impact, cost, risk, acceptance consequences, and the evidence-based recommendation. Do not present the preferred choice alone. Francisco approved A/A/A for the 2026-11-28 UI/UX review; that approval does not pre-approve future tradeoffs.

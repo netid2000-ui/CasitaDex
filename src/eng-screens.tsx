@@ -267,6 +267,7 @@ export function EngAdd(){
   
   const [discard,setDiscard]=useState(false);
   const [showDraftActions,setShowDraftActions]=useState(false);
+  const [showMemoryDetails,setShowMemoryDetails]=useState(false);
   const current=useRef<EngDraft|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),initialized=useRef(false),done=useRef(false),blocked=useRef(false);
   const [working,setWorking]=useState(false);const alive=useRef(true);
   const write=useCallback(async(d:EngDraft)=>{
@@ -345,11 +346,14 @@ export function EngAdd(){
         {(form?.photos.length??0)>0?<Copy kind="small">Tap a photo to view or remove it. Maximum five.</Copy>:null}
       </View>:null}
       <Copy kind="small" style={{color:colors.muted}}>{editingPhotoDraft?"Attach at least one photo; up to five photos per memory.":"Add a description or a photo to save your memory."}</Copy>
+      <Pressable accessibilityRole="button" accessibilityState={{expanded:showMemoryDetails,disabled}} disabled={disabled} onPress={()=>setShowMemoryDetails(v=>!v)} style={{minHeight:48,paddingVertical:10,borderBottomWidth:1,borderColor:colors.separator}}><Copy style={{fontWeight:"700"}}>{showMemoryDetails?"Hide memory details ↑":"Memory details ›"}</Copy><Copy kind="small">Space, categories, location, notes and reference (optional){form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?" · Details saved in draft":""}</Copy></Pressable>
+      {showMemoryDetails?<View style={{gap:10}}>
       <TaxonomyPicker label="Space" noun="Space" choices={e.snapshot?.data.spaces??[]} selected={form?.spaceId?[form.spaceId]:[]} disabled={disabled} onSelect={ids=>change({spaceId:ids[0]??null})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("space",name);id=next.data.spaces.at(-1)!.id;});return id;}}/>
       <TaxonomyPicker label="Categories" noun="Category" choices={e.snapshot?.data.categories??[]} selected={form?.categoryIds??[]} multiple disabled={disabled} onSelect={ids=>change({categoryIds:ids})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("category",name);id=next.data.categories.at(-1)!.id;});return id;}}/>
 
       <LocationPicker data={e.snapshot?.data} spaceId={form?.spaceId??null} value={form?.location??""} disabled={disabled} onSelect={location=>change({location})} onCreate={async name=>{let ok=false;await action(async store=>{await store.taxonomy("location",name,undefined,current.current?.spaceId??null);ok=true;});return ok;}}/>
       {(["notes","source"] as const).map(key=><MemoryEditOptionalField key={key} editorial iosTextView={plusFeatureEnforcementEnabled} disabled={disabled} maxLength={key==="source"?200:4000} label={key==="source"?"Reference":"Notes"} multiline={key==="notes"} value={form?.[key]??""} onChangeText={value=>change({[key]:value})} />)}
+      </View>:null}
 
 
     </>:null}
