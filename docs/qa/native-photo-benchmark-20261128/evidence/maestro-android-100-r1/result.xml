@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CDNativePhotoBenchmarkQA" tests="1" failures="1" time="0.902" timestamp="2026-11-28T22:37:53">
+    <testcase id="Option C photo-heavy native journey" name="Option C photo-heavy native journey" classname="Option C photo-heavy native journey" file="scripts/qa/native-photo-benchmark/journey-android.yaml" time="0.887" timestamp="2026-11-28T22:37:53" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

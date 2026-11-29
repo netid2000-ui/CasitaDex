@@ -17,9 +17,15 @@ for run in sorted(src.glob('maestro-*-*-r*')):
     if run.name in ('maestro-ios-100-r1','maestro-ios-20-r3','maestro-android-100-r1','maestro-android-100-r2'):
         for f in run.rglob('*.png'):
             if f.parent.name in ('takeScreenshot','screenshots'):copy(f,target/'screenshots'/f.name)
-for n in ['summary.json','summary.tsv','tools-and-identity.txt','claude-prompt.txt','claude-raw.txt','claude-url.txt','claude-peer-prompt.txt','claude-peer-raw.txt','qwen-prompt.txt','qwen-review.txt','qwen-raw.json','qwen-models.txt','qwen-status.txt','ios-20-r3-app-log.txt']:
+for n in ['summary.json','summary.tsv','tools-and-identity.txt','claude-prompt.txt','claude-raw.txt','claude-url.txt','claude-peer-prompt.txt','claude-peer-raw.txt','qwen-prompt.txt','qwen-review.txt','qwen-raw.json','qwen-models.txt','qwen-status.txt','ios-20-r3-app-log.txt','android-identity.txt']:
     if (src/n).is_file() and (src/n).stat().st_size>0:copy(src/n,dst/n)
-for f in sorted(src.glob('review-100-*.jpg')):copy(f,dst/f.name)
+for f in sorted(src.glob('review-*-*.jpg')):copy(f,dst/f.name)
+for run in sorted(src.glob('retry-ios-*')):
+    for name in ['test.txt','result.xml','exit-code.txt']:
+        if (run/name).is_file():copy(run/name,dst/run.name/name)
+    for f in run.rglob('commands.json'):copy(f,dst/run.name/'commands.json')
+    for f in run.rglob('*.png'):
+        if f.parent.name in ('takeScreenshot','screenshots'):copy(f,dst/run.name/'screenshots'/f.name)
 entries=[]
 for p in sorted(dst.rglob('*')):
     if p.is_file() and p.name!='SHA256SUMS.txt':entries.append(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(dst)}')

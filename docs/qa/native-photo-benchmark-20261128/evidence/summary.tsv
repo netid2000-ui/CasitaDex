@@ -1,4 +1,73 @@
 run	case	status	ms
+maestro-android-100-r2	cold-launch-home-visible	PASS	1850
+maestro-android-100-r2	cold-launch-no-loading-or-retry	PASS	13392
+maestro-android-100-r2	Add Reminder -> Reminder title (Required) #1	PASS	3068
+maestro-android-100-r2	Cancel -> quiet Home (sampled) #1	PASS	2977
+maestro-android-100-r2	Find open to verified result count #1	PASS	3838
+maestro-android-100-r2	Benchmark item 001 -> 1 result #1	PASS	3543
+maestro-android-100-r2	quiet-home-return (sampled) #1	PASS	3590
+maestro-android-100-r2	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	2918
+maestro-android-100-r2	Photo viewer first with no sampled error #1	PASS	3459
+maestro-android-100-r2	Photo viewer next with no sampled error #1	PASS	3013
+maestro-android-100-r2	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	2853
+maestro-android-100-r2	quiet-home-return (sampled) #2	PASS	3415
+maestro-android-100-r2	Add Memory -> Memory name (Required) #1	PASS	2792
+maestro-android-100-r2	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	4691
+maestro-android-100-r2	Cancel -> Search Memories #1	PASS	2482
+maestro-android-100-r2	Add Photo Memory -> draft alert #1	PASS	2790
+maestro-android-100-r2	Cancel -> Search Memories #2	PASS	2098
+maestro-android-100-r2	Add Memory -> Resume draft #1	PASS	2135
+maestro-android-100-r2	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	2545
+maestro-android-100-r2	Cancel -> Search Memories #3	PASS	2402
+maestro-android-100-r2	Add Photo Memory -> Unfinished memory #1	PASS	2458
+maestro-android-100-r2	Discard exact draft -> photo editor #1	PASS	11943
+maestro-android-100-r2	Cancel -> quiet Home (sampled) #2	PASS	2884
+maestro-android-20-r1	cold-launch-home-visible	PASS	3306
+maestro-android-20-r1	cold-launch-no-loading-or-retry	PASS	6584
+maestro-android-20-r1	Add Reminder -> Reminder title (Required) #1	PASS	2779
+maestro-android-20-r1	Cancel -> quiet Home (sampled) #1	PASS	2929
+maestro-android-20-r1	Find open to verified result count #1	PASS	4224
+maestro-android-20-r1	Benchmark item 001 -> 1 result #1	PASS	3543
+maestro-android-20-r1	quiet-home-return (sampled) #1	PASS	2956
+maestro-android-20-r1	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	2660
+maestro-android-20-r1	Photo viewer first with no sampled error #1	PASS	3385
+maestro-android-20-r1	Photo viewer next with no sampled error #1	PASS	3046
+maestro-android-20-r1	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	2543
+maestro-android-20-r1	quiet-home-return (sampled) #2	PASS	3462
+maestro-android-20-r1	Add Memory -> Memory name (Required) #1	PASS	2341
+maestro-android-20-r1	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	4653
+maestro-android-20-r1	Cancel -> Search Memories #1	PASS	2516
+maestro-android-20-r1	Add Photo Memory -> draft alert #1	PASS	2542
+maestro-android-20-r1	Cancel -> Search Memories #2	PASS	2278
+maestro-android-20-r1	Add Memory -> Resume draft #1	PASS	2418
+maestro-android-20-r1	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	2619
+maestro-android-20-r1	Cancel -> Search Memories #3	PASS	2618
+maestro-android-20-r1	Add Photo Memory -> Unfinished memory #1	PASS	2358
+maestro-android-20-r1	Discard exact draft -> photo editor #1	PASS	4535
+maestro-android-20-r1	Cancel -> quiet Home (sampled) #2	PASS	2868
+maestro-android-50-r1	cold-launch-home-visible	PASS	2051
+maestro-android-50-r1	cold-launch-no-loading-or-retry	PASS	7472
+maestro-android-50-r1	Add Reminder -> Reminder title (Required) #1	PASS	2496
+maestro-android-50-r1	Cancel -> quiet Home (sampled) #1	PASS	2921
+maestro-android-50-r1	Find open to verified result count #1	PASS	3750
+maestro-android-50-r1	Benchmark item 001 -> 1 result #1	PASS	3540
+maestro-android-50-r1	quiet-home-return (sampled) #1	PASS	3015
+maestro-android-50-r1	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	2640
+maestro-android-50-r1	Photo viewer first with no sampled error #1	PASS	3473
+maestro-android-50-r1	Photo viewer next with no sampled error #1	PASS	3062
+maestro-android-50-r1	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	2787
+maestro-android-50-r1	quiet-home-return (sampled) #2	PASS	3249
+maestro-android-50-r1	Add Memory -> Memory name (Required) #1	PASS	2608
+maestro-android-50-r1	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	4659
+maestro-android-50-r1	Cancel -> Search Memories #1	PASS	2496
+maestro-android-50-r1	Add Photo Memory -> draft alert #1	PASS	2211
+maestro-android-50-r1	Cancel -> Search Memories #2	PASS	2094
+maestro-android-50-r1	Add Memory -> Resume draft #1	PASS	2195
+maestro-android-50-r1	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	2174
+maestro-android-50-r1	Cancel -> Search Memories #3	PASS	2355
+maestro-android-50-r1	Add Photo Memory -> Unfinished memory #1	PASS	2218
+maestro-android-50-r1	Discard exact draft -> photo editor #1	PASS	6999
+maestro-android-50-r1	Cancel -> quiet Home (sampled) #2	PASS	2953
 maestro-ios-100-r1	cold-launch-home-visible	PASS	2705
 maestro-ios-100-r1	cold-launch-no-loading-or-retry	PASS	8945
 maestro-ios-100-r1	Add Reminder -> Reminder title (Required) #1	PASS	887

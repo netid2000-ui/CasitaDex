@@ -1,0 +1,594 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-11-28 22:28:56.269 Df CasitaDexPlatformQA[7588:a0492e] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x108941040 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-11-28 22:28:56.597 E  CasitaDexPlatformQA[7588:a0492e] [com.apple.dt.xctest:Default] XCTAS Error: XCTAutomationSupportErrorUnknownElement: Error getting main window Unknown kAXError value -25218
+2026-11-28 22:28:56.597 E  CasitaDexPlatformQA[7588:a0492e] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error getting main window Unknown kAXError value -25218}
+2026-11-28 22:28:56.597 E  CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] XCTAS Error: Error Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error getting main window Unknown kAXError value -25218}
+2026-11-28 22:28:56.597 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: (null) (error: Error Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error getting main window Unknown kAXError value -25218})
+2026-11-28 22:28:56.597 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: (null) (error: Error Domain=com.apple.dt.xctest.automation-support.error Code=8 "Error getting main window Unknown kAXError value -25218" UserInfo={NSLocalizedDescription=Error getting main window Unknown kAXError value -25218})
+2026-11-28 22:28:57.662 Df CasitaDexPlatformQA[7588:a04963] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:57.662 Df CasitaDexPlatformQA[7588:a04963] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c502910> (error: (null))
+2026-11-28 22:28:57.662 E  CasitaDexPlatformQA[7588:a0496c] [com.facebook.react.log:javascript] '[expo-notifications] Error reading persisted server registration info: ', { [Error: FunctionCallException: Calling the 'getRegistrationInfoAsync' function has failed (at ExpoModulesCore/AsyncFunctionDefinition.swift:123)
+→ Caused by: ERR_NOTIFICATIONS_KEYCHAIN_ACCESS: Keychain access failed: A required entitlement is not present. (at ExpoNotifications/ServerRegistrationModule.swift:161)] code: '-34018' }
+2026-11-28 22:28:57.701 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:57.701 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5039c0> (error: (null))
+2026-11-28 22:28:57.791 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:57.791 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c503930> (error: (null))
+2026-11-28 22:28:57.918 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:57.918 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:28:58.214 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.216 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:28:58.300 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.300 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:28:58.389 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.389 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:28:58.477 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.477 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:28:58.567 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.567 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:28:58.658 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.658 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:28:58.748 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.748 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:28:58.844 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.844 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:28:58.927 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:58.927 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:28:59.014 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.014 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:28:59.096 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.096 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:28:59.184 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.184 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:28:59.273 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.273 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:28:59.431 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.431 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:28:59.511 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.511 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:28:59.592 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.592 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:28:59.782 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.782 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:28:59.875 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.875 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:28:59.962 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:28:59.962 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:00.054 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.054 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:00.143 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.143 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:00.228 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.228 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:00.309 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.309 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:00.403 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.403 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:00.486 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.486 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:00.571 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.571 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:00.657 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.657 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:00.744 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.744 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:00.826 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.826 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:00.913 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.913 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:00.999 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:00.999 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:01.104 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.104 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:01.191 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.191 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:01.283 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.283 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:01.371 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.371 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:01.466 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.466 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:01.552 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.552 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:01.643 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.643 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:01.825 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.825 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:01.922 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:01.922 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:02.028 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.028 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:02.124 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.124 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:02.208 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.208 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:02.298 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.298 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:02.392 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.392 Df CasitaDexPlatformQA[7588:a04964] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:02.482 Df CasitaDexPlatformQA[7588:a0498e] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.482 Df CasitaDexPlatformQA[7588:a0498e] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:02.569 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.569 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:02.663 Df CasitaDexPlatformQA[7588:a0498e] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.663 Df CasitaDexPlatformQA[7588:a0498e] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:02.750 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.750 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:02.831 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.831 Df CasitaDexPlatformQA[7588:a04966] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:02.914 Df CasitaDexPlatformQA[7588:a04962] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.914 Df CasitaDexPlatformQA[7588:a04962] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:02.994 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:02.994 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:03.080 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.080 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:03.163 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.163 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:03.246 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.246 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:03.328 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.328 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:03.407 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.407 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:29:03.503 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.503 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:29:03.588 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.588 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:03.682 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.682 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:03.778 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.778 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:03.874 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.874 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:03.968 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:03.968 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:04.071 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.071 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:04.166 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.166 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:04.257 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.257 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:04.355 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.355 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:04.568 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.568 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:04.660 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.660 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:04.748 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.748 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:04.833 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.833 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:04.927 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:04.927 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:05.019 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.019 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:05.114 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.114 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:29:05.205 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.205 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:29:05.287 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.287 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:05.385 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.385 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:05.484 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.484 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:05.588 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.588 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:05.796 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.796 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:05.900 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.900 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:05.998 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:05.998 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:06.102 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.102 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:06.210 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.210 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:06.319 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.319 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:06.415 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.415 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:06.511 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.511 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:06.607 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.607 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:06.700 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.700 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:06.796 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.796 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:06.891 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.891 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:29:06.990 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:06.990 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:29:07.086 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.086 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:07.182 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.182 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:07.281 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.281 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:07.377 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.377 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:07.476 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.476 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:07.577 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.577 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:07.678 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.678 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:07.775 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.775 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:07.869 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.869 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:07.962 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:07.962 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:08.058 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.058 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:08.150 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.150 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:08.243 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.243 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:08.326 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.326 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:08.410 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.410 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:08.493 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.493 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:29:08.575 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.575 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:29:08.656 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.656 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:08.748 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.748 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:08.834 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.834 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:08.919 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:08.919 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:09.019 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.019 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:09.218 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.219 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:09.300 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.300 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:09.379 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.379 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:09.461 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.461 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:09.541 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.541 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:09.729 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.729 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:09.808 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.808 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:09.890 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.890 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:09.979 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:09.979 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:10.066 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.066 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:10.161 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.161 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))
+2026-11-28 22:29:10.252 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.252 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a460> (error: (null))
+2026-11-28 22:29:10.345 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.345 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559d40> (error: (null))
+2026-11-28 22:29:10.434 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.434 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559bf0> (error: (null))
+2026-11-28 22:29:10.515 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.515 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55a280> (error: (null))
+2026-11-28 22:29:10.600 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.600 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55be40> (error: (null))
+2026-11-28 22:29:10.682 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.682 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559200> (error: (null))
+2026-11-28 22:29:10.764 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.764 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5594d0> (error: (null))
+2026-11-28 22:29:10.847 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.847 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558d50> (error: (null))
+2026-11-28 22:29:10.929 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:10.929 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559a10> (error: (null))
+2026-11-28 22:29:11.009 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.009 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559860> (error: (null))
+2026-11-28 22:29:11.093 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.093 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55bab0> (error: (null))
+2026-11-28 22:29:11.177 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.177 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c55b2a0> (error: (null))
+2026-11-28 22:29:11.256 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.256 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5585d0> (error: (null))
+2026-11-28 22:29:11.335 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.335 Df CasitaDexPlatformQA[7588:a0498c] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5587b0> (error: (null))
+2026-11-28 22:29:11.420 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.420 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c558f30> (error: (null))
+2026-11-28 22:29:11.506 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.506 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c5581b0> (error: (null))
+2026-11-28 22:29:11.598 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 7588
+)} (error: (null))
+2026-11-28 22:29:11.599 Df CasitaDexPlatformQA[7588:a0498f] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x10c559f20> (error: (null))

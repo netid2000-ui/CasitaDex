@@ -1,5 +1,626 @@
 [
   {
+    "run": "maestro-android-100-r2",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 1850,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 13392,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 3068,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 2977,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 3838,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 3543,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 3590,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2918,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 3459,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 3013,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2853,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 3415,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 2792,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 4691,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 2482,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 2790,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 2098,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 2135,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2545,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 2402,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 2458,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 11943,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-100-r2",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 2884,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-android-100-r2/2026-11-28_223938/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 3306,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 6584,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 2779,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 2929,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 4224,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 3543,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 2956,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2660,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 3385,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 3046,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2543,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 3462,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 2341,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 4653,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 2516,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 2542,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 2278,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 2418,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2619,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 2618,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 2358,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 4535,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-20-r1",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 2868,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-android-20-r1/2026-11-28_223447/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 2051,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 7472,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 2496,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 2921,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 3750,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 3540,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 3015,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2640,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 3473,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 3062,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 2787,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 3249,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 2608,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 4659,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 2496,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 2211,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 2094,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 2195,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2174,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 2355,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 2218,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 6999,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-android-50-r1",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 2953,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-android-50-r1/2026-11-28_223617/Option C photo-heavy native journey/commands.json"
+  },
+  {
     "run": "maestro-ios-100-r1",
     "case": "cold-launch-home-visible",
     "status": "PASS",
