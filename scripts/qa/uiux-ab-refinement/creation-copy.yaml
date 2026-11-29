@@ -1,0 +1,37 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Correct creation instructions and native keyboard-safe save
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Search Memories"
+    timeout: 60000
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- scrollUntilVisible:
+    element: "To save, add a title and either a description or a photo."
+    direction: DOWN
+- takeScreenshot: copy-memory
+- scrollUntilVisible:
+    element: "Memory name (Required)"
+    direction: UP
+- tapOn: "Memory name (Required)"
+- inputText: "QA copy refinement memory"
+- tapOn: "Description"
+- inputText: "Synthetic test description"
+- assertVisible: "Save"
+- hideKeyboard
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: ".*QA copy refinement memory.*"
+    timeout: 15000
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Add Photo Memory"
+- scrollUntilVisible:
+    element: "To save, add a title and at least one photo (up to five)."
+    direction: DOWN
+- takeScreenshot: copy-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

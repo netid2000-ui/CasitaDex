@@ -1,0 +1,9 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Observe enlarged dark copy and persistent controls on existing isolated editor
+---
+- assertVisible: "To save, add a title and either a description or a photo."
+- assertVisible: "Save"
+- assertVisible: "Cancel"
+- takeScreenshot: dark-xl-copy
+- tapOn: "Cancel"
+- assertVisible: "Home"

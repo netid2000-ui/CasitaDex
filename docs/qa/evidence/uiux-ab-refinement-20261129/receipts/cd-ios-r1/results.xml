@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CD UIUX AB QA - iOS 27.0 - 6B52F801-A406-435A-A1AE-5984E8E6F33F" tests="1" failures="1" time="50.943" timestamp="2026-11-29T12:58:02">
+    <testcase id="Correct creation instructions and native keyboard-safe save" name="Correct creation instructions and native keyboard-safe save" classname="Correct creation instructions and native keyboard-safe save" file="/Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/scripts/qa/uiux-ab-refinement/creation-copy.yaml" time="50.932" timestamp="2026-11-29T12:58:02" status="ERROR">
+      <failure>Assertion is false: ".*QA copy refinement memory.*" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

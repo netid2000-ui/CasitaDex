@@ -1,0 +1,11 @@
+**Real Remaining Gates:**
+
+1. **Contrast Fallback**: The contrast fallback is currently limited to Figma only. This needs to be addressed to ensure consistent accessibility across all platforms.
+
+2. **Reactive Navigation Options**: There is a need for options to enable reactive navigation without reducing system text or changing the normal four tabs. This will improve user experience and accessibility.
+
+3. **iOS Text Screenshot Issue**: The iOS text screenshot splits 'Guests' into 'Gu/est/s' and 'Save' is partly visible after continued scroll. This needs to be fixed to ensure proper text rendering.
+
+4. **Android Font Scale Issue**: On Android with font scale 2.0, 'Save' is fully visible. However, there should be a consistent behavior across all platforms to avoid confusion.
+
+These issues need to be resolved to ensure a smooth and accessible user experience across all platforms.

@@ -1,0 +1,36 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Native Android corrected copy and keyboard Save
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Search Memories"
+    timeout: 60000
+- tapOn: "Add Memory"
+- scrollUntilVisible:
+    element: "To save, add a title and either a description or a photo."
+    direction: DOWN
+- takeScreenshot: copy-memory
+- scrollUntilVisible:
+    element: "Memory name (Required)"
+    direction: UP
+- tapOn: "Memory name (Required)"
+- inputText: "QA copy refinement memory"
+- assertVisible: ".*QA copy refinement memory.*"
+- tapOn: "Description"
+- inputText: "Synthetic test description"
+- assertVisible: ".*Synthetic test description.*"
+- assertVisible: "Save"
+- takeScreenshot: keyboard-save
+- tapOn: "Save"
+- assertVisible: "Search Memories"
+- tapOn: "Search Memories"
+- assertVisible: ".*QA copy refinement memory.*"
+- tapOn: "Home"
+- tapOn: "Add Photo Memory"
+- scrollUntilVisible:
+    element: "To save, add a title and at least one photo (up to five)."
+    direction: DOWN
+- takeScreenshot: copy-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="EC Planning Boundary QA - iOS 27.0 - 3E5218A1-F7EE-424B-B6D0-20E4638D3B8A" tests="1" failures="1" time="36.291" timestamp="2026-11-29T13:19:54">
+    <testcase id="Enlarged navigation menu and guest Save reachability" name="Enlarged navigation menu and guest Save reachability" classname="Enlarged navigation menu and guest Save reachability" file="/Volumes/FA-Development/Designs-by-FA/Development/Event-Command/EC-team-uiux-review-20261129/scripts/qa/uiux-ab-refinement/guest-large-text-menu.yaml" time="36.285" timestamp="2026-11-29T13:19:54" status="ERROR">
+      <failure>No visible element found: "Save new guest"</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

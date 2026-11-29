@@ -1,0 +1,51 @@
+Owner approved A+B (targeted refinement and review-only alternatives). Exact CD source b1e5101 changed ONLY helper strings to “To save, add a title and either a description or a photo.” and “To save, add a title and at least one photo (up to five).” Existing Save predicate unchanged. 617 tests pass, one skip, typecheck/lint pass, exact QA13 on iOS and Android both save from keyboard, Find saved item, photo mode helper and return; dark max text iOS and Android 2.0 copy/Save/Cancel reachable. No actual VoiceOver/TalkBack. EC unchanged exact d5ce803 runtime, both native first dish/budget/activity (31 synthetic guests) independently read back, native date/time, budget Done accessory. At max iOS Dynamic Type, native Home/Menu bar has actual fragmented labels 'Ho/me', 'Gu/est/s', consumes viewport; guest Save reachable after extended scroll. Source App.tsx accessibleCurrent flex:1 row icon+flexShrink label font 16, Menu minWidth112; menu label 'Open navigation menu'. Figma alternatives only: A full-width current label + Menu stacked, B one full-width Menu button with current destination accessible hint, no standard-size nav change; also descriptive More hint, top Guest Save, opaque teal photo action fallback white text contrast 7.64:1 (static color only). Challenge actual copy change and next decision for maximal text and photo contrast. Identify whether evidence warrants a native change vs design review, precise next tests, no claims you ran tests or inspected screenshots, no paid features. 220 words.
+
+Message collapsed
+Show more
+1 minute ago
+
+
+
+Claude responded: CasitaDex copy: The two strings match the unchanged Save predicate as you describe it, and they fix the omission I flagged.
+Checking the wording's ambiguity and the photo-mode copy
+
+Checking the wording's ambiguity and the photo-mode copy
+
+CasitaDex copy: The two strings match the unchanged Save predicate as you describe it, and they fix the omission I flagged. Remaining gaps:
+
+Nothing shows the text is tied to Save for screen readers. An accessibilityHint on Save would do that, and VoiceOver and TalkBack were not run.
+Check the strings against the localization and truncation budget at 2.0 scale.
+
+EC max text: “Ho/me” and “Gu/est/s” is an observed failure, and it consumes the viewport. That warrants a native fix and not only design review. The failure is mid-word breaking, which a flexShrink label guarantees at large sizes.
+
+Alternative A (stacked current label and Menu): the destination stays visible. The cost is vertical space.
+Alternative B (one Menu button, current destination in the hint): the least space. The cost is that sighted low-vision users lose the where-am-I cue, though screen titles may cover that.
+Apply either only at accessibility sizes (the code already keys layouts on fontScale), leaving standard size untouched. This is an owner decision between A and B.
+
+Photo contrast: 7.64:1 is a computed ratio for the static fallback pair. It says nothing about the button over a real photo. An opaque fallback is a sound design, but it needs rendered checks.
+
+Next tests:
+
+iOS max Dynamic Type with Bold Text and Reduce Transparency, on Home, More, Guests and Budget. Check for no mid-word breaks and measure the share of viewport the bar uses.
+The same at Android 2.0 font scale and largest display size, in landscape too. I don’t know whether Android EC was run at max.
+Photo header with bright, dark and busy images: text at least 4.5:1, control boundary at least 3:1, and the focus ring.
+VoiceOver and TalkBack on the Menu label and hint, plus guest Save reachability. A top Save is the alternative if the long scroll bothers testers.
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

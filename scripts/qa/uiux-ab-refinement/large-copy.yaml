@@ -1,0 +1,20 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Dark enlarged text creation helper and persistent controls
+---
+- launchApp:
+    clearState: false
+- scrollUntilVisible:
+    element: "Add Memory"
+    direction: DOWN
+- tapOn: "Add Memory"
+- tapOn:
+    text: "Resume draft"
+    optional: true
+- scrollUntilVisible:
+    element: "To save, add a title and either a description or a photo."
+    direction: DOWN
+- assertVisible: "Save"
+- assertVisible: "Cancel"
+- takeScreenshot: dark-xl-copy
+- tapOn: "Cancel"
+- assertVisible: "Home"

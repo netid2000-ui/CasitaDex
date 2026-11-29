@@ -1,0 +1,20 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Native iOS Save directly from focused description
+---
+- assertVisible: ".*QA copy refinement memory.*"
+- inputText: "Synthetic test description"
+- assertVisible: ".*Synthetic test description.*"
+- assertVisible: "Save"
+- takeScreenshot: keyboard-save
+- tapOn: "Save"
+- assertVisible: "Search Memories"
+- tapOn: "Search Memories"
+- assertVisible: ".*QA copy refinement memory.*"
+- tapOn: "Home"
+- tapOn: "Add Photo Memory"
+- scrollUntilVisible:
+    element: "To save, add a title and at least one photo (up to five)."
+    direction: DOWN
+- takeScreenshot: copy-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="EC Planning Boundary QA - iOS 27.0 - 3E5218A1-F7EE-424B-B6D0-20E4638D3B8A" tests="1" failures="1" time="17.116" timestamp="2026-11-29T13:15:31">
+    <testcase id="Verified saved dish and first budget" name="Verified saved dish and first budget" classname="Verified saved dish and first budget" file="/Volumes/FA-Development/Designs-by-FA/Development/Event-Command/EC-team-uiux-review-20261129/scripts/qa/uiux-ab-refinement/first-budget-ios-observed.yaml" time="17.11" timestamp="2026-11-29T13:15:31" status="ERROR">
+      <failure>Couldn't hide the keyboard. This can happen if the app uses a custom input or doesn't expose a standard dismiss action.</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

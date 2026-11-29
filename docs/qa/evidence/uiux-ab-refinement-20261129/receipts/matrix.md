@@ -1,0 +1,22 @@
+| Attempt | Tests | Failures | Seconds |
+|---|---:|---:|---:|
+| cd-android-r3 | 1 | 0 | 40.583 |
+| cd-android-xl | 1 | 1 | 8.092 |
+| cd-android-xl-r2 | 1 | 0 | 3.135 |
+| cd-ios-r1 | 1 | 1 | 50.943 |
+| cd-ios-r2 | 1 | 1 | 9.354 |
+| cd-ios-r3 | 1 | 0 | 8.217 |
+| cd-ios-xl | 1 | 0 | 31.538 |
+| ec-android-activity-r2 | 1 | 0 | 33.711 |
+| ec-android-dish-budget-r2 | 1 | 0 | 49.322 |
+| ec-android-xl | 1 | 0 | 18.993 |
+| ec-ios-activity-r1 | 1 | 0 | 22.565 |
+| ec-ios-budget-r3 | 1 | 1 | 17.116 |
+| ec-ios-budget-r4 | 1 | 1 | 18.762 |
+| ec-ios-budget-r5 | 1 | 0 | 3.634 |
+| ec-ios-dish-budget-r1 | 1 | 1 | 36.114 |
+| ec-ios-dish-budget-r2 | 1 | 1 | 29.904 |
+| ec-ios-dish-probe | 1 | 0 | 7.468 |
+| ec-ios-xl | 1 | 1 | 18.778 |
+| ec-ios-xl-r2 | 1 | 1 | 36.291 |
+| ec-ios-xl-r3 | 1 | 0 | 5.058 |

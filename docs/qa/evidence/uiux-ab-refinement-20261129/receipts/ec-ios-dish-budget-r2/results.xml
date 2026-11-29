@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="EC Planning Boundary QA - iOS 27.0 - 3E5218A1-F7EE-424B-B6D0-20E4638D3B8A" tests="1" failures="1" time="29.904" timestamp="2026-11-29T13:14:24">
+    <testcase id="Observed iOS dish field and budget creation" name="Observed iOS dish field and budget creation" classname="Observed iOS dish field and budget creation" file="/Volumes/FA-Development/Designs-by-FA/Development/Event-Command/EC-team-uiux-review-20261129/scripts/qa/uiux-ab-refinement/first-dish-budget-ios-observed.yaml" time="29.897" timestamp="2026-11-29T13:14:24" status="ERROR">
+      <failure>Assertion is false: "QA first dish" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

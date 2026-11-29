@@ -1,0 +1,29 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Native copy and Save - observed iOS field positions
+---
+- assertVisible: "Add Memory"
+- assertVisible: "To save, add a title and either a description or a photo."
+- tapOn:
+    point: "50%,38%"
+- inputText: "QA copy refinement memory"
+- assertVisible: ".*QA copy refinement memory.*"
+- hideKeyboard
+- tapOn:
+    point: "50%,49%"
+- inputText: "Synthetic test description"
+- assertVisible: ".*Synthetic test description.*"
+- assertVisible: "Save"
+- takeScreenshot: keyboard-save
+- hideKeyboard
+- tapOn: "Save"
+- assertVisible: "Search Memories"
+- tapOn: "Search Memories"
+- assertVisible: ".*QA copy refinement memory.*"
+- tapOn: "Home"
+- tapOn: "Add Photo Memory"
+- scrollUntilVisible:
+    element: "To save, add a title and at least one photo (up to five)."
+    direction: DOWN
+- takeScreenshot: copy-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

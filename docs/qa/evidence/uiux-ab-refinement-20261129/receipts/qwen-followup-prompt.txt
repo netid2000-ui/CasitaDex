@@ -1,0 +1,81 @@
+Independent review of actual changes, not other reviewers' conclusions. CD exact b1e5101 changed helper copy only; QA13 both OS normal save/search/photo copy and dark large-text flows passed. EC exact unchanged d5ce803 both native first dish, budget $25 and Run of Show with date picker, persisted exact records. EC iOS maximum text screenshot actually splits 'Guests' into Gu/est/s and Save partly visible after continued scroll; Android font scale 2.0 Save fully visible. Need options for reactive navigation without reducing system text or changing normal four tabs; critique claims based on source, avoid inventing user findings. Contrast fallback is Figma only. Under 180 words, identify real remaining gates.
+CD diff:
+commit b1e51014f35f565a3d9cbacbcdff9a8a8798d684
+Author: Francisco Franco <franciscofranco@FA-MAC-DEV-01.local>
+Date:   Sun Nov 29 12:49:36 2026 -0600
+
+    Clarify required title and content in both memory creation paths
+
+diff --git a/src/eng-screens.tsx b/src/eng-screens.tsx
+index 7978375..0631ffc 100644
+--- a/src/eng-screens.tsx
++++ b/src/eng-screens.tsx
+@@ -345,7 +345,7 @@ export function EngAdd(){
+         <PhotoSourceButton disabled={disabled||(form?.photos.length??0)>=5} onSelect={source=>void photo(source)}/>
+         {(form?.photos.length??0)>0?<Copy kind="small">Tap a photo to view or remove it. Maximum five.</Copy>:null}
+       </View>:null}
+-      <Copy kind="small" style={{color:colors.muted}}>{editingPhotoDraft?"Attach at least one photo; up to five photos per memory.":"Add a description or a photo to save your memory."}</Copy>
++      <Copy kind="small" style={{color:colors.muted}}>{editingPhotoDraft?"To save, add a title and at least one photo (up to five).":"To save, add a title and either a description or a photo."}</Copy>
+       <Pressable accessibilityRole="button" accessibilityLabel={showMemoryDetails?"Hide memory details":"Memory details"} accessibilityHint="Space, categories, location, notes and reference" accessibilityValue={{text:form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?"Details saved in draft":"No optional details entered"}} accessibilityState={{expanded:showMemoryDetails,disabled}} disabled={disabled} onPress={()=>setShowMemoryDetails(v=>!v)} style={{minHeight:48,paddingVertical:10,borderBottomWidth:1,borderColor:colors.separator}}><Copy style={{fontWeight:"700"}}>{showMemoryDetails?"Hide memory details ↑":"Memory details ›"}</Copy><Copy kind="small">Space, categories, location, notes and reference (optional){form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?" · Details saved in draft":""}</Copy></Pressable>
+       {showMemoryDetails?<View style={{gap:10}}>
+       <TaxonomyPicker label="Space" noun="Space" choices={e.snapshot?.data.spaces??[]} selected={form?.spaceId?[form.spaceId]:[]} disabled={disabled} onSelect={ids=>change({spaceId:ids[0]??null})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("space",name);id=next.data.spaces.at(-1)!.id;});return id;}}/>
+
+EC App.tsx lines 220-248 and 478-506:
+              <View style={styles.accessibleCurrent}>
+                {(() => {
+                  const current = tab === 'Documents'
+                    ? { key: 'Documents' as const, label: 'Documents', icon: FileText }
+                    : tab === 'Budget'
+                    ? { key: 'Budget' as const, label: 'Budget', icon: CircleDollarSign }
+                    : tab === 'Attention'
+                    ? { key: 'Attention' as const, label: 'Attention', icon: BellRing }
+                    : tabs.find((item) => item.key === tab) ?? { key: 'Themes' as const, label: 'Event themes', icon: BellRing };
+                  const CurrentIcon = current.icon;
+                  return (
+                    <>
+                      <CurrentIcon size={20} color={darkMode ? colors.action : colors.plum} strokeWidth={2.5} />
+                      <Text style={[styles.accessibleCurrentLabel, darkMode && { color: colors.ink }]}>{current.label}</Text>
+                    </>
+                  );
+                })()}
+              </View>
+              <Pressable
+                style={[styles.menuButton, darkMode && { backgroundColor: colors.surface }]}
+                onPress={() => setMenuOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Open navigation menu"
+                accessibilityHint="Shows Home, Guests, Tasks, and More; Budget is under More"
+                accessibilityState={{ expanded: menuOpen }}
+              >
+                <Menu size={22} color={darkMode ? colors.action : colors.plum} strokeWidth={2.5} />
+                <Text style={[styles.menuButtonLabel, darkMode && { color: colors.ink }]}>Menu</Text>
+              </Pressable>
+  accessibleCurrent: {
+    flex: 1,
+    minHeight: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  accessibleCurrentLabel: {
+    flexShrink: 1,
+    color: colors.plum,
+    fontSize: 16,
+    fontWeight: '900',
+  },
+  menuButton: {
+    minWidth: 112,
+    minHeight: 52,
+    borderRadius: 16,
+    backgroundColor: colors.lilac,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+  },
+  menuButtonLabel: {
+    color: colors.plum,
+    fontSize: 16,
+    fontWeight: '900',
+  },

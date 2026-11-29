@@ -1,0 +1,36 @@
+{
+  "dishes": [
+    {
+      "id": "local-mx27w7m6-ruy7ffflkyr",
+      "name": "QA first dish",
+      "course": "Main",
+      "contributor": ""
+    }
+  ],
+  "budget": [
+    {
+      "name": "QA first budget",
+      "category": "Supplies",
+      "plannedMinor": 2500,
+      "id": "local-mx27ynet-nn9zi2w8ybm",
+      "planned": 25,
+      "actualMinor": 0,
+      "actual": 0,
+      "status": "planned"
+    }
+  ],
+  "runOfShow": [
+    {
+      "item": "QA first activity",
+      "time": "5:00\u202fPM",
+      "startsAt": "2026-12-01T23:00:00.000Z",
+      "location": "",
+      "notes": "",
+      "sortOrder": 0,
+      "removalSignature": "local-mx27umm0-5ru2azqjimd",
+      "id": "local-mx27umm0-c9yahyqcbnu",
+      "status": "planned"
+    }
+  ]
+}
+PASS synthetic first records persisted
