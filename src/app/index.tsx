@@ -14,7 +14,8 @@ import {createHomeRefreshGate,sameHomeDraft,type HomeRead,type HomeCommand} from
 function FigmaNativeHome(){
  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
  const [error,setError]=useState('');
- const [loadAttempt,setLoadAttempt]=useState(0);
+ const loadAttempt=useRef(0);
+ const focusedOwner=useRef<number|null>(null);
  const [loading,setLoading]=useState(true);
  const [actionBusy,setActionBusy]=useState(false);
  const [retrying,setRetrying]=useState(false);
@@ -33,13 +34,14 @@ function FigmaNativeHome(){
   // The last verified snapshot is presentation only; commands never use it for authority.
   setError(message);setLoading(false);retryLock.current=false;setRetrying(false);
  },[]);
- useFocusEffect(useCallback(()=>{
-  const owner=gate.current.enter(),read=gate.current.beginRead(owner);
-  setActionBusy(false);setLoading(verified.current===null);
+ const refresh=useCallback((owner:number)=>{
+  if(!gate.current.isFocused(owner))return;
+  const read=gate.current.beginRead(owner),attempt=++loadAttempt.current;
+  setLoading(verified.current===null);
   void (async()=>{
    let store:Awaited<ReturnType<typeof getEngStore>>,loaded:EngSnapshot;
    try {store=await getEngStore();loaded=await store.load();}
-   catch(error){console.warn('Home store load failed',loadAttempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
+   catch(error){console.warn('Home store load failed',attempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
    publish(read,loaded);
    if(Constants.expoConfig?.extra?.parityQaSeed===true&&gate.current.isCurrentRead(read)){
     try {
@@ -54,16 +56,21 @@ function FigmaNativeHome(){
     }
    }
   })();
-  return ()=>{gate.current.leave(owner);clearNavigationTimer();setActionBusy(false);};
- },[loadAttempt,publish,publishFailure,clearNavigationTimer]));
+ },[publish,publishFailure]);
+ useFocusEffect(useCallback(()=>{
+  const owner=gate.current.enter();focusedOwner.current=owner;setActionBusy(false);refresh(owner);
+  return ()=>{
+   gate.current.leave(owner);focusedOwner.current=null;clearNavigationTimer();retryLock.current=false;setRetrying(false);setActionBusy(false);
+  };
+ },[refresh,clearNavigationTimer]));
  const finish=(owner:HomeCommand)=>{if(gate.current.finishCommand(owner)){clearNavigationTimer();setActionBusy(false);}};
  const navigate=(owner:HomeCommand,target:Parameters<typeof router.push>[0])=>{
   if(!gate.current.ownsCommand(owner))return;
   // A successful push normally blurs Home. Recover rather than lock the screen indefinitely if it does not.
   clearNavigationTimer();navigationTimer.current=setTimeout(()=>{
-   if(gate.current.ownsCommand(owner)){setError('Could not confirm navigation. Please try again.');finish(owner);}
+   if(gate.current.ownsCommand(owner)){finish(owner);Alert.alert('Navigation not confirmed','Please try again if the screen did not open.');}
   },5000);
-  router.push(target);
+  try{router.push(target);}catch{finish(owner);Alert.alert('Could not open screen','Please try again.');}
  };
  const action=(kind:HomeActionKind)=>{
   if(retryLock.current)return;
@@ -122,7 +129,7 @@ function FigmaNativeHome(){
  };
  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
   {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
-  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label={retrying?'Retrying…':'Retry loading memories'} disabled={actionBusy||retrying} onPress={()=>{if(gate.current.hasCommand()||retryLock.current)return;retryLock.current=true;setRetrying(true);setLoading(verified.current===null);setLoadAttempt(n=>n+1);}}/></>:null}
+  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label={retrying?'Retrying…':'Retry loading memories'} disabled={actionBusy||retrying} onPress={()=>{const owner=focusedOwner.current;if(owner===null||!gate.current.isFocused(owner)||gate.current.hasCommand()||retryLock.current)return;retryLock.current=true;setRetrying(true);refresh(owner);}}/></>:null}
   <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy||retrying} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(retryLock.current)return;const owner=gate.current.beginCommand();if(!owner)return;setActionBusy(true);try{navigate(owner,{pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}catch{setError("Could not open Find. Please try again.");finish(owner);}}}/>
  </ScrollView>;
 }

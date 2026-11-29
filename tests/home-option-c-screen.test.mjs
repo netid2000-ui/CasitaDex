@@ -43,7 +43,7 @@ test('focus loss invalidates an outstanding command and confirmed discard never 
 });
 test('failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation',async()=>{
  const h=harness();h.focus();await settle();h.reject(0);await settle();assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
- h.retry().onPress();h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
+ h.retry().onPress();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
  h.resolve(1,snap());await settle();
  h.home().onAction('reminder');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
  h.home().onAction('reminder');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();assert.deepEqual(h.routes,['/reminders-manage?mode=new&origin=home']);
@@ -75,7 +75,7 @@ test('a cached presentation survives refocus read failure but cannot authorize a
 test('navigation no-blur watchdog recovers a command lock and blur removes it',async()=>{
  const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
  h.home().onAction('memory');await settle();h.resolve(1,snap());await settle();
- assert.equal(h.home().actionBusy,true);h.expireNavigation();assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
+ assert.equal(h.home().actionBusy,true);h.expireNavigation();assert.equal(h.home().actionBusy,false);assert.equal(h.alerts.at(-1)[0],'Navigation not confirmed');
  h.home().onAction('photo');await settle();h.resolve(2,snap());await settle();h.blur();h.expireNavigation();
  assert.equal(h.home().actionBusy,false);
 });
@@ -83,8 +83,8 @@ test('cached retry is explicit and single flight; Android positive button is Res
  const h=harness('android');h.focus();await settle();h.resolve(0,snap());await settle();
  h.blur();h.focus();await settle();h.reject(1);await settle();
  h.retry().onPress();assert.equal(h.retry().label,'Retrying…');assert.equal(h.retry().disabled,true);
- h.home().onAction('memory');await settle();assert.equal(h.reads.length,2);
- h.blur();h.focus();await settle();h.resolve(2,snap());await settle();
+ h.home().onAction('memory');await settle();assert.equal(h.reads.length,3);
+ h.resolve(2,snap());await settle();
  h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
  assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Discard draft and start new','Resume draft']);
 });
@@ -94,4 +94,20 @@ test('Find double tap pushes only once and navigation recovery allows retry',asy
  h.home().onFind();h.home().onFind();assert.equal(h.routes.length,1);
  h.expireNavigation();assert.equal(h.home().actionBusy,false);
  h.home().onFind();assert.equal(h.routes.length,2);
+});
+
+test('interrupted explicit retry does not block fresh commands after refocus',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.blur();h.focus();await settle();h.reject(1);await settle();h.retry().onPress();await settle();
+ h.blur();h.focus();await settle();assert.equal(h.home().actionBusy,false);
+ h.home().onAction('memory');await settle();h.resolve(4,snap());await settle();
+ h.resolve(2,snap({id:'stale',checkpoint:1}));h.resolve(3,snap());await settle();
+ assert.deepEqual(h.routes,['/add']);assert.equal(h.home().draftPending,false);
+});
+test('vanished draft cannot be resumed or discarded from old alert',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onAction('memory');await settle();h.resolve(1,snap({id:'A',checkpoint:1}));await settle();
+ assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Resume draft','Discard draft and start new']);
+ h.alerts[0][2][1].onPress();await settle();h.resolve(2,snap());await settle();
+ assert.deepEqual(h.routes,[]);assert.deepEqual(h.discards,[]);assert.equal(h.home().actionBusy,false);
 });
