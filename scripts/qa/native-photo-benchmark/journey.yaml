@@ -1,0 +1,80 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Option C photo-heavy native journey
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- assertNotVisible: "Retry loading memories"
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- extendedWaitUntil:
+    visible: "${COUNT} results"
+    timeout: 30000
+- takeScreenshot: full-find
+- tapOn:
+    id: "find-query"
+- inputText: "Benchmark item 001"
+- assertVisible: "1 result"
+- hideKeyboard
+- takeScreenshot: find-query
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Photos"
+- extendedWaitUntil:
+    visible: "View photo 1 of Benchmark item 001 full screen"
+    timeout: 30000
+- takeScreenshot: gallery
+- tapOn: "View photo 1 of Benchmark item 001 full screen"
+- assertVisible: "Photo 1 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-one
+- tapOn: "Next photo"
+- assertVisible: "Photo 2 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-two
+- tapOn: "Close photo"
+- assertVisible: "View photo 1 of Benchmark item 001 full screen"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,48%"
+- inputText: "Benchmark synthetic draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- assertVisible: "Resume draft"
+- takeScreenshot: draft-alert
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Resume draft"
+- tapOn: "Resume draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- tapOn: "Discard draft and start new"
+- assertVisible: "Memory name (Required)"
+- assertNotVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-discard-new-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
