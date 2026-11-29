@@ -4,7 +4,7 @@ import {router,useLocalSearchParams} from 'expo-router';
 import {useData} from '../state';
 import {useFigmaTheme} from '../figma-first/tokens';
 import {appleSandbox,playCatalogEnabled,localPlusCheckout,localPlusPrice,plusPurchases} from '../plus-purchase-runtime';
-import {plusEntitlements} from '../plus-entitlement-runtime';
+import {plusEntitlements,memoryLimitEnforcementEnabled} from '../plus-entitlement-runtime';
 import {plusPurchaseMessage} from '../plus-purchase-message';
 
 export default function Plus(){
@@ -71,7 +71,7 @@ export default function Plus(){
    <Text style={text}>Save up to 20 active and archived memories with up to five photos per memory. Recently Deleted does not count. Recover an existing compatible full backup, including photos, even above 20. Previously recovered active or archived memories may return from Recently Deleted within the retained collection size. New additions above 20 require Plus; limited text imports remain subject to the Free limit. Search, edit, share individual memories and selected photos, or export a readable text report (not a backup).</Text>
    <Text accessibilityRole="header" style={{...text,fontWeight:'700'}}>Plus · US$25.99 once</Text>
    <Text style={text}>Remove the memory-count limit. Keep the same five-photo limit per memory as Free. Create and share full backups, including photos, and restore other memories without the memory-count limit.</Text>
-   <Text style={{...text,color:fg.secondaryInk}}>{playCatalogEnabled?(localPlusCheckout?'Google Play test checkout. Select a test payment method.':'Google Play price preview. Checkout is unavailable in this build.'):appleSandbox?'Apple sandbox test purchase.':localPlusCheckout?'Local StoreKit testing only · No real charge. Full backup creation and bounded Free recovery are connected in this test build.':'Preview · Plus features are being implemented. Purchases and the free-plan limit are not enabled in this build.'}</Text>
+   <Text style={{...text,color:fg.secondaryInk}}>{playCatalogEnabled?(localPlusCheckout?'Google Play test checkout. Select a test payment method.':'Google Play price preview. Checkout is unavailable in this build.'):appleSandbox?'Apple sandbox test purchase.':localPlusCheckout?'Local StoreKit testing only · No real charge. Full backup creation and bounded Free recovery are connected in this test build.':memoryLimitEnforcementEnabled?'QA preview · Real purchases are disabled. The Free memory-count limit and bounded recovery are enabled for testing.':'Preview · Real purchases and the Free memory-count limit are disabled in this build.'}</Text>
    <Pressable accessibilityRole="button" onPress={leave} style={button}><Text style={text}>Not now</Text></Pressable>
   </ScrollView>
  </View>;
