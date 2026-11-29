@@ -51,3 +51,52 @@ test('real synthetic SQLite two independent connections serialize journal and sc
   assert.equal(raw[0].prepare('SELECT count(*) AS n FROM reminders').get().n,1);
  }finally{for(const db of raw)try{db.close()}catch{};rmSync(folder,{recursive:true,force:true});}
 });
+test('eager collection initialization does not mark media verified or alter saved state',async()=>{
+ const {setup,add,png}=await import('./eng-fixture.mjs');
+ const {createEngStore}=await import('../src/eng-store.ts');
+ const x=setup();
+ try{
+  const saved=await add(x.store),mem=saved.data.memories.at(-1);
+  const s=await x.store.addMemoryPhoto(mem.id,png);
+  const path=s.data.media.media[0].path;
+  const rawBefore=x.raw.prepare('SELECT payload FROM eng_state_v2').get().payload;
+  let migration=0,checked=[];
+  const fresh=createEngStore(x.db,x.port,async()=>{migration++;throw Error('must not migrate existing state')},{startupStep:async(p,fn)=>{checked.push(p);return fn()}});
+  await Promise.all([fresh.initialize(),fresh.initialize()]);
+  assert.equal(checked.filter(p=>p==='collection-schema').length,1);assert.equal(migration,0);
+  assert.equal(x.raw.prepare('SELECT payload FROM eng_state_v2').get().payload,rawBefore);
+  x.files.set(path,Uint8Array.of(0));await assert.rejects(fresh.load(),/Media byte count mismatch/);
+  assert.equal(x.raw.prepare('SELECT payload FROM eng_state_v2').get().payload,rawBefore);
+  x.files.set(path,png);assert.deepEqual(await fresh.load(),s);
+ }finally{x.close()}
+});
+test('open rejection has no cleanup or automatic retry; queue advances',async()=>{
+ let opens=0,initializes=0;const events=[],reports=[],q=createSqliteBootstrapCoordinator(x=>reports.push(x));
+ const bad=q.run('collection',async()=>{opens++;throw Error('synthetic open failure')},async()=>{initializes++});
+ const next=q.run('reminders',async()=>fake('next',events,'wal'),async()=>true);
+ await assert.rejects(bad,/synthetic open failure/);assert.equal(await next,true);
+ assert.equal(opens,1);assert.equal(initializes,0);assert.deepEqual(reports.map(x=>x.phase),['open']);assert.equal(events.includes('next:close'),false);
+});
+test('warning-only stall never rejects, releases the FIFO, or retries a live operation',async()=>{
+ const events=[],reports=[],q=createSqliteBootstrapCoordinator(e=>reports.push(e),5),gate=deferred(),entered=deferred();
+ let opens=0;
+ const first=q.run('collection',async()=>{opens++;return fake('a',events,'wal')},async(_db,step)=>step('collection-schema',async()=>{entered.resolve();await gate.promise;return 'first'}));
+ await entered.promise;
+ const second=q.run('reminders',async()=>{opens++;return fake('b',events,'wal')},async()=>42);
+ await new Promise(r=>setTimeout(r,30));
+ assert.equal(opens,1);assert.equal(reports.filter(x=>x.kind==='stall').length,1);
+ assert.equal(reports[0].phase,'collection-schema');
+ gate.resolve();assert.deepEqual(await Promise.all([first,second]),['first',42]);assert.equal(opens,2);
+});
+test('local diagnostic recorder keeps latest eight fixed events and coalesces delayed writes',async()=>{
+ const {createSqliteDiagnosticRecorder,sqliteStartupDiagnosticKey}=await import('../src/sqlite-bootstrap.ts');
+ const gate=deferred(),writes=[];let count=0;
+ const rec=createSqliteDiagnosticRecorder(async(k,v)=>{assert.equal(k,sqliteStartupDiagnosticKey);writes.push(JSON.parse(v));if(++count===1)await gate.promise;});
+ rec.record({owner:'collection',phase:'journal-read',kind:'sqlite'});
+ await Promise.resolve();
+ for(let i=0;i<12;i++)rec.record({owner:'reminders',phase:'reminder-schema',kind:'stall',elapsedMs:i});
+ assert.equal(writes.length,1);gate.resolve();await rec.flush();
+ assert.equal(writes.length,2);assert.equal(writes.at(-1).events.length,8);
+ assert.equal(writes.at(-1).events.at(-1).elapsedMs,11);
+ const fail=createSqliteDiagnosticRecorder(async()=>{throw Error('storage unavailable')});fail.record({owner:'collection',phase:'open',kind:'other'});await fail.flush();
+});

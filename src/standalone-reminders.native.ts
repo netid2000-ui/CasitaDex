@@ -1,6 +1,6 @@
 import { nextReminderDay, validReminderDay, type RepeatSchedule } from "./reminder-recurrence";
 import { openDatabaseAsync } from "expo-sqlite";
-import { sqliteBootstrap } from "./sqlite-bootstrap";
+import { sqliteBootstrap } from "./sqlite-bootstrap-runtime.native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { reconcileReminderNotifications,readReminderAlertCoverage,readTitleBearingReminderCount } from "./reminder-alerts.native";
 import { createLatestReminderRefresh } from "./reminder-refresh-queue";

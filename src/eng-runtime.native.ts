@@ -5,7 +5,7 @@ import {sqliteWriteTransaction} from "./sqlite-write-transaction";
 import Constants from "expo-constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { openDatabaseAsync } from "expo-sqlite";
-import { sqliteBootstrap } from "./sqlite-bootstrap";
+import { sqliteBootstrap } from "./sqlite-bootstrap-runtime.native";
 import { File, FileMode, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import * as DocumentPicker from "expo-document-picker";
