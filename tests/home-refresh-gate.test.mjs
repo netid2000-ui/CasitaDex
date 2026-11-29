@@ -38,8 +38,10 @@ test('draft confirmation compares the captured id and checkpoint, not the latest
  for(const current of [null,undefined,{id:'a',checkpoint:2},{id:'b',checkpoint:1}])assert.equal(sameHomeDraft(expected,current),false);
 });
 test('real sqlite store rejects a stale confirmation and preserves newer draft and saved data',async()=>{
- const {store,close}=setup();
+ const {verified}=await import('./eng-fixture.mjs');
+ const {store,close}=setup(verified());
  try{
+  const saved=(await store.load()).data.memories;
   const d={...newEngDraft(),checkpoint:1,title:'Synthetic home draft',answer:'first'};
   await store.checkpoint(d);const confirmed=(await store.load()).draft;
   await store.checkpoint({...d,checkpoint:2,answer:'newer'});
@@ -50,6 +52,7 @@ test('real sqlite store rejects a stale confirmation and preserves newer draft a
   await store.checkpoint(replacement);
   await assert.rejects(store.discard(confirmed.id,confirmed.checkpoint),/Draft changed/);
   assert.equal((await store.load()).draft.id,replacement.id);
+  assert.deepEqual((await store.load()).data.memories,saved);
  }finally{close();}
 });
 test('fresh verification reads a synthetic 100-memory collection without changing it',async()=>{

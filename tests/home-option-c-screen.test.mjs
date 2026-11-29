@@ -9,20 +9,20 @@ const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.Common
 const snap=(draft=null)=>({draft,data:{memories:[]},attempts:{}});
 const settle=async()=>{for(let i=0;i<25;i++)await Promise.resolve();};
 function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject};}
-function harness(){
- let cursor=0,focusEffect,cleanup;const slots=[],reads=[],routes=[],alerts=[],discards=[];
+function harness(platform="ios"){
+ let cursor=0,focusEffect,cleanup;const slots=[],reads=[],routes=[],alerts=[],discards=[],timers=new Map();let timerId=0;
  const react={createElement:(type,props,...children)=>({type,props:{...props,children}}),useCallback:fn=>fn,useRef:v=>{const i=cursor++;return slots[i]??={current:v};},useState:v=>{const i=cursor++;if(!(i in slots))slots[i]=v;return[slots[i],n=>{slots[i]=typeof n==='function'?n(slots[i]):n;}];}};
  const store={load:()=>{const d=deferred();reads.push(d);return d.promise;},discard:async(...args)=>{discards.push(args);}};
- const modules={react,'react-native':{Alert:{alert:(...args)=>alerts.push(args)},ScrollView:'ScrollView'},'expo-router':{router:{push:x=>routes.push(x)},useFocusEffect:fn=>{focusEffect=fn;}},
+ const modules={react,'react-native':{Alert:{alert:(...args)=>alerts.push(args)},Platform:{OS:platform},ScrollView:'ScrollView'},'expo-router':{router:{push:x=>routes.push(x)},useFocusEffect:fn=>{focusEffect=fn;}},
  'expo-constants':{expoConfig:{extra:{parityQaSeed:false}}},'../find-context':{beginFreshFind:()=>1},'../qa-illustration-bytes':{},'../eng-runtime':{getEngStore:async()=>store},'../ui':{Button:'Button',Copy:'Copy',useTheme:()=>({colors:{ink:'black'}})},'../figma-first/FigmaHome':{FigmaHome:'FigmaHome'},'../home-refresh-gate':{createHomeRefreshGate,sameHomeDraft}};
- const exports={};vm.runInNewContext(js,{exports,require:key=>{if(!(key in modules))throw Error('Unexpected dependency '+key);return modules[key];},console:{warn(){}}});
+ const exports={};vm.runInNewContext(js,{exports,require:key=>{if(!(key in modules))throw Error('Unexpected dependency '+key);return modules[key];},console:{warn(){}},setTimeout:fn=>{const id=++timerId;timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id)});
  // Home default renders the nested component; execute it with the actual source hooks.
  function render(){cursor=0;const outer=exports.default();return outer.type(outer.props);}
  function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
  const home=()=>nodes(render()).find(n=>n.type==='FigmaHome').props;
  const hasText=text=>nodes(render()).some(n=>n.type==='Copy'&&n.props.children.includes(text));
- const retry=()=>nodes(render()).find(n=>n.type==='Button'&&n.props.label==='Retry loading memories')?.props;
- return {reads,routes,alerts,discards,home,hasText,retry,focus(){render();cleanup=focusEffect();},blur(){cleanup?.();},resolve(i,value){reads[i].resolve(value);},reject(i){reads[i].reject(Error('Synthetic read rejection'));}};
+ const retry=()=>nodes(render()).find(n=>n.type==='Button'&&['Retry loading memories','Retrying…'].includes(n.props.label))?.props;
+ return {reads,routes,alerts,discards,home,hasText,retry,expireNavigation(){for(const fn of [...timers.values()])fn();},focus(){render();cleanup=focusEffect();},blur(){cleanup?.();},resolve(i,value){reads[i].resolve(value);},reject(i){reads[i].reject(Error('Synthetic read rejection'));}};
 }
 test('cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation',async()=>{
  const h=harness();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
@@ -70,4 +70,21 @@ test('a cached presentation survives refocus read failure but cannot authorize a
  assert.equal(h.home().draftPending,true);assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
  h.home().onAction('photo');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);
  h.home().onAction('photo');await settle();h.resolve(3,snap());await settle();assert.deepEqual(h.routes,['/add?mode=photo']);
+});
+
+test('navigation no-blur watchdog recovers a command lock and blur removes it',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onAction('memory');await settle();h.resolve(1,snap());await settle();
+ assert.equal(h.home().actionBusy,true);h.expireNavigation();assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
+ h.home().onAction('photo');await settle();h.resolve(2,snap());await settle();h.blur();h.expireNavigation();
+ assert.equal(h.home().actionBusy,false);
+});
+test('cached retry is explicit and single flight; Android positive button is Resume',async()=>{
+ const h=harness('android');h.focus();await settle();h.resolve(0,snap());await settle();
+ h.blur();h.focus();await settle();h.reject(1);await settle();
+ h.retry().onPress();assert.equal(h.retry().label,'Retrying…');assert.equal(h.retry().disabled,true);
+ h.home().onAction('memory');await settle();assert.equal(h.reads.length,2);
+ h.blur();h.focus();await settle();h.resolve(2,snap());await settle();
+ h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
+ assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Discard draft and start new','Resume draft']);
 });
