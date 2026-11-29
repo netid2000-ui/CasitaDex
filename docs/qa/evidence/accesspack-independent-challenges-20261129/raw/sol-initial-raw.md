@@ -1,0 +1,19 @@
+**The Mac SQLite benchmark and source unit tests are not release evidence.** Neither shows when a screen becomes usable, whether typing stutters during photo decoding, or whether an acknowledged save survives process death. Treat the following as a proposed protocol, not verified results.
+
+### Bounded device matrix
+Use one older supported iPhone and one low-end supported Android. Run release-equivalent builds without a debugger, in airplane mode with Wi‑Fi off. Record build, OS, device, refresh rate, free storage, thermal state and Android compilation mode. Use deterministic synthetic fixtures and reset mutations between runs. Take five screening samples per journey at each size, then 30 measured runs at maximum size and at any anomalous tier. Report per-device, per-tier p50/p95, sample count and worst run; 30 samples give only a rough tail estimate. For cold launch, start with the process dead and data intact; don’t call that a cold filesystem cache.
+
+### Workloads and provisional gates
+| Journey | Measure and gate |
+|---|---|
+| **Both: cold launch and navigation** | Launch to populated, tappable Home **p95 ≤2 s**; tap to usable destination and back **≤300 ms**. A splash screen or JS callback is not the endpoint. |
+| **A: 20/50/100 memories** | Seed two linked JPEGs per memory plus 25 unlinked files; fix dimensions and byte-size distribution. On Home, return after an edit and a reminder-state change; require correct content **≤500 ms**, with no blanking, spinner flash or scroll jump. In Add, focus the real keyboard, type, back out, resume, save and reopen. Key-to-visible echo **≤100 ms**. Kill after the draft is acknowledged; require exact text and attachment recovery. In Find, test title/description hits and a miss; final keystroke to correct results **≤300 ms**, including debounce. In Photos, scroll, open and return; first visible thumbnails **≤750 ms** and no incorrect associations. |
+| **B: 10/31/100/1,000 guests** | Switch between seeded events in both directions across adjacent tiers; exercise guest filtering, RSVP edits and navigation through linked tasks, dishes, budget and timeline. Event switch to correct usable data **≤500 ms**; local save to acknowledgement **≤500 ms**, then kill/relaunch and verify the edit and dependent totals. No stale rows from the previous event. |
+| **Restore** | At maximum size, restore each supported backup once uninterrupted (**≤30 s**, progress visible **≤1 s**) and kill at staging, mid-write and the commit boundary, three times each. Reopen offline: require either the complete old state or complete restored state, never a mixture. Check counts, links, file hashes and reminder state against fixture manifests. One integrity failure blocks release. |
+
+Latency limits are provisional interaction budgets, not measured baselines. During scrolling, typing and transitions, target **≤5% missed frame deadlines** at the device’s refresh rate. Report peak and settled process memory where measurable; after ten repeated navigation loops, flag **>10% settled growth** for investigation, not as proof of a leak.
+
+### Evidence and spending
+Use XCUITest/XCTest signposts, launch/hitch/memory metrics and Instruments on iOS; UI Automator/Macrobenchmark and Perfetto on Android. Correlate input, native presentation and durable-commit markers; retain raw timings, representative traces, failure recordings and manifest diffs. Gate timing, keyboard, rendering and memory on physical devices; simulators/emulators are cheap for script development and repeated recovery checks, not timing sign-off. ([developer.apple.com](https://developer.apple.com/documentation/xctest/performance-tests?changes=_3&utm_source=openai))
+
+Borrow devices and start with scripted smoke tests. Don’t add full-text search, replace SQLite, rewrite screens natively or build a custom photo cache until traces identify the bottleneck. Fix reproducible integrity failures without waiting for performance data.

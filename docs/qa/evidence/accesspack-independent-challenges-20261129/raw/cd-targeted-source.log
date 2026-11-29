@@ -1,0 +1,69 @@
+(node:19493) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/eng-find.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENG search 0 memories 0ms
+ENG search 1 memories 0ms
+ENG search 500 memories 1ms
+ENG search 5000 memories 7ms
+✔ multiword prefix search ANDs across fields and labels; identifiers remain exact and exact titles rank first (2.760791ms)
+✔ category ANY, uncategorized, confidence, reminder, attachment and lifecycle filters compose honestly (0.184917ms)
+✔ Home limits reminders to two oldest due active obligations and recents to two with stable legacy fallback (4.085875ms)
+✔ search index and bounded result production work at 0, 1, 500 and 5000 memories (9.000583ms)
+✔ duplicate advisory includes trash, exact normalized title/answer, matching photos, but does not flag title alone (0.377875ms)
+✔ dimension queries normalize x, multiplication signs and spacing in stored values and queries (1.865ms)
+✔ Find matches exact part numbers in Reference alongside words from other fields (0.069584ms)
+(node:19494) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/find-context.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fresh entry clears stale query, filters, page and scroll; result return keeps context (0.631125ms)
+✔ Location is scoped by Space and normalized with existing taxonomy semantics (0.129375ms)
+✔ Location choices are alphabetical, disambiguated, and restricted by selected Space (3.535583ms)
+✔ all text/Space/Category/photo/Location filter combinations intersect correctly (1.647416ms)
+✔ paging does not omit or duplicate results, and shrunk filter results clamp safely (0.100542ms)
+(node:19495) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/sqlite-repository.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unfinished native draft survives reopening and stays outside saved/searchable cards (4.12225ms)
+✔ ENG save commits card, attempt and draft consumption together; replay cannot duplicate (3.217875ms)
+✔ card insert failure rolls back memory, recovery marker, attempt and draft consumption (2.736916ms)
+✔ failure consuming draft rolls back an already inserted card and attempt (1.655125ms)
+✔ stale, conflicting and different drafts cannot overwrite the durable unfinished draft (1.659167ms)
+✔ invalid content or missing Space fails without consuming the draft (1.576042ms)
+✔ saving a text draft preserves existing media parents and captures recovery manifest (1.794625ms)
+✔ discard affects only the confirmed draft; successful save rejects late checkpoint recreation (2.173292ms)
+✔ unknown or absent draft fields fail closed without overwriting prior bytes (1.470167ms)
+(node:19496) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/plus-entitlement-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unavailable native support never queries or grants (0.630041ms)
+✔ startup verifies ownership and delayed revocation updates shared state (4.453125ms)
+✔ event during verification discards stale ownership and requeries once (1.434833ms)
+✔ verification errors and invalid results preserve last verified ownership (0.655125ms)
+✔ late response after stop cannot overwrite a restarted session (0.569083ms)
+✔ start is idempotent and snapshots cannot be mutated (0.572625ms)
+✔ native verified cache survives fresh store and is labeled cached; successful revocation clears it (0.515542ms)
+(node:19497) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-sqlite-bootstrap-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds (15.194125ms)
+✔ Plus allows above limit; refund blocks only new saves and preserves oversized collection (10.426542ms)
+✔ unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected (0.078292ms)
+✔ upgrading at twenty saves the same photo-backed draft exactly once (9.261166ms)
+✔ Recently Deleted frees a slot; archive and unarchive preserve count; at-cap restores are atomic (10.941292ms)
+✔ bulk restore reserves all slots at once and retains data when blocked (11.212ms)
+✔ over-cap legitimate data remains editable and shareable; deletion to 19 lets restore once (9.903833ms)
+✔ Free external restore counts incoming active and archived, not the replaced collection; over-cap staging and commit preserve data (9.484958ms)
+✔ v4 replacement rechecks Free cap at commit and keeps previous reminders and collection (8.688125ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.027875
