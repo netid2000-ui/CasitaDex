@@ -1,0 +1,10 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn:
+    point: "50%,60%"
+- inputText: "Synthetic new memory attempt"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: ".*Your free plan includes 20 saved memories.*"
+    timeout: 15000
+- takeScreenshot: new-addition-blocked

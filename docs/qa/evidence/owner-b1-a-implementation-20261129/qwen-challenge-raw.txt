@@ -1,0 +1,32 @@
+The provided source facts address several aspects of a system, including memory capacity requirements, orientation handling, and recovery mechanisms. Here's a concise summary of the key points:
+
+1. **Memory Capacity Requirements**:
+   - The code checks if `incomingCount` is truthy and `recoveryKind` is not "full" before calling `options.requireMemoryCapacity`.
+   - The value `0` in the function call likely represents a complete replacement rather than merging existing records.
+   - Unsupported values are handled through a limited gate.
+
+2. **Orientation Handling**:
+   - The system distinguishes between portrait, upside down, landscape-left, and landscape-right orientations.
+   - The `isLandscape` variable is determined by comparing `width` and `height`.
+   - The `menuSheetMaximumLandscape` is applied for very large Chrome and landscape orientation.
+
+3. **Max Height and Padding**:
+   - The maximum height is set to `100%`, with padding of `4` at the top and `8` at the bottom.
+
+4. **iOS and Android Orientation Issues**:
+   - iOS orientations are confirmed with actual Exif rotation.
+   - Route and More/Close are passed.
+   - Android orientations pass but actual landscape screenshots remain portrait, indicating an unresolved issue.
+
+5. **Memory Restores and Drafts**:
+   - CD native full v4 memory restores and blocked addition with draft preservation are handled.
+   - Exact data/photo/reminder/previous state are audited.
+
+6. **Recently Deleted Restore**:
+   - Recently Deleted restore remains under the ordinary cap, meaning a recovered over-cap user who accidentally deletes a memory may not be able to recover it without Plus.
+
+7. **Lifecycle Rules**:
+   - The owner B1 approved existing edit/read/share but did not alter the lifecycle rule.
+   - The comparison between retaining the clear current rule and bounded recovery within previously recovered count helps identify any evidence-based remaining objections.
+
+Overall, the provided facts cover various aspects of system functionality, including memory management, orientation handling, and recovery mechanisms. The

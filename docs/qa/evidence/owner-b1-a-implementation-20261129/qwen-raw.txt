@@ -1,0 +1,25 @@
+### Product Consistency
+- **Concern**: The `stageRestore`, `restore`, and `restoreV4` functions now accept a `recoveryKind` parameter, which is not used in the function bodies. This inconsistency could lead to confusion and potential bugs if the parameter is intended to be used elsewhere.
+- **Recommendation**: Ensure that the `recoveryKind` parameter is utilized within the functions or remove it if it is not needed.
+
+### Accessible UI
+- **Concern**: The `EventCommandShell` component now supports multiple orientations, but the `menuSheetMaximumLandscape` style does not account for the new orientations. This could result in layout issues on landscape devices.
+- **Recommendation**: Update the `menuSheetMaximumLandscape` style to handle all supported orientations properly.
+
+### Legitimate User Acceptance Coverage
+- **Concern**: The `archiveRecoveryKind` function is used to determine the type of archive recovery, but it does not cover all possible archive formats. This could lead to incorrect recovery types.
+- **Recommendation**: Ensure that the `archiveRecoveryKind` function covers all possible archive formats and update the documentation to reflect this.
+
+### Data Preservation
+- **Concern**: The `stageRestore`, `restore`, and `restoreV4` functions do not grant Plus or new capacity when restoring a full archive. However, the `countedMemories` function does not account for the existing capacity when calculating the required capacity. This could lead to data loss if the existing capacity is not sufficient.
+- **Recommendation**: Ensure that the `countedMemories` function accounts for the existing capacity when calculating the required capacity and update the documentation to reflect this.
+
+### Uncertainty
+- **Uncertainty**: The `stageRestore`, `restore`, and `restoreV4` functions do not handle the case where the `recoveryKind` is not "limited" or "full". This could lead to unexpected behavior.
+- **Recommendation**: Ensure that the `stageRestore`, `restore`, and `restoreV4` functions handle all possible values of `recoveryKind` and update the documentation to reflect this.
+
+### Benign Tests
+- **Test**: Verify that the `stageRestore`, `restore`, and `restoreV4` functions correctly handle the `recoveryKind` parameter.
+- **Test**: Verify that the `menuSheetMaximumLandscape` style handles all supported orientations properly.
+- **Test**: Verify that the `archiveRecoveryKind` function covers all possible archive formats.
+- **Test**: Verify that the `countedMemories` function accounts for the existing capacity when calculating the required capacity.

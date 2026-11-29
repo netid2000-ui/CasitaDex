@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CDUIUXABQA" tests="1" failures="1" time="15.28" timestamp="2026-11-29T16:19:21">
+    <testcase id="cap-android" name="cap-android" classname="cap-android" file="scripts/qa/owner-b1/cap-android.yaml" time="15.275" timestamp="2026-11-29T16:19:21" status="ERROR">
+      <failure>maestro.DeviceUnreachableException: Device emulator-5584 is unreachable during 'isWindowUpdating' (514ms since last byte, connection age 15324ms): StatusRuntimeException: UNAVAILABLE
+	at maestro.android.AndroidDeviceConnection.onGrpcDeath(AndroidDeviceConnection.kt:321)
+	at maestro.android.AndroidDeviceConnection.mapTransport(AndroidDeviceConnection.kt:306)
+	at maestro.android.AndroidDeviceConnection.execute(AndroidDeviceConnection.kt:122)
+	at maestro.drivers.AndroidDriver.waitForWindowToSettle-6OQmXwk(AndroidDriver.kt:734)
+	at maestro.drivers.AndroidDriver.access$waitForWindowToSettle-6OQmXwk(AndroidDriver.kt:85)
+	at maestro.drivers.AndroidDriver$waitForAppToSettle$1.invoke-prqvCes(AndroidDriver.kt:719)
+	at maestro.drivers.AndroidDriver$waitForAppToSettle$1.invoke(AndroidDriver.kt:717)
+	at maestro.utils.Metrics.measured(Metrics.kt:48)
+	at maestro.drivers.AndroidDriver.waitForAppToSettle-5RpGHs4(AndroidDriver.kt:717)
+	at maestro.Maestro$waitForAppToSettle$2.invoke-F9mIFpk(Maestro.kt:583)
+	at maestro.Maestro$waitForAppToSettle$2.invoke(Maestro.kt:582)
+	at kotlinx.coroutines.InterruptibleKt.runInterruptibleInExpectedContext(Interruptible.kt:48)
+	at kotlinx.coroutines.InterruptibleKt.access$runInterruptibleInExpectedContext(Interruptible.kt:1)
+	at kotlinx.coroutines.InterruptibleKt$runInterruptible$2.invokeSuspend(Interruptible.kt:40)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+Caused by: io.grpc.StatusRuntimeException: UNAVAILABLE
+	at io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:275)
+	at io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:256)
+	at io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:169)
+	at maestro_android.MaestroDriverGrpc$MaestroDriverBlockingStub.isWindowUpdating(MaestroDriverGrpc.java:789)
+	at maestro.drivers.AndroidDriver.waitForWindowToSettle_6OQmXwk$lambda$57(AndroidDriver.kt:735)
+	at maestro.android.AndroidDeviceConnection.execute(AndroidDeviceConnection.kt:120)
+	... 19 more
+Caused by: java.io.IOException: Failed to start adb server on port 5037: * daemon not running; starting now at tcp:5037
+ADB server didn't ACK
+Full server startup log: /var/folders/_m/kl4t4xhs7jxdygtf87bds4hw0000gn/T//adb.501.log
+Server had pid: 36937
+--- adb starting (pid 36937) ---
+11-29 16:19:35.959 36937 411863 I adb     : main.cpp:65 Android Debug Bridge version 1.0.41
+11-29 16:19:35.959 36937 411863 I adb     : main.cpp:65 Version 37.0.1-15733141
+11-29 16:19:35.959 36937 411863 I adb     : main.cpp:65 Installed as /Volumes/FA-Development/Designs-by-FA/Android/Sdk/platform-tools/adb
+11-29 16:19:35.959 36937 411863 I adb     : main.cpp:65 Running on Darwin 27.0.0 (arm64)
+11-29 16:19:35.959 36937 411863 I adb     : main.cpp:65 
+11-29 16:19:35.962 36937 411868 I adb     : usb_osx.cpp:323 reported max packet size for R5GL83X0K3N is 512
+libunwind: stepWithCompactEncoding - invalid compact unwind encoding
+
+* failed to start daemon
+error: cannot connect to daemon
+
+	at dadb.adbserver.AdbBinary.startServer(AdbBinary.kt:44)
+	at dadb.adbserver.AdbBinary.ensureServerRunning(AdbBinary.kt:30)
+	at dadb.adbserver.AdbServerDadb.open(AdbServer.kt:141)
+	at maestro.android.AndroidDeviceConnection.buildChannel$lambda$2(AndroidDeviceConnection.kt:98)
+	at maestro.android.RawAdbSocket.connect(AdbSocketFactory.kt:206)
+	at java.base/java.net.Socket.connect(Socket.java:583)
+	at maestro.android.AdbSocketFactory.createSocket(AdbSocketFactory.kt:57)
+	at maestro.android.AdbSocketFactory.createSocket(AdbSocketFactory.kt:63)
+	at io.grpc.okhttp.OkHttpClientTransport$3.run(OkHttpClientTransport.java:535)
+	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

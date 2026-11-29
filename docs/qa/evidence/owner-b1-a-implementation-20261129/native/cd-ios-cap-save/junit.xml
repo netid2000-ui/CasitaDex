@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CD UIUX AB QA - iOS 27.0 - 6B52F801-A406-435A-A1AE-5984E8E6F33F" tests="1" failures="1" time="9.164" timestamp="2026-11-29T16:11:01">
+    <testcase id="cap-ios" name="cap-ios" classname="cap-ios" file="scripts/qa/owner-b1/cap-ios.yaml" time="9.159" timestamp="2026-11-29T16:11:01" status="ERROR">
+      <failure>Couldn't hide the keyboard. This can happen if the app uses a custom input or doesn't expose a standard dismiss action.</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

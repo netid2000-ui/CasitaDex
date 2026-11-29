@@ -1,0 +1,143 @@
+You are the independent local reviewer of the owner-approved B1 and A changes. Evaluate product consistency, accessible UI, legitimate user acceptance coverage and data preservation based only on the supplied code excerpts. The owner explicitly approved existing full compatible archived backup recovery above 20 without entitlement, keeping existing memories editable; new additions and full backup creation require Plus, limited text import and recently deleted retention keep existing rules. Event Command at maximum iOS dynamic text uses Menu short title and vertically stacked selected Current, without redundant speech, and supports both landscape orientations. Ordinary and intermediate unchanged. Report concrete concerns with exact code basis and separate uncertainty, recommend benign tests. Do not invent observed tests, propose offensive techniques, or infer actual native behavior. Limit to 250 words.
+diff --git a/src/eng-store.ts b/src/eng-store.ts
+index 7fa93ac..11a6eb9 100644
+--- a/src/eng-store.ts
++++ b/src/eng-store.ts
+@@ -1,5 +1,5 @@
+ import type {BootstrapStep} from "./sqlite-bootstrap.ts";
+-import {countedMemories} from "./plus-memory-limit.ts";
++import {countedMemories,type ArchiveRecoveryKind} from "./plus-memory-limit.ts";
+ import {indexLocations,locationKey,sameLocation,unassignSpaceLocations} from "./locations.ts";
+ import {photoPermutation} from './photo-order.ts';
+ import {fullRestoreCapacity} from "./storage-safety.ts";
+@@ -480,12 +480,13 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+       if(!result)throw Error("Recovery review unavailable");
+       return result;
+     }),
+-    stageRestore:(incoming:EngSnapshot,readIncoming:(path:string)=>Promise<Uint8Array>,expectedToken?:string,expectedReminderToken?:string)=>serial(async()=>{
++    stageRestore:(incoming:EngSnapshot,readIncoming:(path:string)=>Promise<Uint8Array>,expectedToken?:string,expectedReminderToken?:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
+       await init();const valid=validateEngSnapshot(incoming);
+       if(expectedToken!==undefined&&expectedToken!==await tokenFor(await rawPrimary()))throw restoreChanged();
+       if(expectedReminderToken!==undefined&&(!expectedReminderToken||expectedReminderToken!==await tokenFor(JSON.stringify(await readReminderRows(db)))))throw Error("Standalone reminders changed since backup review. Review again; no data changed.");
+       const incomingCount=countedMemories(valid.data.memories);
+-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
++      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
++      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+       const entries=allEngMedia(valid);
+       await files.capacity(entries.reduce((n,e)=>n+e.bytes*2,0)+4_000_000);
+       // Preflight every incoming byte before staging any file.
+@@ -501,13 +502,14 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+       }
+       return valid;
+     }),
+-    restore:(incoming:EngSnapshot,conflict:DraftConflict,expectedToken?:string)=>serial(async()=>{
++    restore:(incoming:EngSnapshot,conflict:DraftConflict,expectedToken?:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
+       if(conflict==="cancel")return loaded();
+       await init();const raw=await rawPrimary();
+       if(typeof expectedToken!=="string"||expectedToken!==await tokenFor(raw))throw restoreChanged();
+       const next=validateEngSnapshot(incoming);
+       const incomingCount=countedMemories(next.data.memories);
+-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
++      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
++      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+       await verifyEngSnapshot(next,files);
+       let before:EngSnapshot;
+       try{before=validateEngSnapshot(JSON.parse(raw??""));}catch{
+@@ -526,7 +528,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+       return commit(before,next);
+     }),
+     reminderRestoreToken:()=>serial(async()=>{await init();const table=await db.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='standalone_reminders_v1'");if(!table)return tokenFor("[]");const rows=await db.getAllAsync("SELECT * FROM standalone_reminders_v1 ORDER BY id");return tokenFor(JSON.stringify(rows));}),
+-    restoreV4:(incoming:EngSnapshot,reminders:ReminderBackupSection,conflict:DraftConflict,expectedToken:string,expectedReminderToken:string)=>serial(async()=>{
++    restoreV4:(incoming:EngSnapshot,reminders:ReminderBackupSection,conflict:DraftConflict,expectedToken:string,expectedReminderToken:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
+       if(conflict==="cancel")return loaded();
+       await init();
+       const raw=await rawPrimary();
+@@ -534,7 +536,8 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+       if(typeof expectedReminderToken!=="string"||!expectedReminderToken||expectedReminderToken!==await tokenFor(JSON.stringify(await readReminderRows(db))))throw Error("Standalone reminders changed since backup review or review is incomplete. Review again; no data changed.");
+       const next=validateEngSnapshot(incoming);
+       const incomingCount=countedMemories(next.data.memories);
+-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
++      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
++      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+       await verifyEngSnapshot(next,files);
+       const current=await read(db);
+       if(current.draft&&conflict==="keep"){
+diff --git a/src/plus-memory-limit.ts b/src/plus-memory-limit.ts
+index 55d9836..61a84af 100644
+--- a/src/plus-memory-limit.ts
++++ b/src/plus-memory-limit.ts
+@@ -1,5 +1,11 @@
+ import type {EntitlementSnapshot} from './plus-entitlement-store';
+ export const FREE_MEMORY_LIMIT=20;
++/** Eligibility is the parsed compatible binary archive format, not purchase/creator proof.
++ * Text-only import and ordinary Recently Deleted restoration retain capacity rules. */
++export type ArchiveRecoveryKind = "limited" | "full";
++export function archiveRecoveryKind(source:string):ArchiveRecoveryKind {
++ return source==="Full v4"||source==="Full v3"||source==="Legacy CDXM2; no unfinished draft, categories or deleted states"?"full":"limited";
++}
+ export function countedMemories(memories:readonly {lifecycle:string}[]):number{
+  return memories.filter(memory=>memory.lifecycle!=='recently_deleted').length;
+ }
+diff --git a/App.tsx b/App.tsx
+index dc1711f..8610cf2 100644
+--- a/App.tsx
++++ b/App.tsx
+@@ -244,6 +244,7 @@ function EventCommandShell() {
+             </View>
+             <Modal
+               visible={menuOpen}
++              supportedOrientations={['portrait','portrait-upside-down','landscape-left','landscape-right']}
+               transparent
+               animationType={reduceMotionEnabled ? 'none' : 'fade'}
+               onRequestClose={() => setMenuOpen(false)}
+@@ -257,13 +258,13 @@ function EventCommandShell() {
+                   accessibilityLabel="Close navigation menu"
+                 />
+                 <View
+-                  style={[styles.menuSheet, darkMode && { backgroundColor: colors.surface }]}
++                  style={[styles.menuSheet, veryLargeChrome && isLandscape && styles.menuSheetMaximumLandscape, darkMode && { backgroundColor: colors.surface }]}
+                   accessibilityViewIsModal
+                   accessibilityRole="menu"
+                   accessibilityLabel="Navigation menu"
+                 >
+                   <View style={styles.menuHeader}>
+-                    <Text style={[styles.menuTitle, darkMode && { color: colors.ink }]}>Navigate</Text>
++                    <Text accessibilityRole="header" style={[styles.menuTitle, darkMode && { color: colors.ink }]}>{veryLargeChrome ? 'Menu' : 'Navigate'}</Text>
+                     <Pressable
+                       style={[styles.menuClose, darkMode && { backgroundColor: colors.surface }]}
+                       onPress={() => setMenuOpen(false)}
+@@ -293,9 +294,14 @@ function EventCommandShell() {
+                           <View style={[styles.menuItemIcon, active && styles.tabIconWrapActive, calmNavigation && active && { backgroundColor: home.actionSoft }, darkMode && active && { backgroundColor: colors.soft }]}>
+                             <Icon size={23} color={darkMode ? (active ? colors.action : colors.muted) : (calmNavigation ? (active ? home.text : home.muted) : (active ? colors.plum : colors.muted))} strokeWidth={active ? 2.5 : 2} />
+                           </View>
+-                          <Text style={[styles.menuItemLabel, active && styles.tabLabelActive, calmNavigation && { color: active ? home.text : home.muted }, darkMode && { color: active ? colors.action : colors.muted }]}>{item.label}</Text>
+-                          {!active && <NavigationChevron color={home.action}/>}
+-                          {active ? <Text style={[styles.menuSelected, darkMode && { color: colors.ink }]}>Current</Text> : null}
++                          {veryLargeChrome && active ? <View style={styles.menuItemStack}>
++                            <Text style={[styles.menuItemLabel, styles.menuItemLabelStacked, styles.tabLabelActive, calmNavigation && { color: home.text }, darkMode && { color: colors.action }]}>{item.label}</Text>
++                            <Text accessibilityElementsHidden importantForAccessibility="no" style={[styles.menuSelected, darkMode && { color: colors.ink }]}>Current</Text>
++                          </View> : <>
++                            <Text style={[styles.menuItemLabel, active && styles.tabLabelActive, calmNavigation && { color: active ? home.text : home.muted }, darkMode && { color: active ? colors.action : colors.muted }]}>{item.label}</Text>
++                            {!active && <NavigationChevron color={home.action}/>}
++                            {active ? <Text style={[styles.menuSelected, darkMode && { color: colors.ink }]}>Current</Text> : null}
++                          </>}
+                         </Pressable>
+                       );
+                     })}
+@@ -514,6 +520,7 @@ function makeStyles(dark: boolean, visualStyle: VisualStyle) {
+     paddingBottom: 24,
+     paddingHorizontal: 18,
+   },
++  menuSheetMaximumLandscape: { maxHeight: "100%", paddingTop: 4, paddingBottom: 8 },
+   menuHeader: {
+     minHeight: 58,
+     flexDirection: 'row',
+@@ -559,6 +566,8 @@ function makeStyles(dark: boolean, visualStyle: VisualStyle) {
+     alignItems: 'center',
+     justifyContent: 'center',
+   },
++  menuItemStack: { flex: 1, minWidth: 0, gap: 4, alignItems: "flex-start" },
++  menuItemLabelStacked: { flex: 0, width: "100%" },
+   menuItemLabel: {
+     flex: 1,
+     color: colors.ink,

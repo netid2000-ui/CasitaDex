@@ -1,0 +1,15 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- runFlow: cap-open.yaml
+- scrollUntilVisible:
+    element: "Memory name (Required)"
+    direction: DOWN
+- tapOn: "Memory name (Required)"
+- inputText: "B1 blocked new memory"
+- tapOn: "Description"
+- inputText: "Synthetic new memory attempt"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: ".*Your free plan includes 20 saved memories.*"
+    timeout: 20000
+- takeScreenshot: new-addition-blocked

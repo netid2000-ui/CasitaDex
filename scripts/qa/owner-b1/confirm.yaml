@@ -1,0 +1,26 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Review and restore 35 existing memories without extra Plus access
+---
+- extendedWaitUntil:
+    visible: "Backup checked. Review before replacing your collection."
+    timeout: 90000
+- scrollUntilVisible:
+    element: ".*35 active and archived memories.*|.*more than 20 active and archived memories.*"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: b1-review-over-cap
+- runFlow:
+    when:
+      visible: "Keep current draft"
+    commands:
+      - tapOn: "Keep current draft"
+- scrollUntilVisible:
+    element: "Confirm replace with reviewed backup"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
+- tapOn: "Confirm replace with reviewed backup"
+- extendedWaitUntil:
+    visible: "Full collection restored and verified."
+    timeout: 90000
+- takeScreenshot: b1-restored

@@ -1,0 +1,921 @@
+
+> casitadex@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ preflight runs before isolated checkout creation (0.279541ms)
+✔ build remains isolated and Staging-only (0.07775ms)
+✔ release dependency gate precedes compilation (0.262666ms)
+✔ APK package identity and bundled JavaScript are verified (0.098417ms)
+✔ APK signature is verified without installing on device (0.152125ms)
+✔ file export is written and read back before reporting success (41.826541ms)
+✔ cancelled directory selection creates no file (6.920458ms)
+✔ failed write triggers cleanup (4.255833ms)
+✔ verification mismatch triggers cleanup (8.511958ms)
+✔ cleanup failure explicitly warns of leftover file (3.159125ms)
+✔ canceled picker makes no file read (7.285875ms)
+✔ selected valid backup is canonicalized (2.695209ms)
+✔ oversized file rejected before read (2.663167ms)
+✔ invalid import rejected (2.656875ms)
+✔ other platforms reject file export (2.476542ms)
+✔ unknown document size still enforces UTF-8 byte limit after reading (8.470334ms)
+✔ underreported document size cannot bypass actual UTF-8 byte limit (4.190625ms)
+(node:30567) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+CD6 SCALE {"memories":100,"photos":200,"indexMs":1,"queryMs":0,"galleryMs":3,"heapMB":12}
+CD6 SCALE {"memories":5000,"photos":10000,"indexMs":31,"queryMs":9,"galleryMs":7,"heapMB":22}
+✔ historical native Build 4 synthetic archive preserves photo bytes and collection across interrupted initial migration then retry (6.022833ms)
+✔ ordinary memory and photo capture at zero available space preserve prior collection and draft (1.546792ms)
+✔ Mac synthetic 100 and 5000 memory, 10000 photo metadata retrieval benchmark (60.400334ms)
+✔ large text does not pin the Free limit explanation in the Add editor toolbar (1.758875ms)
+(node:30568) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Full v4 requires a real reminder review token even when there are no local rows (19.467959ms)
+✔ linked reminders preserve all fields through full restore and repeated previous-save recovery (7.128958ms)
+✔ joint backup capture reads both domains in one SQLite transaction and returns a stable snapshot (0.6325ms)
+✔ recovery preview accurately distinguishes collection-only and full, rejects a changed review (1.583458ms)
+✔ draft impact describes retained labels and conflicting save attempt before commit (0.159125ms)
+✔ restore journal marks only committed ownership, interrupted staging remains protected (2.557333ms)
+✔ only exact owned cache files qualify for scoped cleanup and stale sweeps (0.19125ms)
+✔ environment allowlist and distinct native identities (0.428084ms)
+✔ no backend identity, dependencies or Production profiles (0.652625ms)
+(node:30570) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ versioned backup round trips and preserves confidence (4.534666ms)
+✔ reject malformed, future, duplicate and impossible-date backups (0.729583ms)
+✔ ignore unexpected imported fields (0.103917ms)
+✔ search and context projections share one source (0.066708ms)
+✔ share excludes unselected cards and optional private detail by default (0.114708ms)
+✔ Development and Staging never share storage (0.195542ms)
+✔ corrupt read leaves raw data untouched (0.087625ms)
+✔ previous save recovers after replacement (0.190875ms)
+✔ failed write rejects without losing current primary (0.200167ms)
+✔ invalid import is rejected before any storage write (0.10225ms)
+(node:30571) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sqlite-repository.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SQLite migration preserves legacy, source confidence, dates and ordered history; marker prevents reimport (3.120375ms)
+✔ SQLite reopens durable rows from disk (2.42075ms)
+✔ SQLite rolls back row deletion AND recovery changes when a later write fails (0.873875ms)
+✔ failed migration is retryable and does not remove legacy data (0.341167ms)
+✔ corrupt legacy primary blocks writes, explicit previous-save recovery is available (0.298083ms)
+✔ corrupt SQLite primary cannot overwrite good recovery; explicit recovery repairs it (0.477208ms)
+✔ SQLite serializes saves and reads, rejects future schema and enforces foreign keys (0.378167ms)
+✔ independent native environment databases and legacy keys stay isolated (0.266375ms)
+✔ browser recovery copy survives corruption appearing between load and save (0.3745ms)
+✔ backup size uses UTF-8 bytes including multibyte characters (11.677416ms)
+✔ reading preferences persist per environment without carrying private cards (0.148042ms)
+✔ SQLite survives an OS-killed writer before commit (34.943083ms)
+✔ every permitted collection exports within the import byte limit (81.634709ms)
+✔ taxonomy choices have distinct spoken names, selected values and expansion state (27.317959ms)
+✔ collapsed optional fields expose their value or None without opening the editor (8.762291ms)
+✔ Add Memory uses approved editorial fields with photo-first variant (0.875167ms)
+✔ Edit Memory labels its content Description and exposes photo controls (0.07275ms)
+✔ optional field labels receive the full row at enlarged text sizes (0.048083ms)
+✔ Add opts into Android keyboard reveal without altering iOS keyboard handling (0.06275ms)
+✔ Save instructions state the existing title and content requirements in both creation modes (0.069209ms)
+(node:30574) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ material answer edit invalidates confirmation and retains real history in the atomic snapshot (13.762333ms)
+✔ source edit requires reconfirmation; metadata edit preserves confidence; direct verification bypass refuses (3.368333ms)
+✔ restore rejects changed collection and changed draft since explicit preview, before cutover (1.955916ms)
+✔ share defaults exclude private fields and photos, opt-ins are exact and reject unrelated photos (0.196375ms)
+✔ local calendar remains correct near midnight and DST boundaries without UTC day substitution (258.424ms)
+✔ explicit Review requires an identified source and records real confirmation; browsing adds no event (0.864875ms)
+✔ draft notes/source/reminder survive backup restore and become a new Unknown memory with real timestamps (2.231375ms)
+✔ taxonomy rename/remove preserves all memories, photo references and drafts with review counts and stale protection (7.397583ms)
+✔ reminder completion/rescheduling is durable, preserves verification and suppresses archived obligations (1.971375ms)
+✔ a changed draft invalidates restore review before private staging or metadata replacement (1.657583ms)
+✔ draft photo replacement at five-photo cap is atomic and preserves original on failed staging (2.777417ms)
+✔ actual store fault at after-media-journal preserves confirmed draft and retained ownership (0.604792ms)
+✔ actual store fault at after-private-promotion preserves confirmed draft and retained ownership (1.949208ms)
+✔ actual store fault at after-media-verification preserves confirmed draft and retained ownership (1.553542ms)
+✔ actual store fault at before-state-commit preserves confirmed draft and retained ownership (0.742416ms)
+✔ lost acknowledgement after real state commit retries the same save exactly once (0.659125ms)
+✔ bulk lifecycle change is atomic, stale-protected, keeps photos and verification, and is recoverable (2.61475ms)
+✔ photo-answer changes invalidate current verification while preserving genuine earlier history (2.196542ms)
+✔ label creation during Edit cannot advance a stale edit over a changed collection (1.391166ms)
+✔ partial reminder input remains durable and portable but cannot become an invalid saved date (0.872916ms)
+✔ label removal review binds identity, name, kind and revision independently of later selection or changes (0.93225ms)
+✔ every share-field combination preserves independent Space and Category consent (0.731084ms)
+(node:30575) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ actual consumer inventory protects all lifecycle, draft, recovery, legacy and journal owners and reports damaged bytes without removal (34.280042ms)
+✔ journal restart retains uncertain photo ownership and permits safe new attachment without replay duplication (1.128625ms)
+✔ actual native staging composition rolls back consumer metadata through write/readback/promotion failures and awaits native move (4.425459ms)
+✔ saved draft photo bytes match source after store reinitialization (0.552625ms)
+✔ photo attachment rejects one-byte-below required storage before journal or file mutation (0.420333ms)
+(node:30576) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ extended ENG metadata, new events and optional draft fields survive independent filesystem/SQLite restore and reopen (16.083417ms)
+(node:30577) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-find.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ENG search 0 memories 0ms
+ENG search 1 memories 0ms
+ENG search 500 memories 2ms
+ENG search 5000 memories 28ms
+✔ multiword prefix search ANDs across fields and labels; identifiers remain exact and exact titles rank first (6.441083ms)
+✔ category ANY, uncategorized, confidence, reminder, attachment and lifecycle filters compose honestly (0.186125ms)
+✔ Home limits reminders to two oldest due active obligations and recents to two with stable legacy fallback (3.965958ms)
+✔ search index and bounded result production work at 0, 1, 500 and 5000 memories (31.074541ms)
+✔ duplicate advisory includes trash, exact normalized title/answer, matching photos, but does not flag title alone (0.999292ms)
+✔ dimension queries normalize x, multiplication signs and spacing in stored values and queries (1.664ms)
+✔ Find matches exact part numbers in Reference alongside words from other fields (0.110042ms)
+(node:30578) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-share.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ photo share ZIP is independently readable with exact selected text and photo bytes and valid CRC (52.362791ms)
+✔ damaged selected photos prevent share preparation from reporting success (0.269416ms)
+(node:30579) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-text-backup.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ limited text backup explicitly reports exclusions and restores all written metadata/lifecycle without inventing a photo answer (37.215583ms)
+✔ text backup reader refuses unknown versions, fields, invented photo references and dishonest inclusion count (0.446375ms)
+(node:30582) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ v4 restore and previous-save recovery atomically swap reminders and ENG (8.031166ms)
+✔ v4 injected fault rolls back reminder and ENG writes (1.490958ms)
+✔ v4 stale preview refuses mutation (0.840167ms)
+✔ v4 failure after reminder write rolls back both tables (0.735667ms)
+✔ reminder-only changes invalidate reviewed Full v4 restore (0.373708ms)
+✔ legacy ENG-only restore invalidates stale Full v4 reminder recovery (0.905416ms)
+✔ Full v4 restore migrates older standalone reminder columns (0.8265ms)
+✔ Full v4 cancel preserves collection, reminders, recovery snapshots, schema and media (0.440959ms)
+✔ Full v4 insufficient storage preflight preserves ENG, reminders and recovery (0.907166ms)
+✔ Full v4 legacy reminder schema accepts unchanged preview token before migration (0.747542ms)
+✔ Full v4 pre-transaction interruption preserves all durable state (0.464958ms)
+✔ Full v4 restore refuses exactly one byte below calculated capacity before any mutation (0.475375ms)
+✔ clean Figma-first implementation remains isolated from legacy routes (0.513292ms)
+✔ Figma source authority and candidate state remain explicit (0.768916ms)
+✔ approved vector source retains all seven original house-and-card paths (1.478708ms)
+✔ native and web render only transferred brand artwork (0.344833ms)
+✔ required app and website icon assets exist with expected PNG dimensions (1.778125ms)
+✔ approved navigation assets are sourced exclusively from Figma SVG originals (1.341917ms)
+✔ reminders page exposes add, edit, complete through callbacks only (0.554125ms)
+✔ photo page accepts summaries, not unverified media file paths (0.156083ms)
+✔ new native foundation does not import legacy presentation (1.402916ms)
+✔ primary CTA encodes Figma platform, theme and state variations (0.099458ms)
+✔ new CTA has native and accessible press behavior (0.080584ms)
+✔ Figma Home cards preserve accessible primary/secondary actions in both themes (0.119167ms)
+✔ CTA pressed feedback uses semantic colors and text can grow (0.099542ms)
+✔ focused CTA renders inner stroke and independent outer halo (0.090958ms)
+✔ Home remains command-only without recent memory feed (1.037375ms)
+✔ Reminder preview uses typed read-only projection and max two due items (0.189458ms)
+✔ Home commands render approved navigation glyph assets instead of letter placeholders (0.57475ms)
+✔ Figma-first Home never exposes an unfinished draft card or delete control (0.321708ms)
+✔ Home keeps reminder creation but has no reminder feed (0.177834ms)
+✔ Figma authority manifest is explicitly fail-closed (0.578125ms)
+✔ both platform screen mappings and brand authority are explicit (0.213375ms)
+✔ all provisional components reject legacy presentation imports (1.479209ms)
+✔ Home omits the reminders list while preserving reminder navigation (0.437708ms)
+✔ Memories index is separate from Find and opens selected memory (0.1035ms)
+(node:30607) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/figma-first/photo-summaries.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ photo gallery projects active photo memories and counts only (0.703667ms)
+✔ photo gallery handles no photos without leaking paths (0.059833ms)
+✔ gallery labels singular photos and saved media truthfully (0.195834ms)
+✔ orphaned media and unfinished drafts never enter saved Photos gallery (0.152542ms)
+✔ gallery viewer provides direct navigation to owning saved memory (0.14ms)
+✔ thumbnail images do not intercept the enclosing photo button touch (0.105167ms)
+✔ photo tile navigates to the same proven memory details route as its title (3.973958ms)
+✔ photo gallery opens a local modal rather than switching root navigation layouts (0.078667ms)
+✔ Home Settings action stays in the approved fixed header and opens Settings (0.895792ms)
+✔ development configuration does not authorize production (0.296334ms)
+✔ store evidence identifies iPad and Android SDK verification obligations (0.147958ms)
+✔ release evidence matrix remains fail closed until every gate has evidence (0.576375ms)
+✔ store promotion is prohibited until all mandatory gates pass (0.514833ms)
+✔ publication standard defines store gates and evidence (1.080625ms)
+✔ store promotion remains blocked while design approval is pending (0.133209ms)
+✔ Find handles result presses with search keyboard active (0.305584ms)
+✔ Find retains a separate query for each lifecycle when returning to results (0.054ms)
+(node:30614) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-find.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ management route selects only its requested lifecycle; normal Find remains active (1.343917ms)
+✔ dimension normalization works inside Archived and Recently Deleted scopes (1.551041ms)
+✔ archiving, deletion and restoration move a memory between scoped searches without duplicating it (1.019917ms)
+✔ returning from details retains each lifecycle search and scroll without leaking between scopes (0.2255ms)
+(node:30615) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/find-context.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fresh entry clears stale query, filters, page and scroll; result return keeps context (2.787042ms)
+✔ Location is scoped by Space and normalized with existing taxonomy semantics (0.257416ms)
+✔ Location choices are alphabetical, disambiguated, and restricted by selected Space (6.734291ms)
+✔ all text/Space/Category/photo/Location filter combinations intersect correctly (25.799916ms)
+✔ paging does not omit or duplicate results, and shrunk filter results clamp safely (0.161291ms)
+(node:30616) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native-equivalent private bytes and draft ownership survive closing every database handle (8.521708ms)
+✔ OS-killed writer cannot leave an acknowledged mixed draft/memory snapshot (70.269917ms)
+(node:30617) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native streaming exports and preflights a valid >20 MB photo draft without full-buffer reads (104.885666ms)
+✔ stream write interruption and corrupt/truncated readback never mutate source draft (13.085833ms)
+✔ valid near-limit legacy text metadata converts without losing supported authored fields (46.30075ms)
+(node:30618) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ v4 archive round trip and fail-closed damaged reminder frame (10.042833ms)
+✔ legacy full v3 is readable without inventing reminder rows (11.69475ms)
+✔ Full v4 fails closed for damaged header, frame, reminder JSON, unsupported reminder version, and truncated payload (1.415291ms)
+(node:30619) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ legacy migration retains full authored metadata and does not mutate migration input (4.698667ms)
+✔ new draft uses Unassigned, no category, and resumes across a real database reopen (3.066167ms)
+✔ photo-only commit preserves truly empty answer, hash, ID, Unknown and duplicate-safe attempt (3.791375ms)
+✔ title alone fails; sixth photo fails without dropping five durable photos (4.975792ms)
+✔ low storage, invalid MIME, failed private copy preserve the last confirmed draft (2.810291ms)
+✔ injected SQLite commit failure rolls back memory, attempt, draft and recovery atomically (3.026792ms)
+✔ stale checkpoints and forged durable-photo metadata cannot replace draft (2.240333ms)
+✔ archive, recently deleted, restore and 30-day expiry retain private bytes and recovery owners (4.918875ms)
+✔ full backup restores saved and draft photos independently with IDs and bytes intact (6.845ms)
+✔ draft conflict keep, incoming, cancel and previous full recovery preserve both choices (4.573083ms)
+✔ truncation, corrupt hash, future version and trailing bytes fail before target mutation (2.682791ms)
+✔ legacy text backup remains readable and disclosed; missing/corrupt live bytes block save and backup (2.48775ms)
+✔ stale edited memory cannot overwrite a newer revision; source/date evidence is validated (2.422458ms)
+✔ legacy CDXM2 image container imports authored card and exact image hash, without draft fabrication (0.192625ms)
+✔ failed restore cutover retains old state and previous full recovery, then retry succeeds (5.149916ms)
+✔ saved photo additions are journaled; photo-only last image cannot be removed (4.25425ms)
+✔ all supported legacy record and Space identifiers survive migration without renaming (1.898625ms)
+✔ explicit full recovery repairs corrupt primary JSON without destroying damaged bytes or known-good recovery (2.318916ms)
+✔ known portable state can replace corrupt primary only through explicit incoming-draft choice (3.687833ms)
+✔ missing primary after restart cannot silently remigrate v1; explicit recovery restores known full state (2.179167ms)
+✔ declared future primary and future initialization markers cannot be downgraded by recovery (2.912417ms)
+✔ light header logo uses transparent approved vector artwork (1.118458ms)
+✔ dark header logo uses transparent approved vector artwork (0.719792ms)
+✔ Home renders the weekday and local date without a time (48.938ms)
+✔ date remains above borderless Settings, preserving right-hand wordmark and four tabs (0.157291ms)
+✔ all primary tabs share Home header and Photos has no opaque ornament (0.206792ms)
+✔ Home presents one prominent Find action without an orphaned duplicate (0.479708ms)
+✔ Home never classifies loading snapshot as a draft (0.102375ms)
+(node:30624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation (2.456291ms)
+✔ focus loss invalidates an outstanding command and confirmed discard never touches a changed draft (7.131041ms)
+✔ failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation (3.60775ms)
+✔ confirmed discard passes exact identity, then rereads before navigating (0.604583ms)
+✔ resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing (0.664417ms)
+✔ a cached presentation survives refocus read failure but cannot authorize a command (0.505084ms)
+✔ navigation no-blur watchdog recovers a command lock and blur removes it (0.406ms)
+✔ cached retry is explicit and single flight; Android positive button is Resume (0.45825ms)
+✔ Find double tap pushes only once and navigation recovery allows retry (0.364625ms)
+✔ interrupted explicit retry does not block fresh commands after refocus (0.624916ms)
+✔ vanished draft cannot be resumed or discarded from old alert (0.406542ms)
+✔ actual FigmaHome commands expose disabled/busy state and remain layout-stable (16.255583ms)
+(node:30625) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Synthetic 100-memory SQLite load: cold 3.1ms, warm 1.8ms (Mac test harness, not native device timing)
+✔ quiet background read cannot overwrite a newer command verification or confirmation (0.938334ms)
+✔ rapid repeated commands are ignored until current command finishes or focus leaves (0.1785ms)
+✔ blur/refocus invalidates old async completions and alerts without poisoning the new read (0.09775ms)
+✔ draft confirmation compares the captured id and checkpoint, not the latest arbitrary draft (0.087333ms)
+✔ real sqlite store rejects a stale confirmation and preserves newer draft and saved data (6.527416ms)
+✔ fresh verification reads a synthetic 100-memory collection without changing it (6.801333ms)
+✔ queued checkpoint before confirmed discard preserves the new checkpoint (0.560459ms)
+(node:30626) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ realistic household: exact identifiers, multilingual answers, space/category AND and lifecycle isolation (20.059ms)
+✔ realistic household: verification reset, reminder reschedule and private share choices (10.806041ms)
+✔ realistic household: portable full backup retains photo-only, lifecycle and partial-date draft; limited format discloses exclusions (13.850583ms)
+✔ realistic household: denied consumer capacity preserves durable draft and collection (12.102542ms)
+(node:30628) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/backup-capacity.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified iOS archive survives unavailable sharing (2.782584ms)
+✔ verified iOS archive survives share provider rejection (0.886125ms)
+✔ failed iOS archive verification removes incomplete file (0.698917ms)
+✔ resolved share sheet keeps archive without claiming external save (0.705375ms)
+✔ retained listing only exposes named archives, newest first (1.473458ms)
+✔ unknown or traversal names cannot be shared (0.772625ms)
+✔ corrupt retained archive is not handed to share provider (1.546417ms)
+✔ retained archive can be shared again without creating another archive (5.989667ms)
+✔ retry failure never deletes retained archive (0.399708ms)
+✔ retained archive removal requires an exact listed name and removes only that archive (0.349667ms)
+✔ last verified backup timestamp changes only on successful archive readback, even if sharing fails (0.546125ms)
+✔ create cancel does not persist; failed save keeps entered name and editor (62.548583ms)
+✔ rename uses captured revision and cancel returns to selected details (22.316625ms)
+✔ removal requires review and confirmation; cancellation is read-only (29.190375ms)
+✔ category create uses its own taxonomy and Save disables blank names (23.838625ms)
+✔ Android Back keeps unsaved label edits (17.010833ms)
+✔ location management scopes creation to the selected Space and retains invalid edits (19.26425ms)
+(node:30630) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 170 MB archive streams to disk and verifies without a full archive buffer (1499.300458ms)
+✔ large-backup free-space and malformed-size checks fail closed (0.407125ms)
+(node:30631) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/media-attachment.native.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ legacy Development photo removal cannot mutate metadata or delete protected files (19.504458ms)
+(node:30632) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ legacy locations index without changing text, photos, history or lifecycle; restart is stable (7.675333ms)
+✔ same names allowed in different Spaces; duplicates and stale rename cannot write (3.394667ms)
+✔ rename/removal update only scoped assignments including draft; review and stale removal are safe (3.581209ms)
+✔ backup and text restore preserve unused locations; old backup derives locations; space removal preserves location text (5.074125ms)
+✔ invalid registry rejected; failed storage commit preserves data and previous save (1.766542ms)
+✔ moving a memory preserves its location text and adds the new scoped choice (1.0045ms)
+✔ Location is alphabetic and Space scoped; cancel and Back leave assignment unchanged (62.928625ms)
+✔ Location None clears; failed creation keeps input and never assigns (14.850958ms)
+✔ Categories selection and None are staged; Cancel rolls back and Done commits once (7.214834ms)
+✔ Categories create selects pending label; Done retains earlier choices and created ID (10.612167ms)
+✔ Failed Done keeps pending choices and picker open for retry (8.564ms)
+✔ Space uses Choose Space placeholder, single selection returns immediately (8.4555ms)
+✔ atomic commit survives close and reopen (4.313833ms)
+✔ failed media insert leaves promoted journal on disk (2.088667ms)
+✔ v2 manifest preview counts images without writing data (1.249375ms)
+✔ rejects media referencing absent cards (0.273167ms)
+✔ rejects unsafe archive entry names (0.055625ms)
+✔ rejects invalid text before considering manifest (0.047625ms)
+✔ validates every media entry before the restore adapter may write (0.487875ms)
+✔ rejects corrupt media before any database mutation (0.270833ms)
+✔ native v2 binary export Base64 handles padding and 12K boundaries (12.073583ms)
+✔ promotes before committing metadata (0.60925ms)
+✔ uncertain DB failure retains file for reconciliation (0.226208ms)
+✔ staging failure prevents database calls (0.328084ms)
+✔ reconciliation only suggests non-protected paths (0.122541ms)
+✔ rejects unsafe reconciliation candidate (0.067792ms)
+✔ sniffs image signatures independently of claimed filename (0.395459ms)
+✔ accepts matching bytes signature length and real SHA256 (0.304375ms)
+✔ rejects inconsistent byte length before digest (0.211167ms)
+✔ rejects disguised image before digest (0.074791ms)
+✔ rejects changed bytes with stale digest (7.312625ms)
+✔ rejects invalid calculated digest (0.106166ms)
+✔ file-backed journal preserves pending across SQLite close and reopen (61.137083ms)
+✔ file-backed journal preserves promoted across SQLite close and reopen (13.834792ms)
+✔ journaled flow preserves write ordering (0.617917ms)
+✔ failed stage does not commit metadata (0.148042ms)
+✔ failed DB attach never announces committed (0.076333ms)
+✔ interrupted operations only suggest inspection (0.11425ms)
+✔ journal tracks incomplete persisted operation (0.891ms)
+✔ valid journal progression (0.30575ms)
+✔ phase mismatch rolls back (0.325208ms)
+✔ rejects skipping stages (0.088084ms)
+✔ fresh journal reader observes pending operation without marking it complete (12.297292ms)
+✔ fresh journal reader observes promoted operation without marking it complete (19.158459ms)
+✔ legacy card replacement probes existing media table before deletion (0.587958ms)
+(node:30643) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/media-manifest.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid manifest creates normalized, allowlisted metadata (0.383291ms)
+✔ reject unrecognized schema (0.197042ms)
+✔ reject traversal and absolute paths (0.163209ms)
+✔ reject missing parent card (0.068417ms)
+✔ reject duplicate media identifiers (0.09125ms)
+✔ reject unsupported type and mismatched filename extension (0.074792ms)
+✔ reject invalid SHA256 and byte count (0.083209ms)
+✔ reject excessive manifest entries (0.530542ms)
+✔ collection accepts 1200 linked photos beyond the former cap (1.753291ms)
+✔ media restore SQL failure rolls back cards and recovery, followed by successful recovery (99.891125ms)
+✔ v2 portable container roundtrip verifies all media before restore (0.90675ms)
+✔ rejects truncated container and unexpected trailing data (0.219833ms)
+✔ rejects modified image digest (0.144333ms)
+✔ pending without metadata is non-destructive inspection (0.37225ms)
+✔ promoted without metadata requires byte verification (0.066833ms)
+✔ mismatched metadata never authorizes deletion (0.057709ms)
+✔ finished matching journal reported complete (0.043542ms)
+✔ verified restore gate calls apply only after all images pass (0.766ms)
+✔ corrupt hash blocks all mutations (0.280291ms)
+✔ media table created without modifying text cards (0.989084ms)
+✔ rejects orphan parent and rolls back (0.888166ms)
+✔ duplicate file path cannot replace existing attachment (0.211166ms)
+✔ invalid manifest cannot write metadata (0.128708ms)
+✔ verified stage readback precedes promote (11.803125ms)
+✔ corrupt readback blocks promotion (0.143292ms)
+✔ failed promotion cleans temporary (0.080167ms)
+✔ invalid bytes never reach store (0.052375ms)
+✔ orphan cleanup preserves referenced (0.100125ms)
+✔ unsafe cleanup path rejected (0.043417ms)
+✔ ENOSPC during temporary media write does not promote or commit media (0.134ms)
+✔ ENOSPC during media promotion requests temporary cleanup and prevents success (0.101166ms)
+✔ private staging writes and promotes without changing existing files (0.614875ms)
+✔ rejects path traversal before removal (0.1755ms)
+✔ refuses replacement of existing destination (0.0755ms)
+(node:30651) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sqlite-repository.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unfinished native draft survives reopening and stays outside saved/searchable cards (3.607334ms)
+✔ ENG save commits card, attempt and draft consumption together; replay cannot duplicate (2.546459ms)
+✔ card insert failure rolls back memory, recovery marker, attempt and draft consumption (2.356292ms)
+✔ failure consuming draft rolls back an already inserted card and attempt (1.627667ms)
+✔ stale, conflicting and different drafts cannot overwrite the durable unfinished draft (2.077208ms)
+✔ invalid content or missing Space fails without consuming the draft (2.031416ms)
+✔ saving a text draft preserves existing media parents and captures recovery manifest (1.735625ms)
+✔ discard affects only the confirmed draft; successful save rejects late checkpoint recreation (1.928208ms)
+✔ unknown or absent draft fields fail closed without overwriting prior bytes (1.583541ms)
+(node:30652) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/media-store.native.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native media promotion waits for Expo asynchronous move before acknowledging private ownership (18.148833ms)
+(node:30653) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Option B concrete 35-record recovery: current gate preserves existing collection; archive validation alone is not entitlement (40.514583ms)
+✔ optional synthetic photo failures cannot mask saved-memory load (0.343917ms)
+(node:30656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/figma-first/photo-render-window.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ render window handles overscan, large text, jumps, and invalid measurements (0.326583ms)
+✔ 1000-card component mounts only nearby images and preserves every photo action (100.637041ms)
+✔ approved chooser preserves callbacks, fixed Cancel, and adaptive source list (0.48775ms)
+✔ every approved chooser asset is local, nonempty and 16 by 16 (1.65425ms)
+✔ Take Photo closes chooser before selecting exactly its source (33.772917ms)
+✔ Choose from Library closes chooser before selecting exactly its source (6.282667ms)
+✔ Browse Files closes chooser before selecting exactly its source (32.46175ms)
+✔ Cancel closes without selecting, including after reopening (20.285042ms)
+✔ Android Back onRequestClose closes without selecting, including after reopening (8.564958ms)
+✔ callback regressions are detected by behavior assertions (28.907208ms)
+✔ thumbnail generation coalesces requests, bounds dimensions and retains the original (44.030083ms)
+✔ low space refuses disposable thumbnail work without touching originals (6.974875ms)
+✔ cache pruning removes only disposable derivatives and retains new preview (3.781583ms)
+(node:30659) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/figma-first/photo-summaries.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ indexed workspace preserves selected cover order, ownership, filtering and sort (5.012ms)
+✔ 1000-photo gallery resolves each included photo once (2.832167ms)
+(node:30660) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cover and photo order persist across store reopening without altering immutable bytes or ownership (7.953125ms)
+✔ stale or incomplete/cross-memory photo order is rejected atomically and deleted memories cannot be rearranged (2.847208ms)
+✔ move helpers reject impossible positions and leave their inputs unchanged (0.594916ms)
+✔ recent gallery order uses memory timestamps, is stable for legacy dates, and excludes archived/deleted/draft records (5.562583ms)
+✔ With photos composes with Find text and lifecycle without putting search in Photos (1.073416ms)
+✔ photo zoom clamps to 1–4 and pinch distance handles missing touches (0.09375ms)
+✔ iOS native material respects accessibility and unsupported OS fallback (0.444125ms)
+✔ Android native Material navigation uses controlled state and guarded callbacks (0.105792ms)
+(node:30662) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-access.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free plan permits the twentieth save and protects existing data above the limit (0.397708ms)
+✔ full backup, OCR and photo PDF require Plus; Free restore is capacity limited (0.064542ms)
+✔ missing native adapter cannot grant Plus (0.372667ms)
+✔ completed checkout still needs verification; restore works without purchasing (0.0915ms)
+✔ cancel and pending never verify or erase existing ownership (0.101458ms)
+✔ verification failure preserves last verified access and allows retry (0.098ms)
+✔ overlapping purchase and restore calls cannot double-submit (0.539917ms)
+✔ invalid adapter values never unlock and snapshots cannot mutate state (0.082666ms)
+(node:30663) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-delivery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ never acknowledges free, checking, unavailable or stale error ownership (0.2895ms)
+✔ overlapping ownership notifications do not run duplicate delivery concurrently (0.059125ms)
+✔ failed acknowledgement can retry on a later verified refresh without losing ownership (0.277166ms)
+✔ stopped runtime will not start additional acknowledgement work (0.04425ms)
+(node:30664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-entitlement-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unavailable native support never queries or grants (0.653792ms)
+✔ startup verifies ownership and delayed revocation updates shared state (2.001458ms)
+✔ event during verification discards stale ownership and requeries once (1.882917ms)
+✔ verification errors and invalid results preserve last verified ownership (0.726875ms)
+✔ late response after stop cannot overwrite a restarted session (0.371333ms)
+✔ start is idempotent and snapshots cannot be mutated (0.827ms)
+✔ native verified cache survives fresh store and is labeled cached; successful revocation clears it (0.329542ms)
+(node:30665) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-feature-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ordinary preview builds preserve current backup availability (0.356083ms)
+✔ free users can review a restore, but cannot create a full backup (1.436709ms)
+✔ verified Plus grants both operations (0.083875ms)
+✔ confirmation rechecks revocation after an earlier preview (0.097416ms)
+✔ unknown and still-checking access never authorizes a write (0.122958ms)
+✔ temporary verification failure preserves previously verified Plus access (0.062125ms)
+(node:30666) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds (32.777208ms)
+✔ Plus allows above limit; refund blocks only new saves and preserves oversized collection (12.571417ms)
+✔ unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected (0.107125ms)
+✔ upgrading at twenty saves the same photo-backed draft exactly once (12.569875ms)
+✔ Recently Deleted frees a slot; archive and unarchive preserve count; at-cap restores are atomic (19.457959ms)
+✔ bulk restore reserves all slots at once and retains data when blocked (46.457542ms)
+✔ over-cap legitimate data remains editable and shareable; deletion to 19 lets restore once (15.399833ms)
+✔ Free external restore counts incoming active and archived, not the replaced collection; over-cap staging and commit preserve data (13.505958ms)
+✔ v4 replacement rechecks Free cap at commit and keeps previous reminders and collection (11.060459ms)
+(node:30667) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-native-adapter.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native connection requires an explicit local harness (0.267791ms)
+✔ purchase is followed by a separate verified entitlement query (0.324625ms)
+✔ pending and cancellation do not query entitlement (0.059709ms)
+✔ restore rechecks ownership and never calls purchase (0.057625ms)
+✔ invalid native results and rejected promises preserve verified access (0.125167ms)
+(node:30668) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-purchase-message.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Plus preview exposes restore feedback, disables checkout, and returns to Settings (50.171583ms)
+✔ isolated StoreKit identity carries only a local test product (0.798167ms)
+✔ ordinary builds do not acquire StoreKit QA configuration (2.664416ms)
+✔ isolated identities cannot be mixed and production stays blocked (1.807875ms)
+(node:30670) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-alerts.native.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ denied permission keeps reminder record intention without scheduling (0.518625ms)
+✔ permission grant schedules one local alert, repeated sync is idempotent (0.223458ms)
+✔ editing replaces obsolete alert, completion cancels its scheduled occurrence (0.151959ms)
+✔ default hides titles, opt-in and privacy migration replace old notifications without duplicates (0.138625ms)
+✔ coverage reflects only matching queued alerts and permission denial removes stale titles (0.1405ms)
+✔ unrelated app notifications are never cancelled (0.055292ms)
+(node:30671) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-alert-plan.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one-off alerts use native local wall clock and skip expired alerts (2.7205ms)
+✔ monthly recurrence clamps month ends to last available day (0.17175ms)
+✔ leap year recurrence clamps to February 28 in non-leap years (0.072ms)
+✔ completed reminders do not schedule and the platform cap is respected (12.954791ms)
+✔ edit key changes when due time changes, permitting cancellation of old occurrence (0.08925ms)
+✔ linked reminders carry their memory ID into scheduled alert data (0.041083ms)
+✔ DST gap disclosure matches native planner; repeated hour policy uses earlier occurrence (2.288583ms)
+✔ each eligible reminder receives its next occurrence before extra occurrences (0.4595ms)
+✔ capacity exhaustion chooses earliest first occurrences deterministically (1.205084ms)
+(node:30672) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-backup-v4.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid standalone reminder backup section (0.461917ms)
+✔ reject malformed or duplicate reminder records (0.190584ms)
+✔ reminder section binary round trip and corruption rejection (0.399167ms)
+✔ restore preflight reports collisions and never mutates records (0.107958ms)
+✔ linked reminders retain their memory ID through backup encoding (0.122292ms)
+(node:30673) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-feedback.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ action warnings remain verbatim even when subsequent refresh fails (0.691083ms)
+✔ action failure does not report a successful save or refresh (0.097ms)
+✔ successful feedback clears old error and uses explicit result or fallback (0.130375ms)
+✔ feedback is in the reminder scroll content, not fixed above it (0.320458ms)
+✔ device warnings stay distinct from healthy informational outcomes and survive new actions (0.08575ms)
+✔ generic fallback cannot erase unresolved warning; explicitly verified scheduler result can (0.522917ms)
+(node:30674) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-list-layout.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ enlarged reminder filters scroll with content while the standard header remains sticky (0.341125ms)
+✔ standard scale keeps sticky header, both enlarged-text choices disable it at the boundary (0.084666ms)
+(node:30675) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-notification-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ standalone notification opens its exact saved reminder (0.49275ms)
+✔ linked notification opens the current saved memory association (0.047208ms)
+✔ missing reminder retains the linked notification memory fallback (0.043291ms)
+✔ deleted standalone reminder safely opens the reminder list (0.038625ms)
+(node:30676) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-picker-layout.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ calendar yields to wheels when narrow or either enlarged-text setting is active (0.348875ms)
+✔ time wheels remain available at all supported sizes (0.066208ms)
+(node:30677) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-recurrence.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid Gregorian dates (0.451625ms)
+✔ repeat dates advance in local calendar units (0.149166ms)
+✔ calendar year boundaries and overflow (0.188958ms)
+(node:30678) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-refresh-queue.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ later queued refresh reads current reminder rows instead of rearming deleted row (0.613666ms)
+✔ a failed state read cannot block the next requested reconciliation (0.223333ms)
+(node:30679) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-restore-v4.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ replace validates entire section before issuing SQL (0.512625ms)
+✔ replacement is transaction-owned and retains full reminder fields (0.325833ms)
+✔ SQL failure propagates to owning transaction (0.065042ms)
+✔ restore writes linked memory identity into its own SQL column (0.0565ms)
+(node:30680) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-save-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ linked reminder save returns to the exact originating memory, including Home origin (0.567583ms)
+✔ unlinked reminder saves retain Home or Reminders context (0.058542ms)
+✔ Settings reminder save or cancel retains Settings entry context (0.051125ms)
+✔ Find preserves scroll position and selected result context across detail navigation (0.482916ms)
+✔ Photos gallery restores original scroll offset after viewing memory details (0.104125ms)
+(node:30682) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/model.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ empty legacy import preserves default Space and creates no fabricated records (1.83875ms)
+✔ legacy records preserve exact metadata and Context as compatibility field (4.082334ms)
+✔ new photo-only memory needs independently verified media hash bytes (0.437584ms)
+✔ cannot save title alone, placeholder does not get inserted (0.10625ms)
+✔ custom labels, archived, deletion metadata, due and verification gates (0.284792ms)
+✔ unsupported version, unknown field, lost media parent and duplicates fail closed (0.300625ms)
+✔ v1 future versions and damaged inputs cannot be silently coerced (0.082292ms)
+✔ synthetic transformations never mutate input source (0.0815ms)
+✔ legacy demo marker is preserved rather than dropped (0.124917ms)
+(node:30683) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-draft-media.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one private draft, checkpoint and interruption before acknowledgement (3.151166ms)
+✔ picker failures and invalid hash preserve durable draft (0.690625ms)
+✔ five staged photos, sixth blocked, bytes are copied (0.578083ms)
+✔ title or real content required, photo-only valid without false answer (0.236875ms)
+✔ failure before promotion leaves original draft/media unchanged (0.138167ms)
+✔ failure after promotion retains media and allows idempotent retry (0.115958ms)
+✔ failure before transaction preserves draft and promoted bytes (0.099709ms)
+✔ failure after commit returns existing memory without duplication (0.079916ms)
+✔ saved references cannot be cleaned, journal only settled postcommit (0.129167ms)
+✔ discard does not automatically purge staged bytes (0.144041ms)
+✔ real SQLite draft checkpoint survives close and reopen (9.245084ms)
+✔ verified staged byte file survives reopen (6.549875ms)
+✔ wrong hash and path rejected without attachment (2.681542ms)
+✔ mid-transaction failure rolls back metadata and retains draft (16.875458ms)
+✔ post-commit lost acknowledgement retries without duplicates (16.074084ms)
+✔ partial stage interruption leaves record uncommitted and inspectable (13.479125ms)
+✔ orphan inventory marks ambiguous files but never deletes bytes (6.22325ms)
+✔ corrupted staged file reported without modifying saved draft (11.866709ms)
+(node:30685) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-native-adapter.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native port Save commits photo-only record and retries idempotently (13.54425ms)
+✔ corrupted media blocks save before metadata mutation (12.548708ms)
+✔ missing and unsafe media are read-only verdicts (4.991667ms)
+✔ uncertain commit acknowledgement preserves data for reconciliation (12.280667ms)
+(node:30686) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-expo-ports.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ isolation guards reject original and staging namespaces (0.713375ms)
+✔ persistent checkpoint permits exactly one draft and monotonic update (3.412459ms)
+✔ private-media copy and verified photo-only save are idempotent (7.094458ms)
+✔ corruption fails closed and preserves draft and media metadata (8.226916ms)
+✔ failed metadata transaction rolls back and preserves staged photo (14.589375ms)
+✔ unsafe ID, invalid type and path traversal rejected (2.485416ms)
+✔ actual SQL trigger failure rolls back attempted Save atomically (13.32025ms)
+✔ pending journal survives SQLite reopen and retains bytes (2.28125ms)
+✔ staged and promoted interruptions require reconciliation, never cleanup (1.472708ms)
+✔ only committed owned media is marked verified (1.33375ms)
+✔ corruption/missing file fails read-only without destructive action (2.619041ms)
+✔ illegal progression and duplicate IDs fail closed (1.325042ms)
+✔ transaction abort rolls back journal transition (1.17925ms)
+✔ successful synthetic commit and idempotent retry (13.414791ms)
+✔ interrupted staged operation retains bytes and journal (7.416209ms)
+✔ promotion interruption preserves media and prevents unsafe retry (9.887666ms)
+✔ failed SQL commit never inserts memory and protects promoted bytes (8.190792ms)
+✔ lost acknowledgement resolves previously committed attempt once (11.33075ms)
+✔ manifest mismatch and duplicate attempt identity fail closed (3.272375ms)
+(node:30689) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-d-async.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ async operation commits once and is replayable after DB reopen (9.212375ms)
+✔ failure after staging durably marks recovery-needed and preserves photo bytes (5.259959ms)
+✔ failure after promotion retains bytes and marks uncertain (7.781084ms)
+✔ failed atomic metadata transaction leaves durable uncertain state (6.72925ms)
+✔ lost acknowledgement after commit retries once (8.173833ms)
+✔ invalid hash fails closed, persists recovery state, retains no false memory (8.691084ms)
+(node:30690) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-expo-ports.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ guard refuses live/legacy SQLite or media names (3.553208ms)
+✔ bridge commits and retries after database reopen without duplicate (15.266292ms)
+✔ promote interruption leaves recovery-needed and original staging bytes (8.382958ms)
+✔ SQL commit failure rolls back memory and persists recovery marker (12.766333ms)
+✔ failed recovery marker does not erase promoted synthetic file (3.3165ms)
+(node:30691) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-f-ownership.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all seven owner classes protect synthetic photos (0.419292ms)
+✔ incomplete owner inventory and short trash retention fail closed (0.141292ms)
+✔ orphan, missing, corruption and unknown attempt never authorize deletion (0.273125ms)
+✔ committed verified owner can be acknowledged after SQLite reopen (10.432459ms)
+✔ unconfirmed Save writes inspection verdict durably (4.04975ms)
+✔ failed recovery recording refuses acknowledgment (11.165417ms)
+✔ attempt bound to another memory fails closed and persists integrity decision (3.971834ms)
+✔ untrusted owner ID and invalid deleted timestamp reject inventory (0.123834ms)
+(node:30692) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-g-enumerator.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seven source tables independently enumerate protected photo references (14.61175ms)
+✔ incomplete required source scan stops enumeration (3.369458ms)
+✔ invalid parent and corrupt photo are retained for review (3.822417ms)
+✔ wrong parent identifier and unsupported deletion timestamp fail closed (6.006334ms)
+✔ legacy record with more than five photos remains enumerated (5.5795ms)
+✔ unknown Save attempt from enumerated owner remains unacknowledged (2.7415ms)
+✔ duplicate media ownership across sources remains protected (2.864167ms)
+(node:30693) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-h-verifier.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid physical synthetic bytes and parent rows pass (12.880167ms)
+✔ changed file contents fail checksum without deletion (7.912959ms)
+✔ missing photo file classified not deleted (6.881542ms)
+✔ wrong parent reference fails closed (6.639792ms)
+✔ incomplete parent table stops verification (5.497084ms)
+✔ invalid photo ID cannot traverse private root (7.442834ms)
+✔ owner category across all seven parent tables resolves (35.460291ms)
+✔ legacy parent keeps more than five preexisting media files (14.456291ms)
+(node:30694) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-i-hardening.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid photo parent and file hashes pass (13.502042ms)
+✔ dangling reference and orphaned manifest are classified without deletion (8.231ms)
+✔ conflicting duplicate owner associations fail closed (8.005416ms)
+✔ corrupted actual synthetic bytes are flagged (8.783916ms)
+✔ deleted lifecycle future timestamps fail closed (3.741625ms)
+✔ missing mandatory source aborts enumeration (2.289542ms)
+✔ all lifecycle ownership categories stay protected (40.256208ms)
+✔ symlink escape is rejected where supported (5.76125ms)
+✔ manifest without any reference is classified orphan (6.016958ms)
+(node:30695) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sb20-eng-f-i-hardening.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ file symlink pointing outside synthetic root is rejected, if permitted (7.684792ms)
+✔ junction portal cannot be addressed through guarded media ID (8.53875ms)
+(node:30696) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ accepted native consumer picker returns only a validated Full v4 archive without opening its database (24.168083ms)
+(node:30697) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-stream-v4.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ provided Full v4 acceptance archive verifies every embedded photo byte (15.76225ms)
+✔ real Full v4 emulator archive rejects one-byte photo corruption without changing source (0.759541ms)
+✔ real Full v4 archive restores and recovers both domains in disposable SQLite (4.565584ms)
+✔ real Full v4 archive cancel is nonmutating in disposable SQLite (0.666583ms)
+✔ real Full v4 archive refuses stale reminder review without mutations (0.717708ms)
+✔ SQLite WAL rolls back uncommitted ENG and reminder writes after process termination (41.74375ms)
+✔ SQLite WAL preserves both committed ENG and reminders after child termination (32.655792ms)
+✔ four distinct labeled accessible primary destinations with Memories integrated into Find (0.468334ms)
+✔ Home retains the three owner-approved create actions (0.075875ms)
+✔ photo viewer provides accessible close and native pinch zoom (0.744542ms)
+✔ photo picker flow has no explicit URL download/upload API (0.825667ms)
+✔ full backup flow has no explicit URL download/upload API (0.125416ms)
+✔ restore picker flow has no explicit URL download/upload API (0.075541ms)
+✔ photo sharing flow has no explicit URL download/upload API (0.053291ms)
+✔ text export flow has no explicit URL download/upload API (0.053875ms)
+﹣ isolated simulator release embeds the updated Photos and viewer code (0.300958ms) # Release artifact absent from this source-only worktree; native release build acceptance remains open
+✔ iOS photo gallery uses singular label and real saved-photo wording (0.480167ms)
+✔ iOS viewer retains zoom, navigation, safe removal and accessible close (0.569084ms)
+✔ iOS synthetic QA illustrations do not depend on Android resource URIs (0.155583ms)
+✔ shared photo removal requires an editable owner and a cancelable confirmation (0.772416ms)
+✔ store refuses removal of the only photo from an answerless memory (0.061541ms)
+✔ shared multi-photo navigation stays bounded and resets zoom (0.067833ms)
+✔ query-string v7 requires callable decoder, so unreviewed ESM-only decoder overrides are not accepted (2.720708ms)
+✔ integration runtime never adopts unconditional QA enablement (0.492958ms)
+✔ integration configuration retains unique development and staging identities and production lock (0.109208ms)
+✔ existing unfinished draft remains recoverable and requires an explicit discard decision (0.562792ms)
+✔ SB39 iOS 27 runtime config opts into scene lifecycle through Expo official plugin (0.446917ms)
+✔ iOS scene lifecycle uses official SDK 57 expo-build-properties supported opt-in (0.338458ms)
+✔ SB39 QA native identities are isolated from all accepted QA/dev apps and seed disabled (0.430875ms)
+✔ shared screens resolve platform-specific reminder stores without importing native SQLite on web (0.629666ms)
+✔ SB39 release security triage names URI decoding and schema validation as open release gates (0.741125ms)
+✔ production deployment and environment remain unavailable during source integration (0.251541ms)
+✔ Expo Router dependency graph includes query-string decoder: unresolved release exposure (1.105125ms)
+✔ bounded, benign deep-link queries parse without unexpected modification (1.905583ms)
+✔ untrusted route names are not automatically promoted to production authorization (0.849625ms)
+✔ iOS full backup uses a native share sheet and never calls Android SAF (0.280083ms)
+✔ Android backup writer retains its verified export and cleanup paths (0.078416ms)
+✔ iOS exports remain private and never expose the app database through Files sharing (0.666708ms)
+(node:30715) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/photo-zoom.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SB40 bounded pan clamps visible image at 1x, 2x and 4x (0.638333ms)
+✔ SB40 photo swipe chooses direction only at 1x with deliberate horizontal movement (0.077334ms)
+✔ SB40 approved gallery and management must survive swipe/zoom integration (0.37525ms)
+✔ Settings exposes all eight approved destination IDs and readable accessibility hints (0.441667ms)
+✔ Settings routes action to native management without dropping action ID (0.125083ms)
+✔ Appearance and Accessibility lead to implemented preferences controls (0.156667ms)
+(node:30717) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/sqlite-bootstrap.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ startup queue holds schema completion in collection first order (0.981959ms)
+✔ startup queue holds schema completion in reminders first order (0.603ms)
+✔ failed WAL transition rejects, closes, no retry, and next queued request succeeds (0.40925ms)
+✔ redacted diagnostic and original error survive close failure (0.366459ms)
+✔ real synthetic SQLite two independent connections serialize journal and schema safely (1.803209ms)
+✔ eager collection initialization does not mark media verified or alter saved state (32.356792ms)
+✔ open rejection has no cleanup or automatic retry; queue advances (0.176375ms)
+✔ warning-only stall never rejects, releases the FIFO, or retries a live operation (31.471917ms)
+✔ local diagnostic recorder keeps latest eight fixed events and coalesces delayed writes (0.351791ms)
+✔ diagnostic record is bounded to latest events of the process, not durable multi-launch history (0.143167ms)
+✔ both native startup owners explicitly import one coordinator singleton (0.351875ms)
+✔ injected SQL insert failure rolls back both replacement and recovery marker (1.554834ms)
+✔ attached card can be edited in place but legacy replacement cannot discard its identity (1.058375ms)
+✔ iOS queues changed status while Android retains live-region ownership (19.127416ms)
+(node:30720) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/storage-safety.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ app-available blocks constrain free-block reports, including actual zero availability (0.940208ms)
+✔ write capacity checks accept exact requirement and reject one byte below or unknown estimates (0.179583ms)
+✔ restore capacity accounts for UTF-8 reminder and recovery payloads (0.078917ms)
+✔ all approved media owners remain protected with duplicate references counted once (0.333875ms)
+✔ missing media remains referenced and cannot be misreported as reclaimable (0.082708ms)
+✔ unknown or damaged ownership fails closed (0.148708ms)
+✔ SQLite helper commits success and rolls back a failed write without masking it (1.093833ms)
+✔ SQLite auto-rollback cleanup failure retains the original full-disk cause (0.28125ms)
+✔ SQLite commit failure rolls back both logical writes (0.190542ms)
+✔ large reminder section cannot bypass an ENG-only free-space budget (5.652875ms)
+✔ low-storage recovery preserves current data and both recovery snapshots (1.374959ms)
+(node:30721) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ space: duplicate create/rename and invalid names preserve primary and recovery snapshots (8.629584ms)
+✔ space: removal review is read-only; rename preserves links; stale removal refused; confirmed removal keeps memory and draft (2.462416ms)
+✔ category: duplicate create/rename and invalid names preserve primary and recovery snapshots (2.806708ms)
+✔ category: removal review is read-only; rename preserves links; stale removal refused; confirmed removal keeps memory and draft (1.245708ms)
+(node:30722) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/platform/material-tokens.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ material tones preserve 4.5:1 contrast including conflicting input palettes (1.53225ms)
+✔ both approved editorial palettes and photo viewer remain legible (0.086584ms)
+✔ enhanced is default; appearance modes have distinct tint strength and legible fallback (0.112167ms)
+✔ strong glass tint keeps the full-strength tint legible against photo and editorial foregrounds (0.165459ms)
+(node:30723) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/theme.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ both actual palettes meet text and control-boundary contrast targets (0.450375ms)
+(node:30724) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the supported parsed binary archive types use existing-full recovery policy (0.333375ms)
+✔ validated full v3 backup restores 35 existing memories while offline, without granting new capacity (37.849042ms)
+✔ validated full v4 backup restores 35 existing memories while offline, without granting new capacity (29.447458ms)
+ℹ tests 622
+ℹ suites 0
+ℹ pass 621
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2025.378584
