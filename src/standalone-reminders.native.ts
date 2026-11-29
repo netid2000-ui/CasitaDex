@@ -1,22 +1,21 @@
 import { nextReminderDay, validReminderDay, type RepeatSchedule } from "./reminder-recurrence";
 import { openDatabaseAsync } from "expo-sqlite";
+import { sqliteBootstrap } from "./sqlite-bootstrap";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { reconcileReminderNotifications,readReminderAlertCoverage,readTitleBearingReminderCount } from "./reminder-alerts.native";
 import { createLatestReminderRefresh } from "./reminder-refresh-queue";
 export type StandaloneReminder={id:string;title:string;notes:string;memoryId?:string|null;dueDate:string;dueTime:string;repeat:RepeatSchedule;completed:boolean;createdAt:string;updatedAt:string};
 let database:ReturnType<typeof openDatabaseAsync>|undefined;
-async function initializeReminderDatabase(){
- const d=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
- try {
- await d.execAsync("PRAGMA busy_timeout=3000;");
- await d.execAsync("CREATE TABLE IF NOT EXISTS standalone_reminders_v1 (id TEXT PRIMARY KEY,title TEXT NOT NULL,notes TEXT NOT NULL,due_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)");
- const columns=await d.getAllAsync<{name:string}>("PRAGMA table_info(standalone_reminders_v1)");
- if(!columns.some(c=>c.name==="due_time"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN due_time TEXT NOT NULL DEFAULT '09:00'");
- if(!columns.some(c=>c.name==="anchor_day"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN anchor_day INTEGER NOT NULL DEFAULT 0");
- if(!columns.some(c=>c.name==="memory_id"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN memory_id TEXT");
- if(!columns.some(c=>c.name==="repeat"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN repeat TEXT NOT NULL DEFAULT 'once'");
+function initializeReminderDatabase(){
+ return sqliteBootstrap.run("reminders",()=>openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true}),async(d,step)=>{
+ await step("reminder-schema",()=>d.execAsync("CREATE TABLE IF NOT EXISTS standalone_reminders_v1 (id TEXT PRIMARY KEY,title TEXT NOT NULL,notes TEXT NOT NULL,due_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)"));
+ const columns=await step("reminder-columns",()=>d.getAllAsync<{name:string}>("PRAGMA table_info(standalone_reminders_v1)"));
+ if(!columns.some(c=>c.name==="due_time"))await step("reminder-due-time",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN due_time TEXT NOT NULL DEFAULT '09:00'"));
+ if(!columns.some(c=>c.name==="anchor_day"))await step("reminder-anchor-day",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN anchor_day INTEGER NOT NULL DEFAULT 0"));
+ if(!columns.some(c=>c.name==="memory_id"))await step("reminder-memory-id",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN memory_id TEXT"));
+ if(!columns.some(c=>c.name==="repeat"))await step("reminder-repeat",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN repeat TEXT NOT NULL DEFAULT 'once'"));
  return d;
- }catch(error){await d.closeAsync().catch(()=>{});throw error;}
+ });
 }
 function db(){
  database??=initializeReminderDatabase().catch(error=>{database=undefined;throw error;});

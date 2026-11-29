@@ -1,3 +1,4 @@
+import type {BootstrapStep} from "./sqlite-bootstrap.ts";
 import {countedMemories} from "./plus-memory-limit.ts";
 import {indexLocations,locationKey,sameLocation,unassignSpaceLocations} from "./locations.ts";
 import {photoPermutation} from './photo-order.ts';
@@ -96,7 +97,7 @@ CREATE TABLE IF NOT EXISTS eng_control_v2(key TEXT PRIMARY KEY,value TEXT NOT NU
 CREATE TABLE IF NOT EXISTS eng_damaged_v2(id INTEGER PRIMARY KEY AUTOINCREMENT,payload TEXT NOT NULL,reason TEXT NOT NULL);`;
 /** One serial queue for collection, draft, media, export, restore and recovery.
  * Files are immutable and retained on uncertain outcomes; snapshot/recovery/journal owners are never swept. */
-export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<EngSnapshot>,options:{requireMemoryCapacity?:(savedCount:number,additional?:number,action?:"save"|"restore")=>Promise<void>;now?:()=>Date;fault?:(phase:string)=>void|Promise<void>}={}) {
+export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<EngSnapshot>,options:{requireMemoryCapacity?:(savedCount:number,additional?:number,action?:"save"|"restore")=>Promise<void>;now?:()=>Date;fault?:(phase:string)=>void|Promise<void>;startupStep?:BootstrapStep}={}) {
   const now=()=>options.now?.()??new Date();
   function event(m:MemoryV2,type:MemoryEventKind,details:Partial<Omit<MemoryEvent,"id"|"type"|"at">>={}){
     const at=now().toISOString();m.updatedAt=at;
@@ -117,14 +118,15 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
   }
   async function init(){
     if(initialized)return;
-    await db.execAsync(schema);
-    const marker=await db.getFirstAsync<{value:string}>("SELECT value FROM eng_control_v2 WHERE key='initialized'");
+    const step:BootstrapStep=options.startupStep??((_phase,work)=>work());
+    await step("collection-schema",()=>db.execAsync(schema));
+    const marker=await step("collection-metadata",()=>db.getFirstAsync<{value:string}>("SELECT value FROM eng_control_v2 WHERE key='initialized'"));
     if(marker&&marker.value!=="3")throw Error("This collection needs a newer CasitaDex build. Nothing was changed.");
     const primary=await db.getFirstAsync<{payload:string}>("SELECT payload FROM eng_state_v2 WHERE slot=1");
     if(primary)refuseFuture(primary.payload);
     const recovery=await db.getFirstAsync("SELECT payload FROM eng_recovery_v2 WHERE slot=1");
     if(!primary&&!marker&&!recovery){
-      const initial=validateEngSnapshot(await migrate());await verifyEngSnapshot(initial,files);
+      const initial=await step("collection-migration",async()=>{const checked=validateEngSnapshot(await migrate());await verifyEngSnapshot(checked,files);return checked;});
       await db.withExclusiveTransactionAsync(async tx=>{
         if(!await tx.getFirstAsync("SELECT payload FROM eng_state_v2 WHERE slot=1"))
           await tx.runAsync("INSERT INTO eng_state_v2(slot,payload) VALUES(1,?)",JSON.stringify(initial));
@@ -252,7 +254,9 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
             createdAt:at,updatedAt:at,...(due?{due}:{})});
         });
       });
-    })),    load:()=>serial(loaded),
+    })),
+    initialize:()=>serial(init),
+    load:()=>serial(loaded),
     checkpoint:(input:EngDraft)=>serial(async()=>{
       const before=await loaded(),next=clone(before),d=validateEngDraft(input,before.data);
       if(Object.hasOwn(before.attempts,d.attempt))throw Error("Draft was already saved");

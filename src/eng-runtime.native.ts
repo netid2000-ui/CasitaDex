@@ -5,6 +5,7 @@ import {sqliteWriteTransaction} from "./sqlite-write-transaction";
 import Constants from "expo-constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { openDatabaseAsync } from "expo-sqlite";
+import { sqliteBootstrap } from "./sqlite-bootstrap";
 import { File, FileMode, Paths } from "expo-file-system";
 import * as FileSystem from "expo-file-system/legacy";
 import * as DocumentPicker from "expo-document-picker";
@@ -27,12 +28,14 @@ export const engEnabled=environment==="development";
 let pending:Promise<ReturnType<typeof createEngStore>>|undefined;
 export function getEngStore(){
   if(!engEnabled)return Promise.reject(Error("Full ENG is enabled only in Development"));
-  pending??=(async()=>{
-    const raw=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
+  pending??=sqliteBootstrap.run("collection",
+    ()=>openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true}),async(raw,step)=>{
+
     const db:Database={execAsync:raw.execAsync.bind(raw),runAsync:raw.runAsync.bind(raw),getFirstAsync:raw.getFirstAsync.bind(raw),getAllAsync:raw.getAllAsync.bind(raw),
       async withExclusiveTransactionAsync(fn){await sqliteWriteTransaction(raw,fn);}};
     const legacy=sqliteRepository(db,AsyncStorage,"development");
-    await db.execAsync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=3000;");
+    await step("collection-foreign-keys",()=>db.execAsync("PRAGMA foreign_keys=ON;"));
+    await step("collection-synchronous",()=>db.execAsync("PRAGMA synchronous=FULL;"));
     const files={read:async(path:string)=>mediaFileByPath(path).bytes(),hash:sha256Media,
       put:async(entry:import("./media-manifest").MediaEntry,bytes:Uint8Array)=>{
         await requireNativeCapacity(entry.bytes+4_000_000);
@@ -41,7 +44,7 @@ export function getEngStore(){
       capacity:async(required:number)=>{
         await requireNativeCapacity(required);
       }};
-    return createEngStore(db,files,async()=>{
+    const store=createEngStore(db,files,async()=>{
       const data=await legacy.load();
       const mediaTable=await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='media_v2'");
       const rows=mediaTable?await db.getAllAsync<{id:string;card_id:string;relative_path:string;mime:string;byte_count:number;sha256:string}>("SELECT id,card_id,relative_path,mime,byte_count,sha256 FROM media_v2 ORDER BY id"):[];
@@ -54,8 +57,10 @@ export function getEngStore(){
       const attemptTable=await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='add_attempt_v1'");
       if(attemptTable){const attempts=await db.getAllAsync<{token:string;memory_id:string}>("SELECT token,memory_id FROM add_attempt_v1");snapshot.attempts=Object.fromEntries(attempts.map(a=>[a.token,a.memory_id]));}
       return validateEngSnapshot(snapshot);
-    },{requireMemoryCapacity});
-  })().catch(e=>{pending=undefined;throw e;});
+    },{requireMemoryCapacity,startupStep:step});
+    await step("collection-initialize",()=>store.initialize());
+    return store;
+  }).catch(e=>{pending=undefined;throw e;});
   return pending;
 }
 export function engPhotoUri(path:string){return mediaFileByPath(path).uri;}
