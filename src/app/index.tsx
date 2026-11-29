@@ -123,7 +123,7 @@ function FigmaNativeHome(){
  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
   {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
   {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label={retrying?'Retrying…':'Retry loading memories'} disabled={actionBusy||retrying} onPress={()=>{if(gate.current.hasCommand()||retryLock.current)return;retryLock.current=true;setRetrying(true);setLoading(verified.current===null);setLoadAttempt(n=>n+1);}}/></>:null}
-  <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy||retrying} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(!gate.current.hasCommand()&&!retryLock.current)router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}}/>
+  <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy||retrying} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(retryLock.current)return;const owner=gate.current.beginCommand();if(!owner)return;setActionBusy(true);try{navigate(owner,{pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}catch{setError("Could not open Find. Please try again.");finish(owner);}}}/>
  </ScrollView>;
 }
 export default function Home(){return <FigmaNativeHome/>;}

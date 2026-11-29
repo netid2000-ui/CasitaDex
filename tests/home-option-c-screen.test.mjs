@@ -88,3 +88,10 @@ test('cached retry is explicit and single flight; Android positive button is Res
  h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
  assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Discard draft and start new','Resume draft']);
 });
+
+test('Find double tap pushes only once and navigation recovery allows retry',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onFind();h.home().onFind();assert.equal(h.routes.length,1);
+ h.expireNavigation();assert.equal(h.home().actionBusy,false);
+ h.home().onFind();assert.equal(h.routes.length,2);
+});

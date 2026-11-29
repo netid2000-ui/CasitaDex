@@ -67,3 +67,14 @@ test('fresh verification reads a synthetic 100-memory collection without changin
   console.log('Synthetic 100-memory SQLite load: cold '+cold.toFixed(1)+'ms, warm '+warm.toFixed(1)+'ms (Mac test harness, not native device timing)');
  }finally{close();}
 });
+
+test('queued checkpoint before confirmed discard preserves the new checkpoint',async()=>{
+ const {store,close}=setup();
+ try{
+  const d={...newEngDraft(),checkpoint:1,title:'Synthetic queued draft',answer:'old'};
+  await store.checkpoint(d);
+  const [update,discard]=await Promise.allSettled([store.checkpoint({...d,checkpoint:2,answer:'new'}),store.discard(d.id,1)]);
+  assert.equal(update.status,'fulfilled');assert.equal(discard.status,'rejected');
+  assert.equal((await store.load()).draft.answer,'new');
+ }finally{close();}
+});
