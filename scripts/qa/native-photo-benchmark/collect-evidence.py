@@ -4,6 +4,7 @@ import shutil,sys,hashlib,json
 src=Path(sys.argv[1]);dst=Path(sys.argv[2]);dst.mkdir(parents=True,exist_ok=True)
 def copy(p,q):
     q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
+    if q.name=="android-identity.txt":q.write_bytes(q.read_bytes().replace(b"\r\n",b"\n"))
 for n in [20,50,100]:
     copy(src/f'fixture-{n}'/'manifest.json',dst/f'fixture-{n}-manifest.json')
 for run in sorted(src.glob('maestro-*-*-r*')):
