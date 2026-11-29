@@ -1,5 +1,5 @@
 import type {BootstrapStep} from "./sqlite-bootstrap.ts";
-import {countedMemories} from "./plus-memory-limit.ts";
+import {countedMemories,type ArchiveRecoveryKind} from "./plus-memory-limit.ts";
 import {indexLocations,locationKey,sameLocation,unassignSpaceLocations} from "./locations.ts";
 import {photoPermutation} from './photo-order.ts';
 import {fullRestoreCapacity} from "./storage-safety.ts";
@@ -480,12 +480,13 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(!result)throw Error("Recovery review unavailable");
       return result;
     }),
-    stageRestore:(incoming:EngSnapshot,readIncoming:(path:string)=>Promise<Uint8Array>,expectedToken?:string,expectedReminderToken?:string)=>serial(async()=>{
+    stageRestore:(incoming:EngSnapshot,readIncoming:(path:string)=>Promise<Uint8Array>,expectedToken?:string,expectedReminderToken?:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
       await init();const valid=validateEngSnapshot(incoming);
       if(expectedToken!==undefined&&expectedToken!==await tokenFor(await rawPrimary()))throw restoreChanged();
       if(expectedReminderToken!==undefined&&(!expectedReminderToken||expectedReminderToken!==await tokenFor(JSON.stringify(await readReminderRows(db)))))throw Error("Standalone reminders changed since backup review. Review again; no data changed.");
       const incomingCount=countedMemories(valid.data.memories);
-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
+      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
       const entries=allEngMedia(valid);
       await files.capacity(entries.reduce((n,e)=>n+e.bytes*2,0)+4_000_000);
       // Preflight every incoming byte before staging any file.
@@ -501,13 +502,14 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       }
       return valid;
     }),
-    restore:(incoming:EngSnapshot,conflict:DraftConflict,expectedToken?:string)=>serial(async()=>{
+    restore:(incoming:EngSnapshot,conflict:DraftConflict,expectedToken?:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
       if(conflict==="cancel")return loaded();
       await init();const raw=await rawPrimary();
       if(typeof expectedToken!=="string"||expectedToken!==await tokenFor(raw))throw restoreChanged();
       const next=validateEngSnapshot(incoming);
       const incomingCount=countedMemories(next.data.memories);
-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
+      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
       await verifyEngSnapshot(next,files);
       let before:EngSnapshot;
       try{before=validateEngSnapshot(JSON.parse(raw??""));}catch{
@@ -526,7 +528,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       return commit(before,next);
     }),
     reminderRestoreToken:()=>serial(async()=>{await init();const table=await db.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='standalone_reminders_v1'");if(!table)return tokenFor("[]");const rows=await db.getAllAsync("SELECT * FROM standalone_reminders_v1 ORDER BY id");return tokenFor(JSON.stringify(rows));}),
-    restoreV4:(incoming:EngSnapshot,reminders:ReminderBackupSection,conflict:DraftConflict,expectedToken:string,expectedReminderToken:string)=>serial(async()=>{
+    restoreV4:(incoming:EngSnapshot,reminders:ReminderBackupSection,conflict:DraftConflict,expectedToken:string,expectedReminderToken:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
       if(conflict==="cancel")return loaded();
       await init();
       const raw=await rawPrimary();
@@ -534,7 +536,8 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(typeof expectedReminderToken!=="string"||!expectedReminderToken||expectedReminderToken!==await tokenFor(JSON.stringify(await readReminderRows(db))))throw Error("Standalone reminders changed since backup review or review is incomplete. Review again; no data changed.");
       const next=validateEngSnapshot(incoming);
       const incomingCount=countedMemories(next.data.memories);
-      if(incomingCount)await options.requireMemoryCapacity?.(0,incomingCount,"restore");
+      // A reviewed full archive restores existing records; it does not grant Plus or new capacity.
+      if(incomingCount&&recoveryKind!=="full")await options.requireMemoryCapacity?.(0,incomingCount,"restore");
       await verifyEngSnapshot(next,files);
       const current=await read(db);
       if(current.draft&&conflict==="keep"){

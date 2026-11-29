@@ -10,7 +10,7 @@ import {MemoryEditorIcon} from "./memory-editor-controls";
 import {MemoryEditOptionalField,referenceHint} from "./memory-edit-optional-field";
 import {PhotoStoragePanel} from "./photo-storage-panel";
 import {plusEntitlements,plusFeatureEnforcementEnabled,memoryLimitEnforcementEnabled,requirePlusBackup} from './plus-entitlement-runtime';
-import {countedMemories,FREE_MEMORY_LIMIT} from './plus-memory-limit';
+import {countedMemories,FREE_MEMORY_LIMIT,archiveRecoveryKind} from './plus-memory-limit';
 import {orderedMemoryPhotos} from './photo-order';
 import {savedReminderDestination} from "./reminder-save-destination";
 import {reminderWallClockAdjustment} from "./reminder-alert-plan";
@@ -478,7 +478,7 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
     {section==="privacy"?<><Copy accessibilityRole="header">Privacy & security</Copy><Copy>Memories are stored on this device. Backups and sharing are user-initiated. A local save is not a second backup. Review Data protection before exporting private information.</Copy><Button disclosure label="Open backup protection" onPress={()=>setSection("backup")} /></>:null}
 
     {section==="backup"?<>
-    {plusFeatureEnforcementEnabled?<View><Copy accessibilityRole="header">{plusState.entitlement==="plus"?"CasitaDex Plus":"Backup with CasitaDex Plus"}</Copy><Copy>Plus includes full backup creation and unlimited memories. Free users can restore backups containing up to 20 active and archived memories, including photos. Readable text reports and recovery of the previous local save remain available.</Copy>{plusState.entitlement!=="plus"?<Button disclosure label="View CasitaDex Plus" onPress={()=>router.push("/plus?origin=backup")} />:null}</View>:null}
+    {plusFeatureEnforcementEnabled?<View><Copy accessibilityRole="header">{plusState.entitlement==="plus"?"CasitaDex Plus":"Backup with CasitaDex Plus"}</Copy><Copy>Plus includes full backup creation and unlimited memories. You can recover an existing compatible full backup even above 20 memories. New additions above 20 and new full backups require Plus. Readable text reports and previous local save recovery remain available.</Copy>{plusState.entitlement!=="plus"?<Button disclosure label="View CasitaDex Plus" onPress={()=>router.push("/plus?origin=backup")} />:null}</View>:null}
     <View style={{flexDirection:"row",alignItems:"center",gap:16}}><BrandArt name="backup" size={80} /><Copy accessibilityRole="header" kind="section" style={{flex:1}}>Back up your memories</Copy></View><Copy>A full backup includes your memories, photos, reminders, labels and unfinished draft. Keep a copy on another device.</Copy>
     <Copy kind="small" testID="last-verified-local-backup">Last verified local backup: {lastBackup?new Date(lastBackup).toLocaleString():"No recorded verification"}. This does not confirm a separate copy. Backups are manual; keep a verified copy on another device.</Copy>
     <Button primary disclosure label="Save full backup (with draft and photos)" disabled={e.busy} onPress={()=>void e.run(async store=>{await requirePlusBackup("full-backup");const b=await store.backupWithReminders();try{e.setStatus(await writeEngBackup(b));}finally{setLastBackup(await lastVerifiedEngBackup());}},"")} />
@@ -495,7 +495,7 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
     {incoming?<>
       <Copy>{incoming.source}</Copy>{incoming.reminders?<Copy>Standalone reminders in backup: {incoming.reminders.rows.length}. Confirming replaces all current standalone reminders.</Copy>:<Copy>Legacy archive: current standalone reminders will be kept.</Copy>}<Copy>{incoming.snapshot.data.memories.length} memories, {incoming.snapshot.data.media.media.length} saved photos, {incoming.snapshot.draft?"1 unfinished draft":"no unfinished draft"}, {incoming.snapshot.draft?.photos.length??0} draft photos.</Copy>
       <Copy>Active: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="active").length}; Archived: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="archived").length}; Recently Deleted: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="recently_deleted").length}.</Copy>
-      {memoryLimitEnforcementEnabled&&countedMemories(incoming.snapshot.data.memories)>FREE_MEMORY_LIMIT&&plusState.entitlement!=="plus"?<Copy style={{fontWeight:"700"}}>This backup contains more than 20 active and archived memories. Free restoration needs a backup within that limit, or verified Plus. Your current collection is kept if restoration is blocked.</Copy>:null}
+      {memoryLimitEnforcementEnabled&&countedMemories(incoming.snapshot.data.memories)>FREE_MEMORY_LIMIT&&plusState.entitlement!=="plus"?<Copy style={{fontWeight:"700"}}>{archiveRecoveryKind(incoming.source)==="full"?"This full backup contains more than 20 active and archived memories. You can recover and edit existing memories. New additions above 20 require verified Plus. Only restore a backup you trust; its integrity is checked, not its original owner.":"This limited backup contains more than 20 active and archived memories. Use a smaller backup or verified Plus. Your current collection is kept if restoration is blocked."}</Copy>:null}
       <Copy>Replacing the collection keeps the current full state as a recoverable previous save.</Copy>
       {incoming.review.draft.hasDraft?<>
         <Copy>You already have an unfinished draft. Choose which one to use.</Copy>
@@ -511,9 +511,10 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
         try{
           const {collectionToken,reminderToken}=incoming.review;
           if(!collectionToken||(incoming.reminders&&!reminderToken))throw Error("Review this backup again; no data changed.");
-          await store.stageRestore(incoming.snapshot,incoming.read,collectionToken,incoming.reminders?reminderToken:undefined);
-          if(incoming.reminders)await store.restoreV4(incoming.snapshot,incoming.reminders,conflict??"incoming",collectionToken,reminderToken);
-          else await store.restore(incoming.snapshot,conflict??"incoming",collectionToken);
+          const recoveryKind=archiveRecoveryKind(incoming.source);
+          await store.stageRestore(incoming.snapshot,incoming.read,collectionToken,incoming.reminders?reminderToken:undefined,recoveryKind);
+          if(incoming.reminders)await store.restoreV4(incoming.snapshot,incoming.reminders,conflict??"incoming",collectionToken,reminderToken,recoveryKind);
+          else await store.restore(incoming.snapshot,conflict??"incoming",collectionToken,recoveryKind);
         }finally{activeRestore.current=false;incoming.dispose();setIncoming(null);setConflict(null);}
       },"Full collection restored and verified.")} />
       <Button label="Cancel restore" disabled={e.busy} onPress={()=>{setIncoming(null);e.setStatus("Restore canceled. Your collection and draft are kept.");}} />

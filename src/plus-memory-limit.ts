@@ -1,5 +1,11 @@
 import type {EntitlementSnapshot} from './plus-entitlement-store';
 export const FREE_MEMORY_LIMIT=20;
+/** Eligibility is the parsed compatible binary archive format, not purchase/creator proof.
+ * Text-only import and ordinary Recently Deleted restoration retain capacity rules. */
+export type ArchiveRecoveryKind = "limited" | "full";
+export function archiveRecoveryKind(source:string):ArchiveRecoveryKind {
+ return source==="Full v4"||source==="Full v3"||source==="Legacy CDXM2; no unfinished draft, categories or deleted states"?"full":"limited";
+}
 export function countedMemories(memories:readonly {lifecycle:string}[]):number{
  return memories.filter(memory=>memory.lifecycle!=='recently_deleted').length;
 }
