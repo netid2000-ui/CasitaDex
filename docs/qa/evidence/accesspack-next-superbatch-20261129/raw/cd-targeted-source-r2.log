@@ -1,0 +1,61 @@
+✔ media restore SQL failure rolls back cards and recovery, followed by successful recovery (42.967375ms)
+(node:23912) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Option B concrete 35-record recovery: current gate preserves existing collection; archive validation alone is not entitlement (34.754375ms)
+(node:23913) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-entitlement-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unavailable native support never queries or grants (0.645542ms)
+✔ startup verifies ownership and delayed revocation updates shared state (3.367834ms)
+✔ event during verification discards stale ownership and requeries once (2.224833ms)
+✔ verification errors and invalid results preserve last verified ownership (0.511292ms)
+✔ late response after stop cannot overwrite a restarted session (5.584333ms)
+✔ start is idempotent and snapshots cannot be mutated (0.627ms)
+✔ native verified cache survives fresh store and is labeled cached; successful revocation clears it (1.683084ms)
+(node:23914) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds (16.874334ms)
+✔ Plus allows above limit; refund blocks only new saves and preserves oversized collection (12.808791ms)
+✔ unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected (0.092375ms)
+✔ upgrading at twenty saves the same photo-backed draft exactly once (10.687209ms)
+✔ Recently Deleted frees a slot; archive and unarchive preserve count; at-cap restores are atomic (13.575875ms)
+✔ bulk restore reserves all slots at once and retains data when blocked (14.057791ms)
+✔ over-cap legitimate data remains editable and shareable; deletion to 19 lets restore once (12.909167ms)
+✔ Free external restore counts incoming active and archived, not the replaced collection; over-cap staging and commit preserve data (12.198ms)
+✔ v4 replacement rechecks Free cap at commit and keeps previous reminders and collection (11.874917ms)
+(node:23915) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-notification-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ standalone notification opens its exact saved reminder (1.144834ms)
+✔ linked notification opens the current saved memory association (0.102958ms)
+✔ missing reminder retains the linked notification memory fallback (0.074916ms)
+✔ deleted standalone reminder safely opens the reminder list (0.077542ms)
+(node:23916) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-restore-v4.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ replace validates entire section before issuing SQL (0.686666ms)
+✔ replacement is transaction-owned and retains full reminder fields (0.420417ms)
+✔ SQL failure propagates to owning transaction (0.091208ms)
+✔ restore writes linked memory identity into its own SQL column (0.076167ms)
+(node:23917) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-save-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ linked reminder save returns to the exact originating memory, including Home origin (0.563375ms)
+✔ unlinked reminder saves retain Home or Reminders context (0.059ms)
+✔ Settings reminder save or cancel retains Settings entry context (0.050875ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.004042

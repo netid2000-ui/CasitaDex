@@ -1,0 +1,41 @@
+### Feasibility and Policy Recommendations for CasitaDex Option B and Event Command Maximum Text Menu
+
+#### CasitaDex Option B Feasibility
+
+**Current Implementation:**
+- The current implementation of `createMemoryLimitGate` and `createPlusBackupGate` ensures that users adhere to the free plan limits and require CasitaDex Plus for additional features.
+- The `countedMemories` function filters out recently deleted memories, ensuring that only active and archived memories are counted towards the limit.
+
+**Feasibility Assessment:**
+- The current implementation is functional and meets the requirements of the free plan and Plus subscription.
+- The `countedMemories` function is straightforward and effective in filtering memories.
+- The `createMemoryLimitGate` and `createPlusBackupGate` functions enforce the memory limit and Plus subscription requirements, respectively.
+
+**Policy Recommendations:**
+- Ensure that the `countedMemories` function is robust and handles edge cases, such as empty or null memory arrays.
+- Consider adding more detailed error messages to provide better feedback to users when they exceed the memory limit or try to access Plus features without a subscription.
+- Implement a mechanism to handle cases where a user's entitlement status changes (e.g., from Plus to Free) while they are using the app.
+
+#### Event Command Maximum Text Menu
+
+**Current Implementation:**
+- The current implementation of the Event Command maximum text menu shows the title and active label fragmented beside the "Current" label in portrait mode.
+- The footer menu works as expected, with normal tabs unchanged.
+
+**Feasibility Assessment:**
+- The current implementation is functional and meets the requirements of the Event Command maximum text menu.
+- The footer menu works as expected, with normal tabs unchanged.
+- The landscape rotation must be confirmed to ensure that the menu adjusts correctly.
+
+**Policy Recommendations:**
+- Implement a narrow accessible modal layout alternative to improve usability on smaller screens.
+- Add meaningful native checks to ensure that the menu adjusts correctly for different screen sizes and orientations.
+- Distinguish what source tests/native structured screenshots prove from release readiness by conducting thorough testing and validation.
+
+#### Source Excerpts
+
+```typescript
+import type {EntitlementSnapshot} from './plus-entitlement-store';
+export const FREE_MEMORY_LIMIT=20;
+export function countedMemories(memories:readonly {lifecycle:string}[]):number{
+ return memories.filter

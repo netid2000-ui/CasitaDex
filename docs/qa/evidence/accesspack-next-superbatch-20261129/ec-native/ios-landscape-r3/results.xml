@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="EC Planning Boundary QA - iOS 27.0 - 3E5218A1-F7EE-424B-B6D0-20E4638D3B8A" tests="1" failures="1" time="39.248" timestamp="2026-11-29T15:39:15">
+    <testcase id="iOS maximum text settled landscape navigation" name="iOS maximum text settled landscape navigation" classname="iOS maximum text settled landscape navigation" file="scripts/qa/peer-scale/landscape-ios-r3.yaml" time="39.238" timestamp="2026-11-29T15:39:15" status="ERROR">
+      <failure>No visible element found: "Guests"</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

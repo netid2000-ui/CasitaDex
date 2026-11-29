@@ -1,0 +1,86 @@
+node:internal/modules/package_json_reader:331
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'typescript' imported from /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/tests/media-native-restore-transaction.test.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.22.1
+✖ tests/media-native-restore-transaction.test.mjs (93.621875ms)
+(node:23835) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Option B concrete 35-record recovery: current gate preserves existing collection; archive validation alone is not entitlement (260.025166ms)
+(node:23836) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-entitlement-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unavailable native support never queries or grants (23.378083ms)
+✔ startup verifies ownership and delayed revocation updates shared state (4.305333ms)
+✔ event during verification discards stale ownership and requeries once (6.057042ms)
+✔ verification errors and invalid results preserve last verified ownership (0.506167ms)
+✔ late response after stop cannot overwrite a restarted session (0.836208ms)
+✔ start is idempotent and snapshots cannot be mutated (0.749542ms)
+✔ native verified cache survives fresh store and is labeled cached; successful revocation clears it (0.468209ms)
+(node:23837) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds (198.116042ms)
+✔ Plus allows above limit; refund blocks only new saves and preserves oversized collection (88.346542ms)
+✔ unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected (0.610125ms)
+✔ upgrading at twenty saves the same photo-backed draft exactly once (179.169792ms)
+✔ Recently Deleted frees a slot; archive and unarchive preserve count; at-cap restores are atomic (31.047ms)
+✔ bulk restore reserves all slots at once and retains data when blocked (28.016292ms)
+✔ over-cap legitimate data remains editable and shareable; deletion to 19 lets restore once (27.808209ms)
+✔ Free external restore counts incoming active and archived, not the replaced collection; over-cap staging and commit preserve data (44.762917ms)
+✔ v4 replacement rechecks Free cap at commit and keeps previous reminders and collection (30.383792ms)
+(node:23838) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-notification-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ standalone notification opens its exact saved reminder (1.74025ms)
+✔ linked notification opens the current saved memory association (7.66125ms)
+✔ missing reminder retains the linked notification memory fallback (0.494625ms)
+✔ deleted standalone reminder safely opens the reminder list (7.322125ms)
+(node:23839) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-restore-v4.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ replace validates entire section before issuing SQL (1.432584ms)
+✔ replacement is transaction-owned and retains full reminder fields (3.715417ms)
+✔ SQL failure propagates to owning transaction (3.68725ms)
+✔ restore writes linked memory identity into its own SQL column (0.230541ms)
+(node:23840) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/reminder-save-destination.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ linked reminder save returns to the exact originating memory, including Home origin (1.742291ms)
+✔ unlinked reminder saves retain Home or Reminders context (0.166833ms)
+✔ Settings reminder save or cancel retains Settings entry context (0.091916ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 962.009042
+
+✖ failing tests:
+
+test at tests/media-native-restore-transaction.test.mjs:1:1
+✖ tests/media-native-restore-transaction.test.mjs (93.621875ms)
+  'test failed'

@@ -1,0 +1,143 @@
+Independent peer review of owner-approved CasitaDex Option B feasibility and Event Command maximum text menu. No other peer positions supplied. CD Free 20 and one-time Plus $25.99; existing over-limit data stays editable/readable after refund; paid full backup creation unchanged. Current archive integrity verification checks schema and media hashes, not creator/purchaser identity across devices. Fresh offline phone may lack verified entitlement. 35-record full v4 source writer/readback test passes current gate preserving existing collection and rejects over-cap restore. Owner approved exploration of recovering legitimate existing archives. Assess feasibility and policy choices without evasion or offensive methods. Separately EC iOS greatest-text modal screenshot portrait shows title and active label fragmented beside Current. Prior max footer Menu works, normal tabs unchanged; actual landscape rotation must be confirmed. Recommend a narrow accessible modal layout alternative and meaningful native checks. Distinguish what source tests/native structured screenshots prove from release readiness. 250 words; do not claim executed tests. Source excerpts follow.
+import type {EntitlementSnapshot} from './plus-entitlement-store';
+export const FREE_MEMORY_LIMIT=20;
+export function countedMemories(memories:readonly {lifecycle:string}[]):number{
+ return memories.filter(memory=>memory.lifecycle!=='recently_deleted').length;
+}
+/** Active and archived count; drafts and Recently Deleted do not. No data is removed. */
+export function createMemoryLimitGate(dependencies:{enabled:boolean;refresh():Promise<void>;getSnapshot():EntitlementSnapshot}){
+ return async function requireMemoryCapacity(savedCount:number,additional=1,action:"save"|"restore"="save"):Promise<void>{
+  if(!Number.isSafeInteger(savedCount)||savedCount<0||!Number.isSafeInteger(additional)||additional<1)throw Error("Invalid memory count");
+  if(!dependencies.enabled||savedCount+additional<=FREE_MEMORY_LIMIT)return;
+  await dependencies.refresh();
+  const state=dependencies.getSnapshot();
+  if(state.entitlement==='plus'&&(state.status==='ready'||state.status==='error'||state.status==='cached'))return;
+  if(state.status!=='ready')throw new Error('Unable to verify Plus right now. Try again. Your draft and existing memories are kept.');
+  if(action==='restore'&&savedCount===0&&additional>FREE_MEMORY_LIMIT)throw new Error("This backup contains more than 20 active and archived memories. Use a smaller backup or verified Plus. Your current collection is unchanged.");
+  if(action==='restore')throw new Error('Free plan: restore requires an available slot (20 active and archived memories). Move another memory to Recently Deleted or choose CasitaDex Plus. Your deleted memories remain safe and shareable.');
+  throw new Error('Your free plan includes 20 saved memories (active and archived). Recently Deleted does not count. Move a memory to Recently Deleted or choose CasitaDex Plus. Your draft and existing memories are kept.');
+ };
+}
+import type {EntitlementSnapshot} from './plus-entitlement-store';
+export type BackupPlusAction='full-backup'|'restore-backup';
+export function createPlusBackupGate(dependencies:{enabled:boolean;refresh():Promise<void>;getSnapshot():EntitlementSnapshot}) {
+ return async function requirePlus(action:BackupPlusAction):Promise<void>{
+  if(!dependencies.enabled||action==='restore-backup')return; // Collection-size validation is enforced in the serialized restore store.
+  await dependencies.refresh();
+  const state=dependencies.getSnapshot();
+  if(state.entitlement==='plus'&&(state.status==='ready'||state.status==='error'||state.status==='cached'))return;
+  if(state.status!=='ready')throw new Error('Unable to verify Plus right now. Try again. Your memories and photos are unchanged.');
+  throw new Error('Creating or sharing a backup requires CasitaDex Plus. You can still save a readable text report.');
+ };
+}
+                <View
+                  style={[styles.menuSheet, darkMode && { backgroundColor: colors.surface }]}
+                  accessibilityViewIsModal
+                  accessibilityRole="menu"
+                  accessibilityLabel="Navigation menu"
+                >
+                  <View style={styles.menuHeader}>
+                    <Text style={[styles.menuTitle, darkMode && { color: colors.ink }]}>Navigate</Text>
+                    <Pressable
+                      style={[styles.menuClose, darkMode && { backgroundColor: colors.surface }]}
+                      onPress={() => setMenuOpen(false)}
+                      accessibilityRole="button"
+                      accessibilityLabel="Close navigation menu"
+                    >
+                      <X size={24} color={darkMode ? colors.ink : colors.ink} strokeWidth={2.5} />
+                    </Pressable>
+                  </View>
+                  <ScrollView contentContainerStyle={styles.menuList} bounces={false}>
+                    {tabs.map((item) => {
+                      const active = item.key === tab || (item.key === 'More' && ['Documents','Budget','Themes'].includes(tab));
+                      const Icon = item.icon;
+                      return (
+                        <Pressable
+                          key={item.key}
+                          style={[styles.menuItem, active && styles.menuItemActive, darkMode && active && { backgroundColor: colors.soft }]}
+                          onPress={() => {
+                            feedback('selection');
+                            navigate(item.key);
+                            setMenuOpen(false);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityLabel={item.label}
+                          accessibilityState={{ selected: active }}
+                        >
+                          <View style={[styles.menuItemIcon, active && styles.tabIconWrapActive, calmNavigation && active && { backgroundColor: home.actionSoft }, darkMode && active && { backgroundColor: colors.soft }]}>
+                            <Icon size={23} color={darkMode ? (active ? colors.action : colors.muted) : (calmNavigation ? (active ? home.text : home.muted) : (active ? colors.plum : colors.muted))} strokeWidth={active ? 2.5 : 2} />
+                          </View>
+                          <Text style={[styles.menuItemLabel, active && styles.tabLabelActive, calmNavigation && { color: active ? home.text : home.muted }, darkMode && { color: active ? colors.action : colors.muted }]}>{item.label}</Text>
+                          {!active && <NavigationChevron color={home.action}/>}
+                          {active ? <Text style={[styles.menuSelected, darkMode && { color: colors.ink }]}>Current</Text> : null}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+  menuBackdrop: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(24, 19, 28, 0.38)',
+  },
+  menuSheet: {
+    maxHeight: '78%',
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    paddingTop: 14,
+    paddingBottom: 24,
+    paddingHorizontal: 18,
+  },
+  menuHeader: {
+    minHeight: 58,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  menuTitle: {
+    flex: 1,
+    color: colors.ink,
+    fontSize: 22,
+    fontWeight: '900',
+  },
+  menuClose: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    backgroundColor: colors.soft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuList: {
+    gap: 8,
+    paddingTop: 8,
+    paddingBottom: 8,
+  },
+  menuItem: {
+    minHeight: 64,
+    borderRadius: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  menuItemActive: {
+    backgroundColor: colors.soft,
+  },
+  menuItemIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuItemLabel: {
+    flex: 1,
+    color: colors.ink,
+    fontSize: 18,
+    fontWeight: '800',
+  },
+  menuSelected: {
+    color: colors.plum,

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CD Native Photo Benchmark QA - iOS 27.0 - CA587188-F36D-4256-B4E4-AABB9120397E" tests="1" failures="1" time="32.129" timestamp="2026-11-29T15:43:13">
+    <testcase id="Linked reminder from observed Find result" name="Linked reminder from observed Find result" classname="Linked reminder from observed Find result" file="scripts/qa/peer-next/linked-reminder-r2.yaml" time="32.122" timestamp="2026-11-29T15:43:13" status="ERROR">
+      <failure>Element not found: Text matching regex: Synthetic household description 001</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

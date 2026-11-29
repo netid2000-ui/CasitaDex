@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="ECPlanningBoundaryQA" tests="1" failures="1" time="4.845" timestamp="2026-11-29T15:34:10">
+    <testcase id="Android 200 percent landscape intermediate navigation" name="Android 200 percent landscape intermediate navigation" classname="Android 200 percent landscape intermediate navigation" file="scripts/qa/peer-scale/landscape-android.yaml" time="4.839" timestamp="2026-11-29T15:34:10" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
