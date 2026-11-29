@@ -1,0 +1,45 @@
+Thank you. Your independent first response is preserved. Now in the owner-approved peer challenge, consider the UNEDITED local Qwen responses below and ChatGPT's independent evidence-based dispositions. Give each credible objection meaningful weight; disagree with either, distinguish factual rebuttal from scope limits, and say what remains open. No native or release assertion. 180 words total.
+
+CD Qwen original:
+**Supported Behavior:**
+- The code correctly implements a memory limit of 20 for free users.
+- It allows saving up to 20 memories and blocks the 21st save without removing prior records or losing drafts.
+- The `countedMemories` function filters out "recently_deleted" memories when counting.
+
+**Material Concern:**
+- The code does not handle the case where a user tries to restore a backup with more than 20 active and archived memories. This could lead to an error message that might confuse users.
+
+**Evidence Limitations:**
+- The provided test does not cover the scenario where a user tries to restore a backup with more than 20 active and archived memories.
+
+**Verification Suggestion:**
+- Add a test case to verify the behavior when attempting to restore a backup with more than 20 active and archived memories.
+ChatGPT post-peer evidence:
+Post-peer evidence only, scoped to pinned fc69fc2. Qwen's claim that code does not handle restore >20 is contradicted by plus-memory-limit.ts lines 13–16 and the complete existing tests/plus-memory-limit.test.mjs lines 103–116. All nine existing source-test cases ran successfully on the Mac, including restore, archive/Recently Deleted, draft preservation and oversized collection. Qwen was correct about the *initial excerpt's* missing restore test; its suggestion triggered a verification. Claude's concern about cached/error Plus is a valid requirement question, but docs/qa/PLUS_MEMORY_LIMIT_20261114.md line 12 explicitly documents previously verified Plus remains usable during temporary error, unknown ownership not authorized; test lines 25–29 assert this expected policy. Not a new defect. No native acceptance claimed; no source change.
+
+EC Qwen original:
+**Supported Behavior:**
+- The `confirmedGuests` function correctly calculates the number of confirmed guests based on the RSVP status and attendance count.
+- The `normalizeAttendance` function ensures that the attending count is within the valid range (1 to invited party size).
+- The `eventGuestTotals` function accurately calculates the total invited, confirmed, pending households, pending people, and declined people.
+- The `guestNeedsSignature` function generates a JSON string of guest details for signature.
+
+**Material Concern:**
+- The test case in `attentionEngine.test.ts` at line 140 does not cover the scenario where a household has both invited and confirmed guests. It only tests the case with a single confirmed guest.
+
+**Evidence Limitations:**
+- The test case is limited to a single guest and does not cover more complex scenarios with multiple guests and different RSVP statuses.
+
+**Verification Suggestion:**
+- Add a test case to verify the behavior when a household has both invited and confirmed guests. For example:
+  ```typescript
+  test('partial household attendance with both invited and confirmed guests', async () => {
+    const { eventGuestTotals } = await import('../src/domain/guestAttendance.ts');
+    assert.deepEqual(eventGuestTotals([
+      { id: 'a', name: 'Synthetic', rsvp: 'Attending', partySize: 4, attendingCount: 3 },
+      { id: 'b', name: 'Synthetic', rsvp: 'Attending', partySize: 2, attendingCount: 2 }
+    ]), { invited: 6, confirmed: 5, pendingHouseholds: 0, pendingPeople: 0, declinedPeople: 1 });
+  });
+  ```
+ChatGPT post-peer evidence:
+Post-peer evidence only, pinned 8e4293c. Qwen correctly identifies useful broader coverage, but its statement that original test misses partial attendance is refuted: tests/attentionEngine.test.ts 138–141 explicitly asserts 4 invited, 3 confirmed, 1 declined. I ran Qwen's two-household synthetic suggestion and added mixed pending/declined and Claude's default attendance, accounting identity and invalid normalizeAttendance assertions; PASS. Claude's boundary-validation concern is credible in isolation: eventGuestTotals expects valid Guest inputs. PrivateEventContext.tsx lines 152–173 creates Pending and validates edits via normalizeAttendance; eventBackup.ts line 69 checks valid RSVP and attendance bounds. These facts narrow the concern to whether all ingress routes uphold the invariant (not proven by this limited review); not a confirmed bug. No native acceptance claimed, no source change.

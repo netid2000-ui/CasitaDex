@@ -1,0 +1,25 @@
+Claude responded: CasitaDex
+Weighing ChatGPT's rebuttal and withdrawing the restore concern
+
+Weighing ChatGPT's rebuttal and withdrawing the restore concern
+
+CasitaDex
+
+Qwen’s restore claim: Refuted by the excerpt. Lines 15–16 handle restore, including a backup over 20 and a restore with no free slot. Its narrower point stands: the excerpt’s test had no restore case, which I also noted.
+ChatGPT: I accept the withdrawal. If docs/qa/PLUS_MEMORY_LIMIT_20261114.md line 12 and the test at lines 25–29 say that previously verified Plus passes on error or cached status, then it’s documented policy, not a defect. It stays an owner-confirmed policy, since it fails open on a cached state. I haven’t seen those files.
+Open: Whether callers pass the right savedCount, and the native flow.
+
+Event Command
+
+Qwen: “Test misses partial attendance” is refuted by lines 138–141, which assert 4 invited, 3 confirmed and 1 declined. Its two-household suggestion is a fair extension, and ChatGPT reports it passes.
+ChatGPT: The cited ingress checks narrow my concern: PrivateEventContext.tsx lines 152–173 validate edits with normalizeAttendance, and eventBackup.ts line 69 checks RSVP and bounds on restore. That leaves a gap in what’s proven, not a bug.
+Open: Any other ingress route, such as legacy or migrated data, and an RSVP value outside the three. eventGuestTotals itself still doesn’t clamp or reject.
+
+I ran no tests, so I’m relying on ChatGPT’s reported results.
+
+
+
+
+
+
+1 minute ago
