@@ -1,5 +1,6 @@
 import type {BootstrapStep} from "./sqlite-bootstrap.ts";
 import {countedMemories,type ArchiveRecoveryKind} from "./plus-memory-limit.ts";
+import {initialRecoveredIds,retainedRecoveredIds,withinRecoveredAllowance} from "./recovered-memory-allowance.ts";
 import {indexLocations,locationKey,sameLocation,unassignSpaceLocations} from "./locations.ts";
 import {photoPermutation} from './photo-order.ts';
 import {fullRestoreCapacity} from "./storage-safety.ts";
@@ -165,7 +166,32 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
     for(const row of staged)if(owned.get(row.id)===row.payload)
       await tx.runAsync("UPDATE eng_media_ops_v2 SET phase='committed' WHERE id=? AND payload=? AND phase IN ('restore-pending','restore-staged')",row.id,row.payload);
   }
-  async function commit(before:EngSnapshot,next:EngSnapshot,recovery=true,mediaIds:string[]=[],checkFiles=true){
+  // Bind local allowance to the exact validated collection snapshot. Older builds,
+  // unrelated imports and missing/stale records cannot silently inherit it.
+  type AllowanceSlot="primary"|"previous";
+  async function readAllowance(sql:SQL,slot:AllowanceSlot,snapshot:EngSnapshot):Promise<string[]>{
+    const row=await sql.getFirstAsync<{value:string}>("SELECT value FROM eng_control_v2 WHERE key=?",`recovered_allowance_${slot}`);
+    if(!row)return [];
+    let value:unknown;try{value=JSON.parse(row.value);}catch{return [];}
+    if(!value||typeof value!=="object")return [];
+    const record=value as {snapshotHash?:unknown;ids?:unknown};
+    if(record.snapshotHash!==await tokenFor(JSON.stringify(snapshot))||!Array.isArray(record.ids)||
+      record.ids.some(id=>typeof id!=="string"))return [];
+    return retainedRecoveredIds(snapshot,record.ids);
+  }
+  async function writeAllowance(sql:SQL,slot:AllowanceSlot,snapshot:EngSnapshot,ids:readonly string[]){
+    const retained=retainedRecoveredIds(snapshot,ids);
+    const key=`recovered_allowance_${slot}`;
+    if(!retained.length){await sql.runAsync("DELETE FROM eng_control_v2 WHERE key=?",key);return;}
+    await sql.runAsync("INSERT OR REPLACE INTO eng_control_v2(key,value) VALUES(?,?)",key,
+      JSON.stringify({snapshotHash:await tokenFor(JSON.stringify(snapshot)),ids:retained}));
+  }
+  async function requireLifecycleCapacity(snapshot:EngSnapshot,ids:string[]){
+    if(!ids.length)return;
+    if(withinRecoveredAllowance(snapshot,ids,await readAllowance(db,"primary",snapshot)))return;
+    await options.requireMemoryCapacity?.(countedMemories(snapshot.data.memories),ids.length,"restore");
+  }
+  async function commit(before:EngSnapshot,next:EngSnapshot,recovery=true,mediaIds:string[]=[],checkFiles=true,replacementAllowance?:readonly string[]){
     next.revision=before.revision+1;
     const valid=validateEngSnapshot(next);
     if(checkFiles)await verifyEngSnapshot(valid,files);
@@ -178,7 +204,10 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
     await db.withExclusiveTransactionAsync(async tx=>{
       const current=await read(tx);
       if(JSON.stringify(current)!==JSON.stringify(before))throw Error("Collection changed; reload before retrying");
+      const priorAllowance=await readAllowance(tx,"primary",before);
       if(recovery)await tx.runAsync("INSERT OR REPLACE INTO eng_recovery_v2(slot,payload) VALUES(1,?)",JSON.stringify(before));
+      if(recovery)await writeAllowance(tx,"previous",before,priorAllowance);
+      await writeAllowance(tx,"primary",valid,replacementAllowance??priorAllowance);
       if(recovery){const marker=await tx.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='eng_reminder_recovery_v4'");if(marker)await tx.runAsync("DELETE FROM eng_reminder_recovery_v4 WHERE slot=1");}
       await tx.runAsync("UPDATE eng_state_v2 SET payload=? WHERE slot=1",JSON.stringify(valid));
       for(const mediaId of mediaIds)await tx.runAsync("UPDATE eng_media_ops_v2 SET phase='committed' WHERE id=?",mediaId);
@@ -193,7 +222,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
     if(row)refuseFuture(row.payload);
     return row?.payload??null;
   }
-  async function repair(raw:string|null,input:EngSnapshot){
+  async function repair(raw:string|null,input:EngSnapshot,replacementAllowance:readonly string[]=[]){
     const next=validateEngSnapshot(input);next.revision++;
     const valid=validateEngSnapshot(next);await verifyEngSnapshot(valid,files);
     const text=JSON.stringify(valid);
@@ -205,6 +234,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       const marker=await tx.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='eng_reminder_recovery_v4'");if(marker)await tx.runAsync("DELETE FROM eng_reminder_recovery_v4 WHERE slot=1");
       // The previous known-good full recovery is deliberately not replaced with damaged bytes.
       await tx.runAsync("INSERT OR REPLACE INTO eng_state_v2(slot,payload) VALUES(1,?)",text);
+      await writeAllowance(tx,"primary",valid,replacementAllowance);
       await markRestoreCommitted(tx,valid);
     });
     verifiedRevision=valid.revision;return valid;
@@ -397,7 +427,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       const m=s.data.memories.find(m=>m.id===memoryId);if(!m)throw Error("Memory unavailable");
       if(!validDay(day))throw Error("Use a valid local deletion date");
       const previous=m.lifecycle;
-      if(previous==="recently_deleted"&&state!=="recently_deleted")await options.requireMemoryCapacity?.(countedMemories(s.data.memories),1,"restore");
+      if(previous==="recently_deleted"&&state!=="recently_deleted")await requireLifecycleCapacity(s,[memoryId]);
       m.lifecycle=state;
       if(state==="recently_deleted"){m.deletedAt=day;m.deletedInstant=now().toISOString();}else{delete m.deletedAt;delete m.deletedInstant;}
       if(state==="archived")m.archivedAt=now().toISOString();else delete m.archivedAt;
@@ -407,8 +437,8 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(s.revision!==revision)throw Error("Collection changed; review selected memories again");
       if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!s.data.memories.some(m=>m.id===id)))throw Error("Review selected memories again");
       const selected=s.data.memories.filter(m=>ids.includes(m.id));
-      const additions=state==="recently_deleted"?0:selected.filter(m=>m.lifecycle==="recently_deleted").length;
-      if(additions)await options.requireMemoryCapacity?.(countedMemories(s.data.memories),additions,"restore");
+      const additions=state==="recently_deleted"?[]:selected.filter(m=>m.lifecycle==="recently_deleted").map(m=>m.id);
+      await requireLifecycleCapacity(s,additions);
       for(const m of selected){
         if(m.lifecycle===state)continue;m.lifecycle=state;
         if(state==="recently_deleted"){m.deletedAt=localDay(now());m.deletedInstant=now().toISOString();}else{delete m.deletedAt;delete m.deletedInstant;}
@@ -514,7 +544,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       let before:EngSnapshot;
       try{before=validateEngSnapshot(JSON.parse(raw??""));}catch{
         if(conflict==="keep")throw Error("The current draft cannot be read. Use the backed-up draft or cancel; damaged bytes will be retained.");
-        return repair(raw,next);
+        return repair(raw,next,initialRecoveredIds(next,recoveryKind));
       }
       if(before.draft&&conflict==="keep"){
         if(next.data.memories.some(m=>m.id===before.draft!.memoryId))throw Error("Current draft conflicts with an incoming saved memory; cancel or use backed-up draft");
@@ -525,7 +555,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
         for(const categoryId of next.draft.categoryIds)if(!next.data.categories.some(c=>c.id===categoryId))next.data.categories.push(before.data.categories.find(c=>c.id===categoryId)!);
         delete next.attempts[next.draft.attempt];
       }
-      return commit(before,next);
+      return commit(before,next,true,[],true,initialRecoveredIds(next,recoveryKind));
     }),
     reminderRestoreToken:()=>serial(async()=>{await init();const table=await db.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='standalone_reminders_v1'");if(!table)return tokenFor("[]");const rows=await db.getAllAsync("SELECT * FROM standalone_reminders_v1 ORDER BY id");return tokenFor(JSON.stringify(rows));}),
     restoreV4:(incoming:EngSnapshot,reminders:ReminderBackupSection,conflict:DraftConflict,expectedToken:string,expectedReminderToken:string,recoveryKind:ArchiveRecoveryKind="limited")=>serial(async()=>{
@@ -571,6 +601,8 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
         const row=await tx.getFirstAsync<{payload:string}>("SELECT payload FROM eng_state_v2 WHERE slot=1");
         if((row?.payload??null)!==raw)throw restoreChanged();
         await tx.runAsync("INSERT OR REPLACE INTO eng_recovery_v2(slot,payload) VALUES(1,?)",oldBytes);
+        await writeAllowance(tx,"previous",current,await readAllowance(tx,"primary",current));
+        await writeAllowance(tx,"primary",valid,initialRecoveredIds(valid,recoveryKind));
         await tx.runAsync("CREATE TABLE IF NOT EXISTS eng_reminder_recovery_v4 (slot INTEGER PRIMARY KEY CHECK(slot=1),payload TEXT NOT NULL)");
         const prior=await readReminderRows(tx);
         const saved=reminderSectionFromRows(prior);
@@ -607,6 +639,10 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
         await files.capacity(fullRestoreCapacity(JSON.stringify(current),JSON.stringify(target),JSON.stringify(prior),JSON.stringify(checked)));
         await tx.runAsync("UPDATE eng_reminder_recovery_v4 SET payload=? WHERE slot=1",JSON.stringify(saved));
         await replaceReminderRowsInTransaction(tx,checked);
+        const priorAllowance=await readAllowance(tx,"previous",validateEngSnapshot(JSON.parse(previous.payload)));
+        const currentAllowance=await readAllowance(tx,"primary",current);
+        await writeAllowance(tx,"previous",current,currentAllowance);
+        await writeAllowance(tx,"primary",target,priorAllowance);
         await tx.runAsync("UPDATE eng_recovery_v2 SET payload=? WHERE slot=1",JSON.stringify(current));
         await tx.runAsync("UPDATE eng_state_v2 SET payload=? WHERE slot=1",JSON.stringify(target));
       });
@@ -616,8 +652,9 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       await init();await checkRecoveryReview(db,"collection",expectedReviewToken);const raw=await rawPrimary(),row=await db.getFirstAsync<{payload:string}>("SELECT payload FROM eng_recovery_v2 WHERE slot=1");
       if(!row)throw Error("No previous full save available");
       const target=validateEngSnapshot(JSON.parse(row.payload));let before:EngSnapshot;
-      try{before=validateEngSnapshot(JSON.parse(raw??""));}catch{return repair(raw,target);}
-      return commit(before,target);
+      const priorAllowance=await readAllowance(db,"previous",target);
+      try{before=validateEngSnapshot(JSON.parse(raw??""));}catch{return repair(raw,target,priorAllowance);}
+      return commit(before,target,true,[],true,priorAllowance);
     }),
     audit:()=>serial(async()=>{
       await init();const s=await read(db);
