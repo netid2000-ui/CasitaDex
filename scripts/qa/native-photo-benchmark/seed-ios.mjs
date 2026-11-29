@@ -12,8 +12,8 @@ const listed=Object.values(JSON.parse(sim('list','devices','-j')).devices).flat(
 assert.equal(listed?.name,'CD Native Photo Benchmark QA');assert.equal(listed.state,'Booted');
 const app=sim('get_app_container',uid,bid,'app'),data=sim('get_app_container',uid,bid,'data');
 const sha=b=>createHash('sha256').update(b).digest('hex');
-assert.equal(sha(fs.readFileSync(path.join(app,'main.jsbundle'))),'8311f845712869d65a7f3b6f52ceb1d31f448c354ff03ce929a3bea5616c76bd');
-assert.equal(sha(fs.readFileSync(path.join(app,'CasitaDexPlatformQA'))),'825b97706bbdc10ee5cbf8991a6bfba4ccbce91b2615f5304124a847a860e726');
+assert.equal(sha(fs.readFileSync(path.join(app,'main.jsbundle'))),'eba8c5a3026cdfa50e1ce22cda8b314ecd9ad1a7be70e018572bb632f8410699');
+assert.equal(sha(fs.readFileSync(path.join(app,'CasitaDexPlatformQA'))),'3e8f0d928d97a447e6e4e81b49b5e1b57da3ab9725879d73fb01692596589ae8');
 assert.equal(execFileSync('/usr/libexec/PlistBuddy',['-c','Print CFBundleIdentifier',path.join(app,'Info.plist')],{encoding:'utf8'}).trim(),bid);
 const fixture=path.join(root,'fixture-'+n),m=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json'))),out=path.join(root,'ios-'+n+'-'+Date.now());
 fs.mkdirSync(out);assert.equal(m.memories,n);const dbname='casitadex-development-v1.db',docs=path.join(data,'Documents'),dbfile=path.join(docs,'SQLite',dbname),mediaRoot=path.join(docs,'casitadex-media-v2','media');

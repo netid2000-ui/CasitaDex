@@ -1,0 +1,25 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Android process interruption of synthetic text draft
+---
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,43%"
+- inputText: "QA interrupted draft unique"
+- assertVisible: ".*QA interrupted draft unique.*"
+- waitForAnimationToEnd:
+    timeout: 5000
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Resume draft"
+- tapOn: "Resume draft"
+- assertVisible: ".*QA interrupted draft unique.*"
+- takeScreenshot: interrupted-draft-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

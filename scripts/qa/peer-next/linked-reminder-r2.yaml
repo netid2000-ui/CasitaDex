@@ -1,0 +1,28 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Linked reminder from observed Find result
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Search Memories"
+    timeout: 60000
+- tapOn: "Search Memories"
+- tapOn:
+    id: "find-query"
+- inputText: "Benchmark item 001"
+- assertVisible: "1 result"
+- hideKeyboard
+- tapOn: "Synthetic household description 001"
+- scrollUntilVisible:
+    element: "Set Reminder ›"
+    direction: DOWN
+    timeout: 45000
+- tapOn: "Set Reminder ›"
+- assertVisible: "Reminder title (Required)"
+- assertVisible: "Save Reminder"
+- takeScreenshot: linked-reminder-form
+- tapOn: "Save Reminder"
+- extendedWaitUntil:
+    visible: "Benchmark item 001"
+    timeout: 30000
+- takeScreenshot: linked-reminder-return

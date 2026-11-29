@@ -11,8 +11,8 @@ rounds=${4:-3}
 a(){ adb -s "$serial" "$@"; }
 [[ $(a emu avd name | tr -d '\r' | head -1) == CDNativePhotoBenchmarkQA ]] || { echo 'Only new disposable AVD allowed'; exit 2; }
 bid=com.designsbyfa.casitadex.platformqa
-apk=/Volumes/FA-Development/Designs-by-FA/QA-Evidence/cd-home-option-c-20261128/final/app-release.apk
-expected=fda8d0cd9653963d3990de2bcb7e4f68cbe974acc7f7f8878e01dbcb9cef19f6
+apk=/Volumes/FA-Development/Designs-by-FA/QA-Evidence/uiux-ab-refinement-20261129/CD-QA13.apk
+expected=51bbcc85c5b5e75da410ec84ab3cfb779cca6e03f341b1c26c35bd87b41eebfd
 [[ $(shasum -a 256 "$apk" | cut -d' ' -f1) == "$expected" ]] || exit 2
 if ! a shell pm path "$bid" | grep -q '^package:'; then a install "$apk"; fi
 a root
