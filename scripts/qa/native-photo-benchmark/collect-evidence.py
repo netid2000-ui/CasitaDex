@@ -14,10 +14,10 @@ for run in sorted(src.glob('maestro-*-*-r*')):
     for f in run.rglob('manifest.json'):copy(f,target/'maestro-manifest.json')
     for f in run.rglob('step-*.json'):copy(f,target/'failure-hierarchy'/f.name)
     # Screenshot evidence for actual rendered pixels, retained at original size.
-    if run.name in ('maestro-ios-100-r1','maestro-ios-20-r3','maestro-android-100-r1'):
+    if run.name in ('maestro-ios-100-r1','maestro-ios-20-r3','maestro-android-100-r1','maestro-android-100-r2'):
         for f in run.rglob('*.png'):
             if f.parent.name in ('takeScreenshot','screenshots'):copy(f,target/'screenshots'/f.name)
-for n in ['summary.json','summary.tsv','tools-and-identity.txt','claude-prompt.txt','claude-raw.txt','claude-url.txt','claude-peer-prompt.txt','claude-peer-raw.txt','qwen-prompt.txt','qwen-review.txt','qwen-raw.json','qwen-models.txt']:
+for n in ['summary.json','summary.tsv','tools-and-identity.txt','claude-prompt.txt','claude-raw.txt','claude-url.txt','claude-peer-prompt.txt','claude-peer-raw.txt','qwen-prompt.txt','qwen-review.txt','qwen-raw.json','qwen-models.txt','qwen-status.txt','ios-20-r3-app-log.txt']:
     if (src/n).is_file() and (src/n).stat().st_size>0:copy(src/n,dst/n)
 for f in sorted(src.glob('review-100-*.jpg')):copy(f,dst/f.name)
 entries=[]

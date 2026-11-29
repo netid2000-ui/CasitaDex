@@ -23,8 +23,10 @@ installed=$(a shell pm path "$bid" | tr -d '\r' | sed -n 's/^package://p' | head
 app=/data/user/0/$bid
 owner=$(a shell stat -c '%u:%g' "$app" | tr -d '\r')
 [[ "$owner" =~ ^[0-9]+:[0-9]+$ ]] || exit 2
+sizes=${BENCH_SIZES:-"20 50 100"}
+for n in $sizes; do [[ "$n" == 20 || "$n" == 50 || "$n" == 100 ]] || exit 2; done
 for ((r=first;r<=rounds;r++)); do
- for n in 20 50 100; do
+ for n in $sizes; do
   fixture="$root/fixture-$n"; [[ -f "$fixture/manifest.json" ]] || node scripts/qa/native-photo-benchmark/fixture.mjs "$fixture" "$n"
   out="$root/maestro-android-$n-r$r"; mkdir "$out"
   a shell am force-stop "$bid"

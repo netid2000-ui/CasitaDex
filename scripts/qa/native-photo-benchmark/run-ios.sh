@@ -9,8 +9,10 @@ first=${3:-1}
 rounds=${4:-3}
 [[ "$root" == /Volumes/FA-Development/Designs-by-FA/QA-Evidence/* ]] || exit 2
 bid=com.designsbyfa.casitadex.platformqa
+sizes=${BENCH_SIZES:-"20 50 100"}
+for n in $sizes; do [[ "$n" == 20 || "$n" == 50 || "$n" == 100 ]] || exit 2; done
 for ((r=first;r<=rounds;r++)); do
- for n in 20 50 100; do
+ for n in $sizes; do
   [[ -f "$root/fixture-$n/manifest.json" ]] || node scripts/qa/native-photo-benchmark/fixture.mjs "$root/fixture-$n" "$n"
   out="$root/maestro-ios-$n-r$r"; mkdir "$out"
   uptime > "$out/host-load-before.txt"

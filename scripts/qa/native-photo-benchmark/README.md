@@ -29,14 +29,16 @@ Use installed Android 35 Google APIs arm64 image rather than a Play Store image;
 ```sh
 source scripts/fa-mac-env.sh
 printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n CDNativePhotoBenchmarkQA -k 'system-images;android-35;google_apis;arm64-v8a' -d pixel_7
-emulator -avd CDNativePhotoBenchmarkQA -no-snapshot -port 5590
+emulator -avd CDNativePhotoBenchmarkQA -no-snapshot -port 5584
 ```
-If avdmanager reports no valid package paths despite the installed image, manually prepare a fresh AVD config from existing *config.ini only*, set name/image/tag/target to the installed Google APIs image; never copy userdata. Start with explicit unused port, wait for sys.boot_completed=1, verify name with adb -s emulator-5590 emu avd name. Then:
+If avdmanager reports no valid package paths despite the installed image, manually prepare a fresh AVD config from existing *config.ini only*, set name/image/tag/target to the installed Google APIs image; never copy userdata. Start with explicit unused port, wait for sys.boot_completed=1, verify name with adb -s emulator-5584 emu avd name. Then (choose an unused supported port; 5584 worked after a 5590 transport disconnect):
 ```sh
-scripts/qa/native-photo-benchmark/run-android.sh emulator-5590 /Volumes/FA-Development/Designs-by-FA/QA-Evidence/cd-native-photo-benchmark-NEW 1 3
+scripts/qa/native-photo-benchmark/run-android.sh emulator-5584 /Volumes/FA-Development/Designs-by-FA/QA-Evidence/cd-native-photo-benchmark-NEW 1 3
 ```
 Runner rejects non-emulators/wrong AVD/host, verifies exact APK digest, installs only QA package, uses native test provisioning only in that dedicated package sandbox and retrieves saved DB/media to audit. If root not available, stop (no bypass); use native app Full v4 restore in new emulator QA package instead with reviewed fixture and no paid entitlement. Android journey title tap must be calibrated to hierarchy. Stop only the dedicated temporary AVD when finished. Samsung and final owner iPhone measurements are separate acceptance gates; do not substitute emulator values for physical device values.
  
 ## Follow-up methodology
 - Recommended next pass: second mixed JPEG/PNG (including 12MP JPEG with orientation variants), 0/1/2/5 images per memory, varied titles/taxonomy, broad and no-match Find; verify render from screenshots/video and calm Home via frame-by-frame capture. Verify native restore-created fixture, cold versus warm thumbnail cache, draft with photos/relaunch, real assistive technology and forced storage failure/retry. These are distinct gates, not claimed by this benchmark.
 - Keep exact binary for this baseline. If low-level store/pixel-ready timings needed, propose separate QA-only signposts and compare instrumented build rather than silently changing accepted runtime. Avoid new paid services.
+
+For a single-size reattempt, preserve the original evidence and set BENCH_SIZES=100 (or 20/50) and unique round numbers, e.g. BENCH_SIZES=100 scripts/qa/native-photo-benchmark/run-android.sh emulator-5584 <evidence-dir> 2 2. Do not overwrite a failed trial.
