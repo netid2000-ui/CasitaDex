@@ -52,3 +52,15 @@ test('real sqlite store rejects a stale confirmation and preserves newer draft a
   assert.equal((await store.load()).draft.id,replacement.id);
  }finally{close();}
 });
+test('fresh verification reads a synthetic 100-memory collection without changing it',async()=>{
+ const {verified}=await import('./eng-fixture.mjs');
+ const initial=verified(),memory=initial.data.memories[0];
+ initial.data.memories=Array.from({length:100},(_,i)=>({...memory,id:'home-perf-'+i,title:'Synthetic item '+i}));
+ const {store,close}=setup(initial);
+ try{
+  const first=performance.now();const before=await store.load();const cold=performance.now()-first;
+  const next=performance.now();const after=await store.load();const warm=performance.now()-next;
+  assert.equal(before.data.memories.length,100);assert.deepEqual(after,before);
+  console.log('Synthetic 100-memory SQLite load: cold '+cold.toFixed(1)+'ms, warm '+warm.toFixed(1)+'ms (Mac test harness, not native device timing)');
+ }finally{close();}
+});
