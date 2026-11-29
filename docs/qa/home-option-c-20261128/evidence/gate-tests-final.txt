@@ -1,0 +1,19 @@
+(node:62315) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Synthetic 100-memory SQLite load: cold 1.1ms, warm 0.6ms (Mac test harness, not native device timing)
+✔ quiet background read cannot overwrite a newer command verification or confirmation (0.289833ms)
+✔ rapid repeated commands are ignored until current command finishes or focus leaves (0.114666ms)
+✔ blur/refocus invalidates old async completions and alerts without poisoning the new read (0.047292ms)
+✔ draft confirmation compares the captured id and checkpoint, not the latest arbitrary draft (0.040334ms)
+✔ real sqlite store rejects a stale confirmation and preserves newer draft and saved data (5.0175ms)
+✔ fresh verification reads a synthetic 100-memory collection without changing it (4.819916ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.674208

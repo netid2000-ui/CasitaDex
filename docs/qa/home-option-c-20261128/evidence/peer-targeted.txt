@@ -1,0 +1,31 @@
+(node:62525) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation (1.63325ms)
+✔ focus loss invalidates an outstanding command and confirmed discard never touches a changed draft (0.586166ms)
+✔ failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation (0.77575ms)
+✔ confirmed discard passes exact identity, then rereads before navigating (0.421042ms)
+✔ resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing (0.4065ms)
+✔ a cached presentation survives refocus read failure but cannot authorize a command (0.316917ms)
+✔ navigation no-blur watchdog recovers a command lock and blur removes it (0.310917ms)
+✔ cached retry is explicit and single flight; Android positive button is Resume (0.321708ms)
+(node:62526) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Synthetic 100-memory SQLite load: cold 1.2ms, warm 0.7ms (Mac test harness, not native device timing)
+✔ quiet background read cannot overwrite a newer command verification or confirmation (0.285375ms)
+✔ rapid repeated commands are ignored until current command finishes or focus leaves (0.069583ms)
+✔ blur/refocus invalidates old async completions and alerts without poisoning the new read (0.044209ms)
+✔ draft confirmation compares the captured id and checkpoint, not the latest arbitrary draft (0.041084ms)
+✔ real sqlite store rejects a stale confirmation and preserves newer draft and saved data (4.225958ms)
+✔ fresh verification reads a synthetic 100-memory collection without changing it (2.654584ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.903583

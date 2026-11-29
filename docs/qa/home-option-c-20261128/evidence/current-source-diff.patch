@@ -1,0 +1,355 @@
+diff --git a/src/app/index.tsx b/src/app/index.tsx
+index 25eb17b..a239dd8 100644
+--- a/src/app/index.tsx
++++ b/src/app/index.tsx
+@@ -1,7 +1,7 @@
+ import {beginFreshFind} from "../find-context";
+ import Constants from "expo-constants";
+ import {qaIllustrationBytes} from '../qa-illustration-bytes';
+-import React,{useCallback,useState} from 'react';
++import React,{useCallback,useRef,useState} from 'react';
+ import {Alert,ScrollView} from 'react-native';
+ import {router,useFocusEffect} from 'expo-router';
+ import {getEngStore} from '../eng-runtime';
+@@ -9,58 +9,107 @@ import {Button,Copy,useTheme} from '../ui';
+ import {FigmaHome} from '../figma-first/FigmaHome';
+ import type {EngSnapshot} from '../eng-types';
+ import type {HomeActionKind} from '../figma-first/HomeActionCard';
++import {createHomeRefreshGate,sameHomeDraft,type HomeRead,type HomeCommand} from '../home-refresh-gate';
++
+ function FigmaNativeHome(){
+  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
+  const [error,setError]=useState('');
+  const [loadAttempt,setLoadAttempt]=useState(0);
+  const [loading,setLoading]=useState(true);
++ const [actionBusy,setActionBusy]=useState(false);
++ const verified=useRef<EngSnapshot|null>(null);
++ const gate=useRef(createHomeRefreshGate());
+  const {colors}=useTheme();
++ const publish=useCallback((read:HomeRead,loaded:EngSnapshot,message='')=>{
++  if(!gate.current.isCurrentRead(read))return;
++  verified.current=loaded;setSnapshot(loaded);setError(message);setLoading(false);
++ },[]);
++ const publishFailure=useCallback((read:HomeRead,message:string)=>{
++  if(!gate.current.isCurrentRead(read))return;
++  // The last verified snapshot is presentation only; commands never use it for authority.
++  setError(message);setLoading(false);
++ },[]);
+  useFocusEffect(useCallback(()=>{
+-  let active=true;
+-  setLoading(true);setError('');
++  const owner=gate.current.enter(),read=gate.current.beginRead(owner);
++  setActionBusy(false);setLoading(verified.current===null);
+   void (async()=>{
+-   let store:Awaited<ReturnType<typeof getEngStore>>, loaded:EngSnapshot;
++   let store:Awaited<ReturnType<typeof getEngStore>>,loaded:EngSnapshot;
+    try {store=await getEngStore();loaded=await store.load();}
+-   catch(error){console.warn('Home store load failed',loadAttempt,error);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}return;}
+-   if(active){setSnapshot(loaded);setError('');setLoading(false);}
+-   if(Constants.expoConfig?.extra?.parityQaSeed===true){
++   catch(error){console.warn('Home store load failed',loadAttempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
++   publish(read,loaded);
++   if(Constants.expoConfig?.extra?.parityQaSeed===true&&gate.current.isCurrentRead(read)){
+     try {
+      if(!loaded.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();loaded=await store.load();}
+      const fixtures=[{id:"sb26qa_001",image:"home"},{id:"sb26qa_007",image:"find"},{id:"sb26qa_013",image:"backup"}];
+-     for(const item of fixtures){const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
+-     if(active)setSnapshot(loaded);
++     for(const item of fixtures){if(!gate.current.isCurrentRead(read))return;const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
++     publish(read,loaded);
+     }catch(error){
+      console.warn('Home QA fixture preparation failed',error);
+-     try {const refreshed=await store.load();if(active){setSnapshot(refreshed);setError('Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}}
+-     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}}
++     try {const refreshed=await store.load();publish(read,refreshed,'Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}
++     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');}
+     }
+    }
+   })();
+-  return ()=>{active=false;};
+- },[loadAttempt]));
++  return ()=>{gate.current.leave(owner);};
++ },[loadAttempt,publish,publishFailure]));
++ const finish=(owner:HomeCommand)=>{if(gate.current.finishCommand(owner))setActionBusy(false);};
+  const action=(kind:HomeActionKind)=>{
+-  if(loading||!snapshot){Alert.alert(loading?'Loading saved memories':'Memories not loaded',loading?'Please wait until your saved memories are loaded.':'Try loading saved memories before editing.');return;}
+-  if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
++  const owner=gate.current.beginCommand();if(!owner)return;
++  setActionBusy(true);
++  const read=gate.current.beginRead(owner.focus);
++  const fail=(message:string)=>{if(gate.current.ownsCommand(owner)){publishFailure(read,message);finish(owner);}};
+   const target=kind==='photo'?'/add?mode=photo':'/add';
+-  const draft=snapshot?.draft;
+-  if(!draft){router.push(target);return;}
+-  Alert.alert('Unfinished memory', 'A draft is saved on this device. Resume it, or discard it before starting a new memory. Saved memories will not be deleted.',[
+-   {text:'Cancel',style:'cancel'},
+-   {text:'Resume draft',onPress:()=>router.push('/add')},
+-   {text:'Discard draft and start new',style:'destructive',onPress:()=>{void getEngStore().then(async store=>{
+-    const fresh=await store.load();
+-    if(fresh.draft)await store.discard(fresh.draft.id,fresh.draft.checkpoint);
+-    setSnapshot(await store.load());
+-    router.push(target);
+-   }).catch(()=>setError('Could not discard the draft. No saved memories were changed.'));}}
+-  ]);
++  void (async()=>{
++   try{
++    const store=await getEngStore(),fresh=await store.load();
++    if(!gate.current.ownsCommand(owner))return;
++    publish(read,fresh);
++    if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
++    const draft=fresh.draft;
++    if(!draft){router.push(target);return;}
++    // Capture the exact draft the owner is asked to resume or discard.
++    const expected={id:draft.id,checkpoint:draft.checkpoint};
++    let choiceMade=false;
++    const choose=(discard:boolean)=>{
++     if(choiceMade||!gate.current.ownsCommand(owner))return;
++     choiceMade=true;
++     const confirmationRead=gate.current.beginRead(owner.focus);
++     void (async()=>{
++      try{
++       const current=await store.load();
++       if(!gate.current.ownsCommand(owner))return;
++       publish(confirmationRead,current);
++       if(!sameHomeDraft(expected,current.draft)){
++        publishFailure(confirmationRead,'The unfinished memory changed. Review it again before continuing.');finish(owner);return;
++       }
++       if(!discard){router.push('/add');return;}
++       // The store checks id and checkpoint atomically; never discard a newly encountered draft.
++       await store.discard(expected.id,expected.checkpoint);
++       if(!gate.current.ownsCommand(owner))return;
++       const after=await store.load();
++       if(!gate.current.ownsCommand(owner))return;
++       publish(confirmationRead,after);
++       if(after.draft){publishFailure(confirmationRead,'Another unfinished memory is present. Review it before continuing.');finish(owner);return;}
++       router.push(target);
++      }catch(error){
++       console.warn('Home draft confirmation failed',error);
++       if(gate.current.ownsCommand(owner)){publishFailure(confirmationRead,discard?'Could not verify draft discard. Review your saved draft before continuing.':'Could not verify the unfinished memory. Try again.');finish(owner);}
++      }
++     })();
++    };
++    const cancel=()=>{if(!choiceMade){choiceMade=true;finish(owner);}};
++    Alert.alert('Unfinished memory','A draft is saved on this device. Resume it, or discard it before starting a new memory. Saved memories will not be deleted.',[
++     {text:'Cancel',style:'cancel',onPress:cancel},
++     {text:'Resume draft',onPress:()=>choose(false)},
++     {text:'Discard draft and start new',style:'destructive',onPress:()=>choose(true)}
++    ],{cancelable:true,onDismiss:cancel});
++   }catch(error){console.warn('Home command verification failed',error);fail('Saved memories could not be verified. Try again before editing.');}
++  })();
+  };
+  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
+   {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
+-  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' onPress={()=>{setLoading(true);setError('');setLoadAttempt(n=>n+1);}}/></>:null}
+-
+-  <FigmaHome showFirstMemoryPrompt={!!snapshot && !error && !snapshot.draft && snapshot.data.memories.length===0 && Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}})}/>
+-
++  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' disabled={actionBusy} onPress={()=>{if(gate.current.hasCommand())return;setLoading(verified.current===null);setError('');setLoadAttempt(n=>n+1);}}/></>:null}
++  <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(!gate.current.hasCommand())router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}}/>
+  </ScrollView>;
+ }
+-export default function Home(){return <FigmaNativeHome/>;}
+\ No newline at end of file
++export default function Home(){return <FigmaNativeHome/>;}
+diff --git a/src/figma-first/FigmaHome.tsx b/src/figma-first/FigmaHome.tsx
+index 75865bc..da0a569 100644
+--- a/src/figma-first/FigmaHome.tsx
++++ b/src/figma-first/FigmaHome.tsx
+@@ -4,14 +4,14 @@ import type {HomeActionKind} from "./HomeActionCard";
+ import {useTheme,Copy} from "../ui";
+ import {useData} from "../state";
+ import {editorialFonts} from "../theme";
+-export type FigmaHomeProps={showFirstMemoryPrompt?:boolean;draftPending:boolean;onAction:(kind:HomeActionKind)=>void;onSettings:()=>void;onFind:()=>void};
+-export function FigmaHome({onAction,onFind,showFirstMemoryPrompt}:FigmaHomeProps){
++export type FigmaHomeProps={showFirstMemoryPrompt?:boolean;draftPending:boolean;actionBusy?:boolean;onAction:(kind:HomeActionKind)=>void;onSettings:()=>void;onFind:()=>void};
++export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=false}:FigmaHomeProps){
+  const {colors}=useTheme(),{large}=useData();const scale=large?1.6:1;
+  return <View style={{flexGrow:1,backgroundColor:colors.paper,paddingHorizontal:18,paddingBottom:24,gap:16}}>
+  <Text accessibilityRole="header" style={{fontFamily:editorialFonts.heading,fontSize:51*scale,color:colors.ink}}>Find a memory</Text>
+- <Pressable accessibilityRole="button" accessibilityLabel="Search Memories" onPress={onFind} style={({pressed})=>({minHeight:50,paddingHorizontal:16,paddingVertical:12,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:colors.focus,borderRadius:12,backgroundColor:pressed?colors.accent:colors.paper})}><Text accessible={false} style={{color:colors.ink,fontSize:20}}>⌕</Text><Text style={{flex:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text><Text accessible={false} style={{color:colors.ink,fontSize:22}}>›</Text></Pressable>
++ <Pressable accessibilityRole="button" accessibilityLabel="Search Memories" accessibilityState={{disabled:actionBusy}} disabled={actionBusy} onPress={onFind} style={({pressed})=>({minHeight:50,paddingHorizontal:16,paddingVertical:12,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:colors.focus,borderRadius:12,opacity:actionBusy?0.55:1,backgroundColor:pressed?colors.accent:colors.paper})}><Text accessible={false} style={{color:colors.ink,fontSize:20}}>⌕</Text><Text style={{flex:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text><Text accessible={false} style={{color:colors.ink,fontSize:22}}>›</Text></Pressable>
+  {showFirstMemoryPrompt?<View style={{gap:4}}><Copy accessibilityRole="header">What’s one thing you always have to look up?</Copy><Copy kind="small">A filter size, a paint color, or where you put the spare key.</Copy></View>:null}
+- <View>{([{kind:"memory",label:"Add Memory",icon:"＋"},{kind:"photo",label:"Add Photo Memory",icon:"▧"},{kind:"reminder",label:"Add Reminder",icon:"▣"}] as const).map(a=><Pressable key={a.kind} accessibilityRole="button" accessibilityLabel={a.label} onPress={()=>onAction(a.kind)} style={{minHeight:49,paddingVertical:10,borderTopWidth:1,borderBottomWidth:a.kind==="reminder"?1:0,borderColor:colors.separator,flexDirection:"row",alignItems:"center",gap:12}}><Text style={{fontSize:19,color:colors.ink}}>{a.icon}</Text><Text style={{flex:1,fontFamily:editorialFonts.heading,fontSize:22*scale,color:colors.ink}}>{a.label}</Text><Text style={{fontSize:22,color:colors.ink}}>›</Text></Pressable>)}</View>
++ <View>{([{kind:"memory",label:"Add Memory",icon:"＋"},{kind:"photo",label:"Add Photo Memory",icon:"▧"},{kind:"reminder",label:"Add Reminder",icon:"▣"}] as const).map(a=><Pressable key={a.kind} accessibilityRole="button" accessibilityLabel={a.label} accessibilityState={{disabled:actionBusy,busy:actionBusy}} disabled={actionBusy} onPress={()=>onAction(a.kind)} style={{minHeight:49,paddingVertical:10,borderTopWidth:1,borderBottomWidth:a.kind==="reminder"?1:0,borderColor:colors.separator,opacity:actionBusy?0.55:1,flexDirection:"row",alignItems:"center",gap:12}}><Text style={{fontSize:19,color:colors.ink}}>{a.icon}</Text><Text style={{flex:1,fontFamily:editorialFonts.heading,fontSize:22*scale,color:colors.ink}}>{a.label}</Text><Text style={{fontSize:22,color:colors.ink}}>›</Text></Pressable>)}</View>
+  <View style={{flexGrow:1,minHeight:240,paddingVertical:24,gap:16,alignItems:"center",justifyContent:"center"}}><Image accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={require("../../assets/approved-hero/home-botanical.png")} resizeMode="contain" style={{width:"100%",maxWidth:350,height:160}}/><Copy style={{textAlign:"center",maxWidth:350}}>{"Your little home\nfor what you want to remember."}</Copy></View>
+  </View>;
+ }
+diff --git a/src/home-refresh-gate.ts b/src/home-refresh-gate.ts
+new file mode 100644
+index 0000000..96dce9a
+--- /dev/null
++++ b/src/home-refresh-gate.ts
+@@ -0,0 +1,21 @@
++/** Focus-scoped read publication and command ownership for Home. */
++export type HomeRead = {focus:number; sequence:number};
++export type HomeCommand = {focus:number; sequence:number};
++export type DraftIdentity = {id:string; checkpoint:number};
++export function sameHomeDraft(a:DraftIdentity|null|undefined,b:DraftIdentity|null|undefined){
++ return !!a&&!!b&&a.id===b.id&&a.checkpoint===b.checkpoint;
++}
++export function createHomeRefreshGate(){
++ let focus=0,active=false,readSequence=0,commandSequence=0,command:HomeCommand|null=null;
++ return {
++  enter(){active=true;focus++;command=null;return focus;},
++  leave(owner:number){if(active&&focus===owner){active=false;command=null;}},
++  isFocused(owner:number){return active&&focus===owner;},
++  beginRead(owner:number):HomeRead{return {focus:owner,sequence:active&&focus===owner?++readSequence:-1};},
++  isCurrentRead(read:HomeRead){return active&&read.focus===focus&&read.sequence===readSequence;},
++  beginCommand():HomeCommand|null{if(!active||command)return null;command={focus,sequence:++commandSequence};return command;},
++  ownsCommand(owner:HomeCommand){return active&&command===owner&&focus===owner.focus;},
++  finishCommand(owner:HomeCommand){if(active&&command===owner&&focus===owner.focus){command=null;return true;}return false;},
++  hasCommand(){return active&&command!==null;},
++ };
++}
+diff --git a/tests/figma-home-contract.test.mjs b/tests/figma-home-contract.test.mjs
+index e2708df..4ff28cd 100644
+--- a/tests/figma-home-contract.test.mjs
++++ b/tests/figma-home-contract.test.mjs
+@@ -28,7 +28,7 @@ test('Figma-first Home never exposes an unfinished draft card or delete control'
+  const home=read('../src/figma-first/FigmaHome.tsx');
+  const entry=read('../src/app/index.tsx');
+  assert.doesNotMatch(home,/Unfinished Memory|Resume Draft|Delete Draft|draft\.title/);
+- assert.match(entry,/const draft=snapshot\?\.draft/);
++ assert.match(entry,/const draft=fresh\.draft/);
+  assert.match(entry,/Resume draft/);
+  assert.match(entry,/Discard draft and start new/);
+ });
+diff --git a/tests/home-option-c-screen.test.mjs b/tests/home-option-c-screen.test.mjs
+new file mode 100644
+index 0000000..c2c9cdc
+--- /dev/null
++++ b/tests/home-option-c-screen.test.mjs
+@@ -0,0 +1,73 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import vm from 'node:vm';
++import ts from 'typescript';
++import {readFileSync} from 'node:fs';
++import {createHomeRefreshGate,sameHomeDraft} from '../src/home-refresh-gate.ts';
++const source=readFileSync(new URL('../src/app/index.tsx',import.meta.url),'utf8');
++const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
++const snap=(draft=null)=>({draft,data:{memories:[]},attempts:{}});
++const settle=async()=>{for(let i=0;i<25;i++)await Promise.resolve();};
++function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject};}
++function harness(){
++ let cursor=0,focusEffect,cleanup;const slots=[],reads=[],routes=[],alerts=[],discards=[];
++ const react={createElement:(type,props,...children)=>({type,props:{...props,children}}),useCallback:fn=>fn,useRef:v=>{const i=cursor++;return slots[i]??={current:v};},useState:v=>{const i=cursor++;if(!(i in slots))slots[i]=v;return[slots[i],n=>{slots[i]=typeof n==='function'?n(slots[i]):n;}];}};
++ const store={load:()=>{const d=deferred();reads.push(d);return d.promise;},discard:async(...args)=>{discards.push(args);}};
++ const modules={react,'react-native':{Alert:{alert:(...args)=>alerts.push(args)},ScrollView:'ScrollView'},'expo-router':{router:{push:x=>routes.push(x)},useFocusEffect:fn=>{focusEffect=fn;}},
++ 'expo-constants':{expoConfig:{extra:{parityQaSeed:false}}},'../find-context':{beginFreshFind:()=>1},'../qa-illustration-bytes':{},'../eng-runtime':{getEngStore:async()=>store},'../ui':{Button:'Button',Copy:'Copy',useTheme:()=>({colors:{ink:'black'}})},'../figma-first/FigmaHome':{FigmaHome:'FigmaHome'},'../home-refresh-gate':{createHomeRefreshGate,sameHomeDraft}};
++ const exports={};vm.runInNewContext(js,{exports,require:key=>{if(!(key in modules))throw Error('Unexpected dependency '+key);return modules[key];},console:{warn(){}}});
++ // Home default renders the nested component; execute it with the actual source hooks.
++ function render(){cursor=0;const outer=exports.default();return outer.type(outer.props);}
++ function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
++ const home=()=>nodes(render()).find(n=>n.type==='FigmaHome').props;
++ const hasText=text=>nodes(render()).some(n=>n.type==='Copy'&&n.props.children.includes(text));
++ const retry=()=>nodes(render()).find(n=>n.type==='Button'&&n.props.label==='Retry loading memories')?.props;
++ return {reads,routes,alerts,discards,home,hasText,retry,focus(){render();cleanup=focusEffect();},blur(){cleanup?.();},resolve(i,value){reads[i].resolve(value);},reject(i){reads[i].reject(Error('Synthetic read rejection'));}};
++}
++test('cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation',async()=>{
++ const h=harness();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
++ h.resolve(0,snap());await settle();assert.equal(h.hasText('Loading saved memories…'),false);
++ h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),false);
++ h.home().onAction('memory');h.home().onAction('photo');await settle();assert.equal(h.reads.length,3);assert.equal(h.home().actionBusy,true);
++ h.resolve(2,snap({id:'new',checkpoint:2}));await settle();assert.equal(h.alerts[0][0],'Unfinished memory');
++ h.resolve(1,snap());await settle();assert.equal(h.home().draftPending,true);
++ h.alerts[0][2][0].onPress();assert.equal(h.home().actionBusy,false);assert.deepEqual(h.routes,[]);
++});
++test('focus loss invalidates an outstanding command and confirmed discard never touches a changed draft',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
++ h.home().onAction('photo');await settle();h.blur();h.resolve(1,snap());await settle();assert.deepEqual(h.routes,[]);
++ h.focus();await settle();h.resolve(2,snap());await settle();
++ h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
++ h.alerts[0][2][2].onPress();await settle();h.resolve(4,snap({id:'B',checkpoint:1}));await settle();
++ assert.deepEqual(h.discards,[]);assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
++});
++test('failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation',async()=>{
++ const h=harness();h.focus();await settle();h.reject(0);await settle();assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
++ h.retry().onPress();h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
++ h.resolve(1,snap());await settle();
++ h.home().onAction('reminder');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
++ h.home().onAction('reminder');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();assert.deepEqual(h.routes,['/reminders-manage?mode=new&origin=home']);
++});
++test('confirmed discard passes exact identity, then rereads before navigating',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
++ h.home().onAction('photo');await settle();h.resolve(1,snap({id:'A',checkpoint:4}));await settle();
++ h.alerts[0][2][2].onPress();await settle();h.resolve(2,snap({id:'A',checkpoint:4}));await settle();
++ assert.deepEqual(h.discards,[['A',4]]);
++ h.resolve(3,snap());await settle();assert.deepEqual(h.routes,['/add?mode=photo']);
++});
++test('resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
++ h.home().onAction('memory');await settle();h.resolve(1,snap({id:'A',checkpoint:1}));await settle();
++ const old=h.alerts[0];old[3].onDismiss();assert.equal(h.home().actionBusy,false);
++ h.home().onAction('memory');await settle();h.resolve(2,snap({id:'A',checkpoint:2}));await settle();
++ old[2][2].onPress();await settle();assert.equal(h.reads.length,3);
++ h.alerts[1][2][1].onPress();await settle();h.resolve(3,snap({id:'A',checkpoint:2}));await settle();
++ assert.deepEqual(h.routes,['/add']);assert.deepEqual(h.discards,[]);
++});
++test('a cached presentation survives refocus read failure but cannot authorize a command',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap({id:'A',checkpoint:1}));await settle();
++ h.blur();h.focus();await settle();h.reject(1);await settle();
++ assert.equal(h.home().draftPending,true);assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
++ h.home().onAction('photo');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);
++ h.home().onAction('photo');await settle();h.resolve(3,snap());await settle();assert.deepEqual(h.routes,['/add?mode=photo']);
++});
+diff --git a/tests/home-refresh-gate.test.mjs b/tests/home-refresh-gate.test.mjs
+new file mode 100644
+index 0000000..1a3381e
+--- /dev/null
++++ b/tests/home-refresh-gate.test.mjs
+@@ -0,0 +1,54 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHomeRefreshGate,sameHomeDraft} from '../src/home-refresh-gate.ts';
++import {setup} from './eng-fixture.mjs';
++import {newEngDraft} from '../src/eng-store.ts';
++
++test('quiet background read cannot overwrite a newer command verification or confirmation',()=>{
++ const gate=createHomeRefreshGate(),focus=gate.enter(),background=gate.beginRead(focus);
++ const command=gate.beginCommand(),fresh=gate.beginRead(command.focus);
++ assert.equal(gate.isCurrentRead(background),false);
++ assert.equal(gate.isCurrentRead(fresh),true);
++ const confirmation=gate.beginRead(command.focus);
++ assert.equal(gate.isCurrentRead(fresh),false);
++ assert.equal(gate.isCurrentRead(confirmation),true);
++});
++test('rapid repeated commands are ignored until current command finishes or focus leaves',()=>{
++ const gate=createHomeRefreshGate(),focus=gate.enter(),first=gate.beginCommand();
++ assert.equal(gate.beginCommand(),null);
++ assert.equal(gate.hasCommand(),true);
++ assert.equal(gate.finishCommand(first),true);
++ const second=gate.beginCommand();assert.ok(second);
++ assert.equal(gate.finishCommand(first),false);
++ assert.equal(gate.ownsCommand(second),true);
++ gate.leave(focus);assert.equal(gate.ownsCommand(second),false);assert.equal(gate.beginCommand(),null);
++});
++test('blur/refocus invalidates old async completions and alerts without poisoning the new read',()=>{
++ const gate=createHomeRefreshGate(),oldFocus=gate.enter(),oldRead=gate.beginRead(oldFocus),oldAction=gate.beginCommand();
++ gate.leave(oldFocus);const focus=gate.enter(),read=gate.beginRead(focus),action=gate.beginCommand();
++ assert.equal(gate.isCurrentRead(oldRead),false);assert.equal(gate.ownsCommand(oldAction),false);
++ assert.equal(gate.finishCommand(oldAction),false);assert.equal(gate.ownsCommand(action),true);
++ assert.equal(gate.isCurrentRead(gate.beginRead(oldFocus)),false);
++ assert.equal(gate.isCurrentRead(read),true);
++ gate.leave(oldFocus);assert.equal(gate.ownsCommand(action),true);
++});
++test('draft confirmation compares the captured id and checkpoint, not the latest arbitrary draft',()=>{
++ const expected={id:'a',checkpoint:1};
++ assert.equal(sameHomeDraft(expected,{id:'a',checkpoint:1}),true);
++ for(const current of [null,undefined,{id:'a',checkpoint:2},{id:'b',checkpoint:1}])assert.equal(sameHomeDraft(expected,current),false);
++});
++test('real sqlite store rejects a stale confirmation and preserves newer draft and saved data',async()=>{
++ const {store,close}=setup();
++ try{
++  const d={...newEngDraft(),checkpoint:1,title:'Synthetic home draft',answer:'first'};
++  await store.checkpoint(d);const confirmed=(await store.load()).draft;
++  await store.checkpoint({...d,checkpoint:2,answer:'newer'});
++  await assert.rejects(store.discard(confirmed.id,confirmed.checkpoint),/Draft changed/);
++  assert.equal((await store.load()).draft.answer,'newer');
++  await store.discard(d.id,2);
++  const replacement={...newEngDraft(),checkpoint:1,title:'Replacement',answer:'keep'};
++  await store.checkpoint(replacement);
++  await assert.rejects(store.discard(confirmed.id,confirmed.checkpoint),/Draft changed/);
++  assert.equal((await store.load()).draft.id,replacement.id);
++ }finally{close();}
++});

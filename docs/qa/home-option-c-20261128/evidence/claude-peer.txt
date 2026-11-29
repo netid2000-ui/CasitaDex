@@ -1,0 +1,72 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Your independent first answer was preserved. Here are Qwen's untouched original review and the exact follow-up patch including actual source screen harness, concurrent SQLite checkpoint test, cached retry progress, bounded navigation no-blur recovery, safe Android positive Resume choice, Find duplicate guard, and actual saved-memory preservation assertion. Assess your earlier objections and Qwen's gaps against this evidence; cite remaining specific code risks or tests needed. Source targeted tests passed, native builds ongoing. No paid usage or native execution claims. Please be concise.
+
+Message collapsed
+Show more
+1 minute ago
+
+
+
+Claude responded: Disposition of the Option C follow-up patch
+Checking whether a deleted draft is covered by tests
+
+Checking whether a deleted draft is covered by tests
+Disposition of the Option C follow-up patch
+
+I read the diff only and ran nothing. Where I mention React Navigation or Android dialog layout, that is my own knowledge, not retrieved.
+
+My earlier objections
+Objection	Status
+Busy state released only on blur	Addressed. Cleanup now calls setActionBusy(false) (my option A), and navigate() adds a 5-second watchdog.
+Android destructive button was “positive”	Addressed. Android now orders [Cancel, Discard, Resume], so Resume takes the positive slot per the RN rule I cited. iOS keeps its order. The test asserts the Android order only.
+Retry gave no progress	Addressed. retrying and retryLock give a “Retrying…” label, and the controls are disabled.
+Store test overclaimed saved data	Addressed. It now asserts data.memories deep-equals the pre-draft snapshot.
+Atomicity not exercised	Partly. The queued checkpoint-then-discard test shows the stale discard rejects. That is a single JS process, which is the real deployment. It proves ordering, not cross-process atomicity.
+Silent no-op if blurred mid-alert	Unchanged, still low severity.
+Qwen, same standard
+Its “no edge-case tests” gap is contradicted for store failure, refocus failure, a changed draft and the stale-alert case. All have source-screen tests now.
+Its “no integration tests” gap partly stands. The harness runs the real index.tsx but mocks FigmaHome as a string. The component’s disabled and opacity rendering is untested in source.
+Its “no performance tests” gap partly stands. The 100-memory test only logs timings and asserts nothing. It says so itself (Mac harness, not native).
+Its remaining praise names no specific line or risk.
+Remaining code risks
+The 5-second watchdog is a heuristic.
+If a push takes longer than 5s on a slow device, the lock releases and the error appears.
+A second tap could then push a duplicate screen.
+The message “Could not confirm navigation” shows beside a “Retry loading memories” button, which is the wrong action. Either hide Retry for that message or word it neutrally.
+Retry state when a blur lands mid-retry. If the retry’s read is invalidated by a blur, retryLock and retrying stay true until the next successful publish. That is probably the next focus read, but a hung store would pin them.
+Fresh verification costs a full load() per tap.
+The 100-memory fixture appears to clone one memory without real photo records, so it may understate cost.
+A real Android device with photos could be much slower than the Mac log.
+Test gaps
+The harness never re-runs the effect on dependency change. Retry tests simulate it with a manual blur()/focus(). The real loadAttempt re-run through useFocusEffect is unproven in source.
+Not covered: resume or discard when the confirmation read returns no draft at all, and store.discard on a nonexistent draft. The code looks safe, since sameHomeDraft(expected,null) is false.
+iOS alert button order is untested. Only Android is asserted.
+Native acceptance still needed
+Watchdog: push to Add with a large draft on throttled hardware, and check Home blurs well inside 5s.
+Android dialog: confirm the stacked layout with the long Discard label, and that Resume is emphasized.
+Return flash: check the Home controls are enabled on the first visible frame after back-navigation.
+Retry: force a failed refresh, press Retry, and listen to VoiceOver and TalkBack for the label change and disabled state.
+Verification cost: time the tap-to-response gap on a low-end Android with about 100 photo memories.
+Blur mid-alert: background Home while the alert is up, then press its buttons.
+
+Create a spreadsheet
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

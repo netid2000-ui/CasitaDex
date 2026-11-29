@@ -1,0 +1,61 @@
+URL https://claude.ai/chat/509cc9aa-1dfa-4b91-a722-58d5de1260e5
+Status STOPPED
+Exact small final patch attached: direct focus-scoped Retry instead of changing effect dependency, blur clears retry state, no-blur watchdog reports navigation-specific alert, tests actual interrupted Retry and vanished draft/iOS order. Prior runtime 5825c95 passed both Android emulator and iOS simulator navigation and exact synthetic draft cancel/resume/discard on 100-memory QA collections. Final rebuild/retest underway. Independently state specific residual code objection only if evidenced; otherwise identify remaining untested native conditions, no claims you ran tests. No paid use.
+
+just now
+
+
+
+Claude responded: Final patch review (CasitaDex Home)
+Listing low-risk residual issues and untested native conditions
+
+Listing low-risk residual issues and untested native conditions
+Final patch review (CasitaDex Home)
+
+I read the diff only and ran nothing. The prior runtime’s Android and iOS passes (5825c95) and the rebuild are your reports. The prior pass predates this patch, so it doesn’t cover the changes below.
+
+Earlier objections
+Retry through an effect dependency: Resolved. Retry now calls refresh(owner) directly. useFocusEffect no longer depends on loadAttempt, so a Retry no longer cleans up and re-enters focus.
+Retry state after blur: Resolved. Cleanup resets retryLock, retrying and actionBusy. The new test “interrupted explicit retry” asserts that stale reads 2 and 3 can’t publish and that a fresh command still routes.
+Wrong action next to the navigation message: Resolved. The watchdog now uses an alert (“Navigation not confirmed”), not the error banner with Retry, and a thrown router.push is caught inside navigate().
+iOS alert order: Resolved. The new “vanished draft” test asserts [Cancel, Resume, Discard] on iOS and the Android order is already asserted. A Resume press on a vanished draft routes nowhere and discards nothing.
+Residual code points (minor, evidenced)
+onFind’s outer catch still sets the error banner. navigate() now handles a failed push itself. The catch is reachable only if beginFreshFind() throws, and then it shows the “Retry loading memories” banner for a Find failure. Use the same alert as navigate(). Very unlikely to occur.
+A stale error stays visible during a quiet refocus refresh. refresh never clears error at its start. After a failed refresh and a return visit, the old message and Retry button show until the new read publishes. It self-corrects, and pressing Retry just supersedes the in-flight read.
+The 5-second watchdog can still fire late. If a push lands after 5s on a slow device, the alert appears over the destination and the lock has already released, so a second tap before the blur could push a duplicate. This is inherent to a timer and can’t be removed from code alone. The new message (“…if the screen did not open”) makes it less misleading.
+Test gaps
+The harness mocks useCallback as the identity function. The focus effect now relies on refresh, publish, publishFailure and clearNavigationTimer staying stable. The diff gives them stable deps, so I see no defect. A real-React check (for example react-test-renderer counting effect runs) would guard this. I’m relying on my own knowledge that useFocusEffect re-runs when its callback changes. The docs were not retrieved.
+Not covered in source: the watchdog firing after the push actually blurred, a throwing beginFreshFind, and the stale-error display.
+Native conditions still untested (for your retest)
+Retry: Force a failed first read and a failed refresh. Press Retry from each, check the “Retrying…” state, and blur mid-retry by pressing Settings. Check VoiceOver and TalkBack announcements.
+Watchdog: Throttle the device so a push exceeds 5s, then look for the alert and any duplicate screen.
+Alerts: Android back and outside-tap, and Resume emphasis with the long Discard label. On iOS, check the destructive style.
+Navigation targets: Check the lock releases on return from Add, Add Photo, Reminders and Find. Include a Find or Add pushed from the tab bar and a back swipe.
+Draft changed under the alert: Edit the draft elsewhere, then confirm.
+First visible frame after returning to Home: controls enabled, and the “Loading saved memories…” row absent.
+Load timing: time the tap-to-response gap on a low-end Android with photo-heavy memories. The 100-memory fixture logs timing but doesn’t assert it.
+
+Create a doc
+
+
+
+
+
+just now
+
+
+Over 90% of your 5-hour limit used · Resets at 9:00 PM
+Upgrade
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

@@ -1,0 +1,18 @@
+(node:62232) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation (1.575417ms)
+✔ focus loss invalidates an outstanding command and confirmed discard never touches a changed draft (0.558083ms)
+✔ failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation (0.505458ms)
+✔ confirmed discard passes exact identity, then rereads before navigating (0.350334ms)
+✔ resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing (0.673ms)
+✔ a cached presentation survives refocus read failure but cannot authorize a command (0.318167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.772625

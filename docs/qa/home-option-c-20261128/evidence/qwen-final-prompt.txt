@@ -1,0 +1,122 @@
+Review this exact final small patch independently. Earlier Qwen/Claude positions retained. Direct Retry, blur-cleared busy, navigation feedback and tests. Are prior retry and draft gaps actually addressed? Give evidence. Do not claim native execution.
+diff --git a/src/app/index.tsx b/src/app/index.tsx
+index 5696953..9305423 100644
+--- a/src/app/index.tsx
++++ b/src/app/index.tsx
+@@ -14,7 +14,8 @@ import {createHomeRefreshGate,sameHomeDraft,type HomeRead,type HomeCommand} from
+ function FigmaNativeHome(){
+  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
+  const [error,setError]=useState('');
+- const [loadAttempt,setLoadAttempt]=useState(0);
++ const loadAttempt=useRef(0);
++ const focusedOwner=useRef<number|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [actionBusy,setActionBusy]=useState(false);
+  const [retrying,setRetrying]=useState(false);
+@@ -33,13 +34,14 @@ function FigmaNativeHome(){
+   // The last verified snapshot is presentation only; commands never use it for authority.
+   setError(message);setLoading(false);retryLock.current=false;setRetrying(false);
+  },[]);
+- useFocusEffect(useCallback(()=>{
+-  const owner=gate.current.enter(),read=gate.current.beginRead(owner);
+-  setActionBusy(false);setLoading(verified.current===null);
++ const refresh=useCallback((owner:number)=>{
++  if(!gate.current.isFocused(owner))return;
++  const read=gate.current.beginRead(owner),attempt=++loadAttempt.current;
++  setLoading(verified.current===null);
+   void (async()=>{
+    let store:Awaited<ReturnType<typeof getEngStore>>,loaded:EngSnapshot;
+    try {store=await getEngStore();loaded=await store.load();}
+-   catch(error){console.warn('Home store load failed',loadAttempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
++   catch(error){console.warn('Home store load failed',attempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
+    publish(read,loaded);
+    if(Constants.expoConfig?.extra?.parityQaSeed===true&&gate.current.isCurrentRead(read)){
+     try {
+@@ -54,16 +56,21 @@ function FigmaNativeHome(){
+     }
+    }
+   })();
+-  return ()=>{gate.current.leave(owner);clearNavigationTimer();setActionBusy(false);};
+- },[loadAttempt,publish,publishFailure,clearNavigationTimer]));
++ },[publish,publishFailure]);
++ useFocusEffect(useCallback(()=>{
++  const owner=gate.current.enter();focusedOwner.current=owner;setActionBusy(false);refresh(owner);
++  return ()=>{
++   gate.current.leave(owner);focusedOwner.current=null;clearNavigationTimer();retryLock.current=false;setRetrying(false);setActionBusy(false);
++  };
++ },[refresh,clearNavigationTimer]));
+  const finish=(owner:HomeCommand)=>{if(gate.current.finishCommand(owner)){clearNavigationTimer();setActionBusy(false);}};
+  const navigate=(owner:HomeCommand,target:Parameters<typeof router.push>[0])=>{
+   if(!gate.current.ownsCommand(owner))return;
+   // A successful push normally blurs Home. Recover rather than lock the screen indefinitely if it does not.
+   clearNavigationTimer();navigationTimer.current=setTimeout(()=>{
+-   if(gate.current.ownsCommand(owner)){setError('Could not confirm navigation. Please try again.');finish(owner);}
++   if(gate.current.ownsCommand(owner)){finish(owner);Alert.alert('Navigation not confirmed','Please try again if the screen did not open.');}
+   },5000);
+-  router.push(target);
++  try{router.push(target);}catch{finish(owner);Alert.alert('Could not open screen','Please try again.');}
+  };
+  const action=(kind:HomeActionKind)=>{
+   if(retryLock.current)return;
+@@ -122,7 +129,7 @@ function FigmaNativeHome(){
+  };
+  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
+   {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
+-  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label={retrying?'Retrying…':'Retry loading memories'} disabled={actionBusy||retrying} onPress={()=>{if(gate.current.hasCommand()||retryLock.current)return;retryLock.current=true;setRetrying(true);setLoading(verified.current===null);setLoadAttempt(n=>n+1);}}/></>:null}
++  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label={retrying?'Retrying…':'Retry loading memories'} disabled={actionBusy||retrying} onPress={()=>{const owner=focusedOwner.current;if(owner===null||!gate.current.isFocused(owner)||gate.current.hasCommand()||retryLock.current)return;retryLock.current=true;setRetrying(true);refresh(owner);}}/></>:null}
+   <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy||retrying} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(retryLock.current)return;const owner=gate.current.beginCommand();if(!owner)return;setActionBusy(true);try{navigate(owner,{pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}catch{setError("Could not open Find. Please try again.");finish(owner);}}}/>
+  </ScrollView>;
+ }
+diff --git a/tests/home-option-c-screen.test.mjs b/tests/home-option-c-screen.test.mjs
+index eb7eb8f..c71011e 100644
+--- a/tests/home-option-c-screen.test.mjs
++++ b/tests/home-option-c-screen.test.mjs
+@@ -43,7 +43,7 @@ test('focus loss invalidates an outstanding command and confirmed discard never
+ });
+ test('failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation',async()=>{
+  const h=harness();h.focus();await settle();h.reject(0);await settle();assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
+- h.retry().onPress();h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
++ h.retry().onPress();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
+  h.resolve(1,snap());await settle();
+  h.home().onAction('reminder');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
+  h.home().onAction('reminder');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();assert.deepEqual(h.routes,['/reminders-manage?mode=new&origin=home']);
+@@ -75,7 +75,7 @@ test('a cached presentation survives refocus read failure but cannot authorize a
+ test('navigation no-blur watchdog recovers a command lock and blur removes it',async()=>{
+  const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+  h.home().onAction('memory');await settle();h.resolve(1,snap());await settle();
+- assert.equal(h.home().actionBusy,true);h.expireNavigation();assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
++ assert.equal(h.home().actionBusy,true);h.expireNavigation();assert.equal(h.home().actionBusy,false);assert.equal(h.alerts.at(-1)[0],'Navigation not confirmed');
+  h.home().onAction('photo');await settle();h.resolve(2,snap());await settle();h.blur();h.expireNavigation();
+  assert.equal(h.home().actionBusy,false);
+ });
+@@ -83,8 +83,8 @@ test('cached retry is explicit and single flight; Android positive button is Res
+  const h=harness('android');h.focus();await settle();h.resolve(0,snap());await settle();
+  h.blur();h.focus();await settle();h.reject(1);await settle();
+  h.retry().onPress();assert.equal(h.retry().label,'Retrying…');assert.equal(h.retry().disabled,true);
+- h.home().onAction('memory');await settle();assert.equal(h.reads.length,2);
+- h.blur();h.focus();await settle();h.resolve(2,snap());await settle();
++ h.home().onAction('memory');await settle();assert.equal(h.reads.length,3);
++ h.resolve(2,snap());await settle();
+  h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
+  assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Discard draft and start new','Resume draft']);
+ });
+@@ -95,3 +95,19 @@ test('Find double tap pushes only once and navigation recovery allows retry',asy
+  h.expireNavigation();assert.equal(h.home().actionBusy,false);
+  h.home().onFind();assert.equal(h.routes.length,2);
+ });
++
++test('interrupted explicit retry does not block fresh commands after refocus',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
++ h.blur();h.focus();await settle();h.reject(1);await settle();h.retry().onPress();await settle();
++ h.blur();h.focus();await settle();assert.equal(h.home().actionBusy,false);
++ h.home().onAction('memory');await settle();h.resolve(4,snap());await settle();
++ h.resolve(2,snap({id:'stale',checkpoint:1}));h.resolve(3,snap());await settle();
++ assert.deepEqual(h.routes,['/add']);assert.equal(h.home().draftPending,false);
++});
++test('vanished draft cannot be resumed or discarded from old alert',async()=>{
++ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
++ h.home().onAction('memory');await settle();h.resolve(1,snap({id:'A',checkpoint:1}));await settle();
++ assert.deepEqual(Array.from(h.alerts[0][2],b=>b.text),['Cancel','Resume draft','Discard draft and start new']);
++ h.alerts[0][2][1].onPress();await settle();h.resolve(2,snap());await settle();
++ assert.deepEqual(h.routes,[]);assert.deepEqual(h.discards,[]);assert.equal(h.home().actionBusy,false);
++});

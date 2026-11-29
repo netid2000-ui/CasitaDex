@@ -1,0 +1,37 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Quiet Home refocus and three verified command routes
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    text: "Home"
+    optional: true
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- takeScreenshot: CD-option-c-return
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- tapOn:
+    text: "Resume draft"
+    optional: true
+- assertVisible: "Memory name (Required)"
+- takeScreenshot: CD-option-c-memory-editor
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- tapOn:
+    text: "Resume draft"
+    optional: true
+- assertVisible: "Memory name (Required)"
+- takeScreenshot: CD-option-c-photo-editor
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

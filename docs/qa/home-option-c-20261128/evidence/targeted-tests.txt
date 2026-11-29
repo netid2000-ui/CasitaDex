@@ -1,0 +1,24 @@
+✔ Home remains command-only without recent memory feed (0.724833ms)
+✔ Reminder preview uses typed read-only projection and max two due items (0.400209ms)
+✔ Home commands render approved navigation glyph assets instead of letter placeholders (0.553958ms)
+✔ Figma-first Home never exposes an unfinished draft card or delete control (0.133041ms)
+✔ Home keeps reminder creation but has no reminder feed (0.09675ms)
+✔ Home presents one prominent Find action without an orphaned duplicate (0.631041ms)
+✔ Home never classifies loading snapshot as a draft (0.120708ms)
+(node:61783) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ quiet background read cannot overwrite a newer command verification or confirmation (0.283458ms)
+✔ rapid repeated commands are ignored until current command finishes or focus leaves (0.072667ms)
+✔ blur/refocus invalidates old async completions and alerts without poisoning the new read (0.045083ms)
+✔ draft confirmation compares the captured id and checkpoint, not the latest arbitrary draft (0.04025ms)
+✔ real sqlite store rejects a stale confirmation and preserves newer draft and saved data (8.860375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.743917

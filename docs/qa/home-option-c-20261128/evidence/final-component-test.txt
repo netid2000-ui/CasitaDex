@@ -1,0 +1,24 @@
+(node:66708) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/home-refresh-gate.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation (1.94775ms)
+✔ focus loss invalidates an outstanding command and confirmed discard never touches a changed draft (0.57025ms)
+✔ failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation (0.489292ms)
+✔ confirmed discard passes exact identity, then rereads before navigating (0.390542ms)
+✔ resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing (0.39325ms)
+✔ a cached presentation survives refocus read failure but cannot authorize a command (0.298417ms)
+✔ navigation no-blur watchdog recovers a command lock and blur removes it (0.30625ms)
+✔ cached retry is explicit and single flight; Android positive button is Resume (0.303375ms)
+✔ Find double tap pushes only once and navigation recovery allows retry (0.302833ms)
+✔ interrupted explicit retry does not block fresh commands after refocus (0.437583ms)
+✔ vanished draft cannot be resumed or discarded from old alert (0.317416ms)
+✔ actual FigmaHome commands expose disabled/busy state and remain layout-stable (5.373542ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.140709

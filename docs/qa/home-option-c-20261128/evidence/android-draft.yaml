@@ -1,0 +1,43 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Fresh draft verification, cancel, resume and exact synthetic discard
+---
+- launchApp:
+    clearState: false
+- tapOn:
+    text: "Home"
+    optional: true
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,43%"
+- inputText: "Option C synthetic draft"
+- assertVisible: ".*Option C synthetic draft.*"
+- takeScreenshot: CD-option-c-synthetic-draft
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- assertVisible: "Resume draft"
+- takeScreenshot: CD-option-c-confirmation
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- tapOn: "Resume draft"
+- assertVisible: ".*Option C synthetic draft.*"
+- takeScreenshot: CD-option-c-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- tapOn: "Discard draft and start new"
+- assertVisible: "Add Photo Memory"
+- assertNotVisible: ".*Option C synthetic draft.*"
+- takeScreenshot: CD-option-c-new-photo-after-discard
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"

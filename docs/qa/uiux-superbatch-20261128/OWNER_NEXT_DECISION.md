@@ -4,3 +4,6 @@ Owner A/A/A approved, but Claude identified a new tradeoff in the final loading/
 - B — background refresh after initial successful load, using last snapshot if tapped: smoother but draft can be stale during refresh. Not recommended because wrong Resume/Discard prompt could harm usability.
 - C (recommended) — quiet refreshed snapshot after initial load and re-read current draft immediately before Add/Photo/Reminder navigation, explicit busy/error guard. Slightly more code and one local read, no new service cost; requires cold-start, rapid repeated tap, draft/return and failure/retry tests on both platforms.
 Current candidate retains A pending owner choice. No release acceptance, and no silent implementation of C. User explicitly requested next decisions include alternatives and recommendation.
+
+## Owner resolution
+November 28, 2026 CST — Francisco: “C is acceptable”. Option C authorized and implemented on the same feature branch, with separate exact runtime, QA and review record at [Home Option C](../home-option-c-20261128/RETURN.md). Historical A/B/C rationale retained above.

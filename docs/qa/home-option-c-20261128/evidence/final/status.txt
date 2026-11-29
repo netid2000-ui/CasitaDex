@@ -1,0 +1,9 @@
+Source tests/typecheck/lint PASS
+Android build/install identity PASS
+iOS build/install identity PASS
+android open PASS
+android draft PASS
+Samsung exact APK identity PASS
+ios open PASS
+ios draft PASS
+Samsung direct Home command smoke PASS
