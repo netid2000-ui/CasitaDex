@@ -35,3 +35,10 @@ test("Add opts into Android keyboard reveal without altering iOS keyboard handli
  assert.ok(ui.includes('scrollOffset.current+hidden'));
  assert.ok(ui.includes('shown.remove();hidden.remove();'));
 });
+
+test('Save instructions state the existing title and content requirements in both creation modes',()=>{
+ const add=source.slice(source.indexOf('export function EngAdd()'),source.indexOf('export function EngDetail()'));
+ assert.ok(add.includes('To save, add a title and either a description or a photo.'));
+ assert.ok(add.includes('To save, add a title and at least one photo (up to five).'));
+ assert.ok(add.includes('disabled={disabled||!form?.title.trim()||(!form.answer.trim()&&!form.photos.length)||(editingPhotoDraft&&!form.photos.length)}'));
+});
