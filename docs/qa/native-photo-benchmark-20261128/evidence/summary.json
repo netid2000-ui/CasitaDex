@@ -1,0 +1,1676 @@
+[
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 2705,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 8945,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 887,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1372,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1308,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 1775,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1695,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 911,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 1949,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1659,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1350,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 2329,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 1051,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2072,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1579,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1354,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1312,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1345,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1326,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 921,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1270,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 8322,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r1",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1518,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-100-r1/2026-11-28_222329/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4813,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 12997,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 2043,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1582,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 2057,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 2138,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1869,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1137,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 2252,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1763,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1569,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1815,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 992,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2170,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1400,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1386,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1263,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1255,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1139,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 901,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1294,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 8642,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r2",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1574,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-100-r2/2026-11-28_222722/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4578,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 12543,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 1861,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1936,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1974,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 2997,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1871,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1032,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 2354,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1717,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1631,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1712,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 1149,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2049,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1490,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1552,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1502,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1319,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1293,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 927,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1395,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 8870,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-100-r3",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1568,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-100-r3/2026-11-28_223032/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 2656,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 4615,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 912,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1511,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1209,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 1839,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1980,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 903,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 1869,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1728,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1275,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1752,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 853,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1990,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 967,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1297,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1249,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1081,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1128,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 843,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1126,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 2649,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r1",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1448,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-20-r1/2026-11-28_222140/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4745,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 7166,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 1145,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1646,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1644,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 2086,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1783,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1283,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 2249,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1878,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1642,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1646,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 933,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2043,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1433,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1436,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1260,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1304,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1325,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 930,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1283,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 3307,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r2",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1511,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-20-r2/2026-11-28_222505/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r3",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4236,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-20-r3/2026-11-28_222842/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-20-r3",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "FAIL",
+    "ms": null,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-20-r3/2026-11-28_222842/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 2730,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 6402,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 932,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1528,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1287,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 1794,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1800,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 883,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 1916,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1577,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1429,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1640,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 857,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1943,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1074,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1174,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1125,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1128,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1127,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 824,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1111,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 4251,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r1",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1567,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-50-r1/2026-11-28_222232/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4532,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 8977,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 1232,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1735,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1551,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 2223,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1941,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1182,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 2214,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1798,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1572,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1701,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 1037,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2069,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1403,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1515,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1472,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1367,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1343,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 1011,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1464,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 5370,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r2",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1575,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-50-r2/2026-11-28_222611/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "cold-launch-home-visible",
+    "status": "PASS",
+    "ms": 4375,
+    "first": 3,
+    "last": 4,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "cold-launch-no-loading-or-retry",
+    "status": "PASS",
+    "ms": 8985,
+    "first": 3,
+    "last": 6,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Add Reminder -> Reminder title (Required) #1",
+    "status": "PASS",
+    "ms": 1392,
+    "first": 7,
+    "last": 8,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Cancel -> quiet Home (sampled) #1",
+    "status": "PASS",
+    "ms": 1542,
+    "first": 9,
+    "last": 11,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Find open to verified result count #1",
+    "status": "PASS",
+    "ms": 1799,
+    "first": 12,
+    "last": 14,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Benchmark item 001 -> 1 result #1",
+    "status": "PASS",
+    "ms": 2256,
+    "first": 17,
+    "last": 18,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "quiet-home-return (sampled) #1",
+    "status": "PASS",
+    "ms": 1852,
+    "first": 21,
+    "last": 23,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Photos -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1117,
+    "first": 24,
+    "last": 25,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Photo viewer first with no sampled error #1",
+    "status": "PASS",
+    "ms": 2297,
+    "first": 27,
+    "last": 29,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Photo viewer next with no sampled error #1",
+    "status": "PASS",
+    "ms": 1959,
+    "first": 31,
+    "last": 33,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Close photo -> View photo 1 of Benchmark item 001 full screen #1",
+    "status": "PASS",
+    "ms": 1567,
+    "first": 35,
+    "last": 36,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "quiet-home-return (sampled) #2",
+    "status": "PASS",
+    "ms": 1804,
+    "first": 37,
+    "last": 39,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Add Memory -> Memory name (Required) #1",
+    "status": "PASS",
+    "ms": 961,
+    "first": 40,
+    "last": 41,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 2188,
+    "first": 43,
+    "last": 44,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Cancel -> Search Memories #1",
+    "status": "PASS",
+    "ms": 1462,
+    "first": 45,
+    "last": 46,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Add Photo Memory -> draft alert #1",
+    "status": "PASS",
+    "ms": 1394,
+    "first": 47,
+    "last": 49,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Cancel -> Search Memories #2",
+    "status": "PASS",
+    "ms": 1262,
+    "first": 51,
+    "last": 52,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Add Memory -> Resume draft #1",
+    "status": "PASS",
+    "ms": 1274,
+    "first": 53,
+    "last": 54,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Resume draft -> .*Benchmark synthetic draft.* #1",
+    "status": "PASS",
+    "ms": 1283,
+    "first": 55,
+    "last": 56,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Cancel -> Search Memories #3",
+    "status": "PASS",
+    "ms": 957,
+    "first": 58,
+    "last": 59,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Add Photo Memory -> Unfinished memory #1",
+    "status": "PASS",
+    "ms": 1281,
+    "first": 60,
+    "last": 61,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Discard exact draft -> photo editor #1",
+    "status": "PASS",
+    "ms": 5218,
+    "first": 62,
+    "last": 64,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  },
+  {
+    "run": "maestro-ios-50-r3",
+    "case": "Cancel -> quiet Home (sampled) #2",
+    "status": "PASS",
+    "ms": 1500,
+    "first": 66,
+    "last": 68,
+    "source": "maestro-ios-50-r3/2026-11-28_222918/Option C photo-heavy native journey/commands.json"
+  }
+]

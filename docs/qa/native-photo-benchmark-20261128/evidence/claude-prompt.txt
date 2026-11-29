@@ -1,0 +1,149 @@
+Independent review only, no paid use. CasitaDex Option C exact runtime 62d69407eb204c57e95821be0b2ce2cddf34c102, QA package com.designsbyfa.casitadex.platformqa. User requests native benchmark 20/50/100 photo-heavy records, cold launch quiet Home/Add/Find/Photos/draft/nav. Exact installed binary, separate disposable Mac simulator. Review fixture and Maestro journey below. Native timing must distinguish automation overhead from app-only latency. Review methodology, readiness endpoints, fixture realism, risk to approved behavior, missing checks and interpretation; do not claim execution. Mobilewright agent timed out, Maestro fallback underway. Provide concise prioritized objections and remedies.
+import { mkdirSync, writeFileSync, readFileSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { crc32, deflateSync } from 'node:zlib';
+import { DatabaseSync } from 'node:sqlite';
+import { empty } from '../../../src/model.ts';
+import { legacyEngSnapshot, validateEngSnapshot } from '../../../src/eng-store.ts';
+const [out,nArg]=process.argv.slice(2),n=Number(nArg);
+if(process.platform!=='darwin'||!out||![20,50,100].includes(n))throw Error('Mac only: fixture.mjs NEW_DIRECTORY 20|50|100');
+mkdirSync(out);mkdirSync(join(out,'media'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function chunk(type,data){const t=Buffer.from(type),l=Buffer.alloc(4),c=Buffer.alloc(4);l.writeUInt32BE(data.length);c.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([l,t,data,c]);}
+function photo(seed,w,h){
+ let state=seed; const raw=Buffer.alloc((w*3+1)*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  const noise=(state>>>27)-16, i=y*(w*3+1)+1+x*3;
+  raw[i]=(x/8+y/12+seed*17+noise)&255;raw[i+1]=(x/10+y/5+seed*3+noise)&255;raw[i+2]=(x/5+y/9+seed*11+noise)&255;
+ }
+ const ih=Buffer.alloc(13);ih.writeUInt32BE(w);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=2;
+ return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',deflateSync(raw,{level:1})),chunk('IEND',Buffer.alloc(0))]);
+}
+const data=empty(),media=[],dimensions=[];
+for(let i=1;i<=n;i++){
+ const number=String(i).padStart(3,'0'),id='bench_'+number;
+ data.cards.push({id,spaceId:'home',title:'Benchmark item '+number,answer:'Synthetic household description '+number,location:'QA Room '+(i%5),notes:'Synthetic only',context:'Maintain',confidence:'Unknown',source:'QA',history:[]});
+ if(i%5===0)continue;
+ for(let j=1;j<=2;j++){
+  const pid='bench_'+n+'_'+number+'_'+j,w=j===1?1600:1280,h=j===1?1200:960,b=photo(n*1000+i*2+j,w,h);
+  if(b.length>10_000_000)throw Error('Image exceeds app limit');
+  writeFileSync(join(out,'media',pid+'.png'),b,{flag:'wx'});media.push({id:pid,cardId:id,path:'media/'+pid+'.png',mime:'image/png',bytes:b.length,sha256:hash(b)});dimensions.push({id:pid,width:w,height:h});
+ }
+}
+const s=validateEngSnapshot(legacyEngSnapshot(JSON.stringify(data),{version:2,media}));
+if(s.data.memories.length!==n||s.data.media.media.length!==n*1.6||new Set(media.map(x=>x.sha256)).size!==media.length)throw Error('Fixture count/hash mismatch');
+for(const e of media){const b=readFileSync(join(out,e.path));if(b.length!==e.bytes||hash(b)!==e.sha256)throw Error('Read-back mismatch');}
+const db=new DatabaseSync(join(out,'casitadex-development-v1.db'));db.exec('CREATE TABLE eng_state_v2(slot INTEGER PRIMARY KEY CHECK(slot=1),payload TEXT NOT NULL); CREATE TABLE eng_control_v2(key TEXT PRIMARY KEY,value TEXT NOT NULL);');db.prepare('INSERT INTO eng_state_v2 VALUES(1,?)').run(JSON.stringify(s));db.exec("INSERT INTO eng_control_v2 VALUES('initialized','3')");db.close();
+writeFileSync(join(out,'manifest.json'),JSON.stringify({memories:n,photoMemories:n*.8,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0),savedDataSha:hash(JSON.stringify(s.data)),dbSha:hash(readFileSync(join(out,'casitadex-development-v1.db'))),dimensions,media},null,2));
+console.log(JSON.stringify({n,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0)}));
+appId: com.designsbyfa.casitadex.platformqa
+name: Option C photo-heavy native journey
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- assertNotVisible: "Retry loading memories"
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- extendedWaitUntil:
+    visible: "${COUNT} results"
+    timeout: 30000
+- takeScreenshot: full-find
+- tapOn:
+    id: "find-query"
+- inputText: "Benchmark item 001"
+- assertVisible: "1 result"
+- hideKeyboard
+- takeScreenshot: find-query
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Photos"
+- extendedWaitUntil:
+    visible: "View photo 1 of Benchmark item 001 full screen"
+    timeout: 30000
+- takeScreenshot: gallery
+- tapOn: "View photo 1 of Benchmark item 001 full screen"
+- assertVisible: "Photo 1 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-one
+- tapOn: "Next photo"
+- assertVisible: "Photo 2 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-two
+- tapOn: "Close photo"
+- assertVisible: "View photo 1 of Benchmark item 001 full screen"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,43%"
+- inputText: "Benchmark synthetic draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- assertVisible: "Resume draft"
+- takeScreenshot: draft-alert
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Resume draft"
+- tapOn: "Resume draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- tapOn: "Discard draft and start new"
+- assertVisible: "Memory name (Required)"
+- assertNotVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-discard-new-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const [uid,root,nArg,roundArg='3']=process.argv.slice(2),n=Number(nArg),rounds=Number(roundArg);
+assert.equal(process.platform,'darwin');assert.match(execFileSync('hostname',{encoding:'utf8'}),/^FA-MAC-DEV-01/);
+assert.ok([20,50,100].includes(n)&&Number.isInteger(rounds)&&rounds>0);
+const bid='com.designsbyfa.casitadex.platformqa', sim=(...args)=>execFileSync('xcrun',['simctl',...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const listed=Object.values(JSON.parse(sim('list','devices','-j')).devices).flat().find(d=>d.udid===uid);
+assert.equal(listed?.name,'CD Native Photo Benchmark QA');assert.equal(listed.state,'Booted');
+const app=sim('get_app_container',uid,bid,'app'),data=sim('get_app_container',uid,bid,'data');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(sha(fs.readFileSync(path.join(app,'main.jsbundle'))),'8311f845712869d65a7f3b6f52ceb1d31f448c354ff03ce929a3bea5616c76bd');
+assert.equal(execFileSync('/usr/libexec/PlistBuddy',['-c','Print CFBundleIdentifier',path.join(app,'Info.plist')],{encoding:'utf8'}).trim(),bid);
+const fixture=path.join(root,'fixture-'+n),m=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json'))),out=path.join(root,'ios-'+n+'-'+Date.now());
+fs.mkdirSync(out);assert.equal(m.memories,n);const dbname='casitadex-development-v1.db',docs=path.join(data,'Documents'),dbfile=path.join(docs,'SQLite',dbname),mediaRoot=path.join(docs,'casitadex-media-v2','media');
+function stop(){try{sim('terminate',uid,bid)}catch(e){if(!String(e.stderr).includes('found nothing to terminate'))throw e;}}
+function keep(p,dest){if(fs.existsSync(p))fs.renameSync(p,dest);}
+function state(){const db=new DatabaseSync(dbfile,{readOnly:true});try{return JSON.parse(db.prepare('select payload from eng_state_v2 where slot=1').get().payload)}finally{db.close()}}
+function audit(){const s=state();assert.equal(s.data.memories.length,n);assert.equal(s.data.media.media.length,m.photos);assert.equal(sha(JSON.stringify(s.data)),m.savedDataSha);for(const e of s.data.media.media){const b=fs.readFileSync(path.join(mediaRoot,path.basename(e.path)));assert.equal(b.length,e.bytes);assert.equal(sha(b),e.sha256);}return {memories:n,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}}
+function installDb(tag){stop();const dir=path.join(out,tag);fs.mkdirSync(dir);fs.mkdirSync(path.dirname(dbfile),{recursive:true});for(const suffix of ['','-wal','-shm'])keep(dbfile+suffix,path.join(dir,dbname+suffix));fs.copyFileSync(path.join(fixture,dbname),dbfile);assert.equal(sha(fs.readFileSync(dbfile)),m.dbSha);}
+installDb('previous-db');
+fs.mkdirSync(path.dirname(mediaRoot),{recursive:true});keep(mediaRoot,path.join(out,'previous-media'));fs.cpSync(path.join(fixture,'media'),mediaRoot,{recursive:true,errorOnExist:true});
+keep(path.join(data,'Library','Caches','casitadex-thumbnails-v1'),path.join(out,'previous-thumbnails'));
+const log=o=>{let row={at:new Date().toISOString(),platform:'ios-simulator',n,...o};fs.appendFileSync(path.join(out,'samples.jsonl'),JSON.stringify(row)+'\n');console.log(JSON.stringify(row))};
+log({case:'fixture',status:'PASS',...audit(),uid,bid,bundleSha:sha(fs.readFileSync(path.join(app,'main.jsbundle')))});

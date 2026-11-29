@@ -1,0 +1,431 @@
+Claude
+
+Claude
+Navigation
+
+New
+⇧Shift
+⌘Command
+O
+
+Search
+⇧Shift
+⌘Command
+K
+
+Projects
+
+Artifacts
+
+Code
+Upgrade
+
+Plugins
+Pinned
+
+F&A — Event Command Independent Review
+
+
+F&A — CasitaDex Independent Review
+
+
+Chats and tasks
+
+
+CasitaDex native photo benchmark review
+
+Independent UI/UX design review for CasitaDex and Event Command
+
+Independent review of CasitaDex
+
+Event Command source review
+
+Event command guest messaging QA review
+
+Build 4 backup and restore review
+
+Bitcoin price analysis and technical levels
+
+Clarity act news and crypto market update
+
+Bitcoin and ethereum price predictions
+
+Identifying the Dreame robot vacuum model
+
+Bitcoin price outlook and volatility analysis
+
+View all
+
+F
+Francisco
+·
+Free
+
+
+CasitaDex native photo benchmark review
+
+
+Share
+
+Use the up and down arrow keys to move between messages.
+
+You said: Independent review only, no paid use.
+
+Independent review only, no paid use. CasitaDex Option C exact runtime 62d69407eb204c57e95821be0b2ce2cddf34c102, QA package com.designsbyfa.casitadex.platformqa. User requests native benchmark 20/50/100 photo-heavy records, cold launch quiet Home/Add/Find/Photos/draft/nav. Exact installed binary, separate disposable Mac simulator. Review fixture and Maestro journey below. Native timing must distinguish automation overhead from app-only latency. Review methodology, readiness endpoints, fixture realism, risk to approved behavior, missing checks and interpretation; do not claim execution. Mobilewright agent timed out, Maestro fallback underway. Provide concise prioritized objections and remedies.
+import { mkdirSync, writeFileSync, readFileSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { crc32, deflateSync } from 'node:zlib';
+import { DatabaseSync } from 'node:sqlite';
+import { empty } from '../../../src/model.ts';
+import { legacyEngSnapshot, validateEngSnapshot } from '../../../src/eng-store.ts';
+const [out,nArg]=process.argv.slice(2),n=Number(nArg);
+if(process.platform!=='darwin'||!out||![20,50,100].includes(n))throw Error('Mac only: fixture.mjs NEW_DIRECTORY 20|50|100');
+mkdirSync(out);mkdirSync(join(out,'media'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function chunk(type,data){const t=Buffer.from(type),l=Buffer.alloc(4),c=Buffer.alloc(4);l.writeUInt32BE(data.length);c.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([l,t,data,c]);}
+function photo(seed,w,h){
+ let state=seed; const raw=Buffer.alloc((w*3+1)*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  const noise=(state>>>27)-16, i=y*(w*3+1)+1+x*3;
+  raw[i]=(x/8+y/12+seed*17+noise)&255;raw[i+1]=(x/10+y/5+seed*3+noise)&255;raw[i+2]=(x/5+y/9+seed*11+noise)&255;
+ }
+ const ih=Buffer.alloc(13);ih.writeUInt32BE(w);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=2;
+ return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',deflateSync(raw,{level:1})),chunk('IEND',Buffer.alloc(0))]);
+}
+const data=empty(),media=[],dimensions=[];
+for(let i=1;i<=n;i++){
+ const number=String(i).padStart(3,'0'),id='bench_'+number;
+ data.cards.push({id,spaceId:'home',title:'Benchmark item '+number,answer:'Synthetic household description '+number,location:'QA Room '+(i%5),notes:'Synthetic only',context:'Maintain',confidence:'Unknown',source:'QA',history:[]});
+ if(i%5===0)continue;
+ for(let j=1;j<=2;j++){
+  const pid='bench_'+n+'_'+number+'_'+j,w=j===1?1600:1280,h=j===1?1200:960,b=photo(n*1000+i*2+j,w,h);
+  if(b.length>10_000_000)throw Error('Image exceeds app limit');
+  writeFileSync(join(out,'media',pid+'.png'),b,{flag:'wx'});media.push({id:pid,cardId:id,path:'media/'+pid+'.png',mime:'image/png',bytes:b.length,sha256:hash(b)});dimensions.push({id:pid,width:w,height:h});
+ }
+}
+const s=validateEngSnapshot(legacyEngSnapshot(JSON.stringify(data),{version:2,media}));
+if(s.data.memories.length!==n||s.data.media.media.length!==n*1.6||new Set(media.map(x=>x.sha256)).size!==media.length)throw Error('Fixture count/hash mismatch');
+for(const e of media){const b=readFileSync(join(out,e.path));if(b.length!==e.bytes||hash(b)!==e.sha256)throw Error('Read-back mismatch');}
+const db=new DatabaseSync(join(out,'casitadex-development-v1.db'));db.exec('CREATE TABLE eng_state_v2(slot INTEGER PRIMARY KEY CHECK(slot=1),payload TEXT NOT NULL); CREATE TABLE eng_control_v2(key TEXT PRIMARY KEY,value TEXT NOT NULL);');db.prepare('INSERT INTO eng_state_v2 VALUES(1,?)').run(JSON.stringify(s));db.exec("INSERT INTO eng_control_v2 VALUES('initialized','3')");db.close();
+writeFileSync(join(out,'manifest.json'),JSON.stringify({memories:n,photoMemories:n*.8,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0),savedDataSha:hash(JSON.stringify(s.data)),dbSha:hash(readFileSync(join(out,'casitadex-development-v1.db'))),dimensions,media},null,2));
+console.log(JSON.stringify({n,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0)}));
+appId: com.designsbyfa.casitadex.platformqa
+name: Option C photo-heavy native journey
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- assertNotVisible: "Retry loading memories"
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- extendedWaitUntil:
+    visible: "${COUNT} results"
+    timeout: 30000
+- takeScreenshot: full-find
+- tapOn:
+    id: "find-query"
+- inputText: "Benchmark item 001"
+- assertVisible: "1 result"
+- hideKeyboard
+- takeScreenshot: find-query
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Photos"
+- extendedWaitUntil:
+    visible: "View photo 1 of Benchmark item 001 full screen"
+    timeout: 30000
+- takeScreenshot: gallery
+- tapOn: "View photo 1 of Benchmark item 001 full screen"
+- assertVisible: "Photo 1 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-one
+- tapOn: "Next photo"
+- assertVisible: "Photo 2 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-two
+- tapOn: "Close photo"
+- assertVisible: "View photo 1 of Benchmark item 001 full screen"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,43%"
+- inputText: "Benchmark synthetic draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- assertVisible: "Resume draft"
+- takeScreenshot: draft-alert
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Resume draft"
+- tapOn: "Resume draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- tapOn: "Discard draft and start new"
+- assertVisible: "Memory name (Required)"
+- assertNotVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-discard-new-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const [uid,root,nArg,roundArg='3']=process.argv.slice(2),n=Number(nArg),rounds=Number(roundArg);
+assert.equal(process.platform,'darwin');assert.match(execFileSync('hostname',{encoding:'utf8'}),/^FA-MAC-DEV-01/);
+assert.ok([20,50,100].includes(n)&&Number.isInteger(rounds)&&rounds>0);
+const bid='com.designsbyfa.casitadex.platformqa', sim=(...args)=>execFileSync('xcrun',['simctl',...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const listed=Object.values(JSON.parse(sim('list','devices','-j')).devices).flat().find(d=>d.udid===uid);
+assert.equal(listed?.name,'CD Native Photo Benchmark QA');assert.equal(listed.state,'Booted');
+const app=sim('get_app_container',uid,bid,'app'),data=sim('get_app_container',uid,bid,'data');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(sha(fs.readFileSync(path.join(app,'main.jsbundle'))),'8311f845712869d65a7f3b6f52ceb1d31f448c354ff03ce929a3bea5616c76bd');
+assert.equal(execFileSync('/usr/libexec/PlistBuddy',['-c','Print CFBundleIdentifier',path.join(app,'Info.plist')],{encoding:'utf8'}).trim(),bid);
+const fixture=path.join(root,'fixture-'+n),m=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json'))),out=path.join(root,'ios-'+n+'-'+Date.now());
+fs.mkdirSync(out);assert.equal(m.memories,n);const dbname='casitadex-development-v1.db',docs=path.join(data,'Documents'),dbfile=path.join(docs,'SQLite',dbname),mediaRoot=path.join(docs,'casitadex-media-v2','media');
+function stop(){try{sim('terminate',uid,bid)}catch(e){if(!String(e.stderr).includes('found nothing to terminate'))throw e;}}
+function keep(p,dest){if(fs.existsSync(p))fs.renameSync(p,dest);}
+function state(){const db=new DatabaseSync(dbfile,{readOnly:true});try{return JSON.parse(db.prepare('select payload from eng_state_v2 where slot=1').get().payload)}finally{db.close()}}
+function audit(){const s=state();assert.equal(s.data.memories.length,n);assert.equal(s.data.media.media.length,m.photos);assert.equal(sha(JSON.stringify(s.data)),m.savedDataSha);for(const e of s.data.media.media){const b=fs.readFileSync(path.join(mediaRoot,path.basename(e.path)));assert.equal(b.length,e.bytes);assert.equal(sha(b),e.sha256);}return {memories:n,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}}
+function installDb(tag){stop();const dir=path.join(out,tag);fs.mkdirSync(dir);fs.mkdirSync(path.dirname(dbfile),{recursive:true});for(const suffix of ['','-wal','-shm'])keep(dbfile+suffix,path.join(dir,dbname+suffix));fs.copyFileSync(path.join(fixture,dbname),dbfile);assert.equal(sha(fs.readFileSync(dbfile)),m.dbSha);}
+installDb('previous-db');
+fs.mkdirSync(path.dirname(mediaRoot),{recursive:true});keep(mediaRoot,path.join(out,'previous-media'));fs.cpSync(path.join(fixture,'media'),mediaRoot,{recursive:true,errorOnExist:true});
+keep(path.join(data,'Library','Caches','casitadex-thumbnails-v1'),path.join(out,'previous-thumbnails'));
+const log=o=>{let row={at:new Date().toISOString(),platform:'ios-simulator',n,...o};fs.appendFileSync(path.join(out,'samples.jsonl'),JSON.stringify(row)+'\n');console.log(JSON.stringify(row))};
+log({case:'fixture',status:'PASS',...audit(),uid,bid,bundleSha:sha(fs.readFileSync(path.join(app,'main.jsbundle')))});
+
+Message collapsed
+Show more
+10 minutes ago
+
+
+
+Claude responded: Review of the Option C native benchmark plan: methodology, readiness, fixture, and risk.
+Read and updated memory
+
+Read and updated memory
+
+Review of the Option C native benchmark plan: methodology, readiness, fixture, and risk. I have not executed anything. This is based only on the fixture script, the Maestro flow, and the harness excerpt you pasted. The harness excerpt ends at the fixture log line, so I did not see its timing or launch code.
+
+P0: blockers to the stated goal
+The flow is a functional journey, not a benchmark.
+Maestro’s assertVisible, extendedWaitUntil and tapOn poll the accessibility tree, so each step carries driver round-trips of hundreds of milliseconds.
+extendedWaitUntil returns only when it sees the element, so the measurement is “the first poll after ready”, not “ready”.
+Wall-clock time around Maestro commands cannot separate automation overhead from app latency.
+Remedy: treat Maestro as the correctness and readiness gate only, and take app-only latency from in-app or OS signals. Options, with tradeoffs:
+Option	Gain	Cost
+A. QA-package-only performance.mark or os_signpost at root mount, Home first read, quiet refresh, photo decode and nav commit, logged to a file	Cleanest app-only numbers	Changes the exact runtime, so it is no longer the 62d694 binary unless the signposts were already there
+B. Xcode Instruments (App Launch, Time Profiler, os_signpost) or xcrun simctl spawn log stream	No binary change; real launch and main-thread data	Heavier to run; simulator is not device-representative
+C. Screen recording with frame-timestamp analysis	Black-box and binary-exact	Frame-accurate only to about 16–33 ms; manual or scripted analysis
+D. Run Maestro as-is and subtract a measured no-op overhead baseline	Cheap	Only bounds the error, and the subtraction is noisy
+
+My recommendation is B plus C on the exact binary, with Maestro only as the gate.
+
+The Maestro journey uses ${COUNT}, which is never defined in what you pasted. You need to pass -e COUNT=<n>. Also, "${COUNT} results" is a regex, so 1 results would match inside 100 results, and 20 results could match inside a longer string. Anchor the expression and assert the exact string.
+Cold launch is not cold.
+stopApp plus launchApp leaves the process dead but the OS caches warm: the file cache, SQLite pages, decoded PNG and system image caches.
+Sample 1 is also contaminated by the fixture copy you just made, because the first read hits freshly written pages.
+Remedy:
+Report cold and warm launches separately.
+Discard one warm-up launch.
+Pick one baseline: reboot or erase-boot the simulator for true cold, or accept “process-cold, cache-warm” and label it that way.
+Record N of at least 5–10 per size and report median plus p90 rather than a mean.
+The thumbnail cache is moved aside only once, by the harness. The Maestro journey does not repeat that step.
+Rounds 2+ then measure warm thumbnails (casitadex-thumbnails-v1 is populated after round 1), while round 1 measures thumbnail generation.
+Decide which one you are measuring.
+If you want both, clear the cache between rounds explicitly, and also report the number of thumbnails generated.
+P1: readiness endpoints
+"Search Memories" is visible as soon as the shell mounts, so it is not a readiness signal. The notVisible: "Loading saved memories.*" check is better, but absence can mean “not rendered yet” or “finished”. Your later assertNotVisible checks have the same weakness.
+Define an unambiguous positive endpoint per surface:
+Home: loading text gone plus a stable positive element, such as the first record row, count, or an accessibilityLabel marking “Home ready after first read”.
+Quiet refresh: the endpoint must come after the first successful read, so wait on a ready marker rather than the absence of loading text.
+Photos: "View photo 1 of Benchmark item 001 full screen" appearing means the first cell exists, not that thumbnails are decoded. Add a second endpoint for the last visible cell, or a decode-complete marker.
+Find: the results count is a good logic endpoint, but not a render endpoint.
+Viewer: "Photo 1 of 2.*" plus assertNotVisible: "Unable to display..." can pass during decode. Assert a positive “photo loaded” state, not just the absence of the error.
+Nav: a tab press should be measured to the destination’s stable state, not to the element merely appearing.
+Without a positive marker, you cannot tell “instant” from “not yet rendered”.
+P1: fixture realism
+Photos are not representative.
+They are PNG, 1600×1200 and 1280×960 RGB, noise-seeded at deflate level 1. That makes them large, nearly incompressible and expensive to decode, roughly 3–6 MB each, versus iPhone HEIC/JPEG of 1–4 MB.
+The ceiling check is 10 MB per file, which is fine, but PNG decode cost and JPEG decode cost differ materially, and real photos are typically 12 MP (4032×3024).
+It is a useful stress case, not a realistic one. Say so in the report.
+Add a second fixture at 12 MP JPEG or HEIC, and EXIF orientation variants if the app handles rotation.
+The data is uniform.
+Titles are Benchmark item 001, only five locations, and no history, reminders, archived or deleted items, long text, or non-ASCII (Spanish accents are plausible for this user base).
+Find with a single result (Benchmark item 001) tests the best case. Add a broad query returning most items and a no-match query.
+Photo coverage is 80% of memories with exactly 2 photos each. Add 0, 1, and 5+ photo cases, and some memories with many photos.
+The fixture is constructed rather than app-created.
+It is inserted into SQLite directly, with initialized = '3'.
+This skips the app’s own write path: migration, media registration, thumbnail pipeline. The app may do first-run work on these records that it would not do in real use.
+Run one fixture that was created through the app (or through the exact restore path) and compare Home-read time.
+Scale ceiling. 100 records with at most 160 photos is modest given the free tier is about 20 memories and Plus is unlimited. If Plus-scale claims matter, add a 500/1000 stress run. The spec asks only for 20/50/100, so this is optional, but without it you cannot make any claim about scaling.
+Sanity check: s.data.media.media.length !== n*1.6 is only exact when n is divisible by 5, which holds for 20, 50 and 100. A cleaner check is the explicit count n - n/5 times 2.
+P1: risk to approved behavior and environment
+Harness assumptions. The pasted harness asserts the simulator name CD Native Photo Benchmark QA and the host prefix FA-MAC-DEV-01. It also asserts the main.jsbundle SHA. That is good for exactness, but the SHA covers only the JS bundle, not the native binary. Also check the Mach-O binary hash (or CFBundleVersion and the bundle’s code signature) so “exact installed binary” is verified rather than inferred. In an Expo build, an OTA update or a dev-client bundle could change what actually runs. Confirm no update channel is active.
+Data-dir swap is destructive to prior state. installDb and the media move rename previous files aside, which is good. Make sure the WAL and shm sidecars are moved together with the DB (the harness does handle this), and do not restore them mid-run.
+Draft protection is part of approved Option C behavior, but only lightly tested. The flow covers the happy path (draft, alert, resume, discard) but not:
+Draft with photos attached, which matters most for the photo-heavy case. A draft with photos has a different save path.
+Draft under memory pressure or after process kill. Add stopApp mid-draft followed by relaunch to prove the draft survives a cold launch.
+Fresh local verification before Add Memory, Add Photo Memory and Add Reminder. This is the actual Option C behavior. Time those three entry points at 100 records and verify nothing blocks input, because the flow only asserts the destination appears.
+Retry path. The flow asserts "Retry loading memories" is not visible, but never exercises it. Test it with the DB unreadable.
+Quiet refresh must not flash loading text. assertNotVisible after navigation is a point-in-time check and can miss a flicker. Use the screen recording (option C above) to verify no loading frames.
+Tap by percent coordinate. point: "50%,43%" for the title field depends on layout and will break with text size or font changes. Prefer an id or accessibility label.
+Data integrity after the run. The harness has audit(), but the flow creates and discards drafts. Run audit() again at the end and confirm savedDataSha is unchanged and draft is null. This proves the benchmark did not mutate saved data.
+P2: missing checks
+Resource metrics, not just time: peak and steady memory (a decoded 1600×1200 PNG is about 7.7 MB per bitmap, so a grid of 100 uncached can be very large), CPU, main-thread hangs, and dropped frames while scrolling Photos. Time-to-appear alone hides jank.
+Scroll and zoom performance in the Photos grid and viewer (zoom was listed as an approved feature).
+Thumbnail correctness: bounded thumbnail dimensions and file sizes, and no originals modified (policy: preserve originals). Hash the media directory before and after.
+Failure and corruption cases, especially a missing media file, since “Unable to display this photo” is asserted absent but never provoked.
+Accessibility under load: VoiceOver and maximum text size on the photo screens are still open in your notes. A simulator run can at least check labels exist at 100 records.
+Battery, thermal and storage cannot be measured on a simulator. Keep these on the device list.
+Interpretation limits (state these in the report)
+Simulator on a Mac is not device performance. It uses the host CPU, host disk and desktop-class memory, so absolute numbers will be much faster than on an iPhone and the ratios across n=20/50/100 are the only transferable signal. Never quote simulator latencies as user-facing performance, and never use them for a go or no-go on physical-device acceptance, which your notes already keep open.
+Use the scaling shape, not absolute values: does Home read, Find, or Photos grow linearly, super-linearly, or stay flat as n goes 20 → 50 → 100? Super-linear growth is the finding that matters.
+Report distributions, not single samples, and record host load (close other apps, fix the simulator’s CPU and disk state, disable Spotlight indexing on the simulator folder).
+Pass thresholds should be fixed before the run (for example, Home interactive under X ms at 100, no hang above Y ms), so results cannot be rationalized afterward. Otherwise “interpretation” turns into a post-hoc story.
+Record provenance: exact commit, bundle hash, binary hash, Xcode and simulator runtime versions, fixture dbSha, and the Maestro version, so the run can be reproduced.
+Suggested minimal change set (in priority order)
+Define COUNT and anchor the result regexes.
+Add positive readiness markers (or use accessibility labels already present) for Home, Find, Photos and viewer.
+Split measurement from gating: Maestro for correctness, Instruments or signposts or screen recording for timing.
+Separate cold and warm launches, clear thumbnails per round on purpose, and discard the first run.
+Add a draft-with-photos, kill-and-relaunch draft, and Retry case.
+Add a JPEG/HEIC 12 MP fixture and a broad Find query.
+Re-run audit() at the end and verify hashes unchanged.
+
+One decision is yours: whether you accept a small QA-only instrumentation change (option A, best data, but no longer the exact 62d694 binary) or keep the binary untouched (options B/C, less precise, exact). I would keep the binary exact and use B plus C, since your constraint is that the installed binary be exact.
+
+
+
+
+
+
+9 minutes ago
+You said: Actual evidence update (not your execution): exact embedded JS and native Mach-O hashes matched archived QA app; 20/50/100 first iOS journeys all passed, saved…
+
+Actual evidence update (not your execution): exact embedded JS and native Mach-O hashes matched archived QA app; 20/50/100 first iOS journeys all passed, saved data/media SHA audits passed; 20/50/100 second journeys also passed. 100 initial no-loading/no-retry observed ~8.9s, discard-to-editor ~8.3s on first run; 20 ~4.6s and ~2.65s, 50 ~6.4s and ~4.25s, includes Maestro overhead, not app-only. 20 third run failed because real Home showed "Saved memories could not be loaded. Try again before editing." and Retry; pre/post direct fixture audit checks all data/photos and SHA passed. Root cause unknown; source logs not yet conclusive. Exact runtime store.loaded verifies every media on first revision; commit defaults checkFiles=true, discard uses mutate/commit, checkpoints checkFiles=false. No runtime modification allowed. Independently respond to these observations: what is supported vs speculation, what corrective benchmark/probe or next recommendation? No paid use.
+
+Message collapsed
+Show more
+1 minute ago
+
+
+
+Claude responded: Bottom line: the evidence supports "identity matches, six journeys pass, and scaling is roughly linear in library size".
+Weighing explanations for the third run's failure
+
+Weighing explanations for the third run's failure
+
+Bottom line: the evidence supports “identity matches, six journeys pass, and scaling is roughly linear in library size”. It does not support calling the 20-record failure a flake, a harness artifact, or an app defect. Keep it as an open FAIL with forensics, and don’t rerun until it passes.
+
+Supported
+Binary identity: the JS and Mach-O hashes match the archived QA app, so you are testing the intended artifact.
+Six of seven journeys passed with clean data audits at 20, 50 and 100 records.
+Scaling: each step’s time is roughly linear in n, though there is only one sample per size per step.
+Initial load goes 4.6 → 6.4 → 8.9 s, about 54 ms per record, or about 34 ms per photo at 1.6 photos per record.
+Discard-to-editor goes 2.65 → 4.25 → 8.3 s, about 71 ms per record. The 50→100 slope (~81 ms) is steeper than 20→50 (~53 ms), but with n=1 I would not call that super-linear.
+The slope is the least contaminated app-side signal. Maestro overhead is mostly constant per step, so the difference across n cancels most of it. The absolute seconds do not. The caveat is that hierarchy size grows with n, which inflates Maestro polling slightly.
+The failed 20 run showed the approved Retry state. Fail-closed behavior and Retry both worked as designed.
+Speculation, not yet evidence
+That checkFiles=true causes the discard-to-editor slope. It is plausible, because the slope is per-photo-sized, but it is only a source reading until you observe the file reads.
+Any root cause for the failure. Two facts argue against pure throughput: it failed at the smallest size, and 100 passed twice. That points toward a race, leftover state, or the environment, not slow verification.
+“Persisted state is fine.” This holds only if the post-failure audit ran on the untouched failure container. If the harness reinstalled the fixture, or stop() and a WAL checkpoint ran first, the audit cannot exonerate the state at the moment of failure. Also, one failure in nine runs gives roughly a 0.3–48% plausible rate, so you cannot call it rare.
+Prioritized probes (no runtime modification)
+
+P0: forensics on the failure.
+
+Which Maestro step failed? Pull the screenshot, hierarchy dump and --debug-output.
+Was it the initial load or a later fresh-verification point (Add Memory, Add Photo Memory, Add Reminder, Home return)? The message “Try again before editing” suggests the latter.
+Capture the simulator unified log around the failure timestamp (simctl spawn <uid> log show with a process predicate).
+Check whether the failure container, including -wal and -shm, was preserved before the audit. If not, say so in the report.
+For future failures, tap Retry before anything else and record the outcome:
+Recovers on the first tap: transient.
+Never recovers until relaunch: a sticky error state in the state machine.
+Those are different bugs.
+
+P0: reproduction matrix at n=20. Use at least 30 runs per arm. A 0/30 result bounds the failure rate below about 10% at 95% confidence.
+
+(a) Launch → Home ready → stopApp, in a loop.
+(b) Add Find, Photos and the viewer.
+(c) Add draft create, discard and resume.
+(d) Add the Add Memory, Add Photo Memory and Add Reminder entry points.
+(e) Arm (d) with a 10 s idle before each stopApp, to test whether killing the app mid-background-work leaves bad state.
+
+Also run arm (d) without Maestro. Drive launch with simctl launch and capture with screenshots or recording, to separate Maestro’s stopApp/launchApp timing from the app.
+
+P1: harness controls.
+
+Confirm whether fixture DB and media are reinstalled and thumbnails cleared before every round. The excerpt only shows this at script start.
+Check for stale -wal/-shm files and leftover temp or partial thumbnail files at round start.
+Record the wall-clock time of each failure, in case anything is time-dependent.
+Log host load, and keep Spotlight off the simulator tree.
+
+P1: test the checkFiles hypothesis non-invasively.
+
+Run sudo fs_usage -w -f filesys on the simulator process during Home load and discard-to-editor. Count media files opened or read per action, and see whether it equals roughly 1.6·n.
+Separate per-file from per-byte cost with two fixtures. One has 100 records and no photos. The other has 20 records with photos about 3× larger. If text-only is flat, media verification is the cause. If large-photo 20 matches or exceeds the 100 timing, it is per-byte hashing.
+
+P2: run the app’s own validateEngSnapshot and a media check on the preserved failure snapshot, to see whether anything differs from the fixture.
+
+Interpretation and next step
+
+Option C’s fresh verification sits on the Add path, so it costs about 8 s at 100 photo-heavy records on a Mac simulator, before any phone slowdown. If that cost is O(library), it is a product risk for Plus, which is unlimited. The same fail-closed check showed a user-visible blocker once in nine runs.
+
+Since the approved behavior cannot change silently, these are alternatives for the owner on a future build:
+
+Option	Gain	Cost
+A. Entry path checks metadata and file existence/size; full hashing runs in the background or at backup	Fast entry; still catches missing files	Weaker immediate detection of silent byte corruption
+B. Cache verification by path, size and mtime, rehash only on change	Keeps full integrity; fast steady state	More complexity; trusts mtime
+C. Verify only entities the action touches	Cheapest	Global problems surface later
+D. Keep as is, add progress UI	No behavior change	Slow at scale; keeps the fail-closed exposure
+
+Separately, consider one automatic retry for transient read errors before showing the blocker. That is a behavior change, so it needs the owner’s approval. Keep the production NO-GO, and don’t quote simulator latencies as device performance.
+
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

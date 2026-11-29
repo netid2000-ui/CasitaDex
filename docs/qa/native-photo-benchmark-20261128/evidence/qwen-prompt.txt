@@ -1,0 +1,235 @@
+Independent local source review (not execution). CasitaDex native benchmark under exact Option C 62d6940, baseline evidence fc69fc2, QA harness commit 32aefc7. Review these exact scripts for correctness, timing endpoint validity, fixture checks, isolation and evidence; distinguish actual source bugs, methodological limitations and suggestions. Do not claim tests or browse; identify severity and concrete remedies. No production changes or paid tools.
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { crc32, deflateSync } from 'node:zlib';
+import { DatabaseSync } from 'node:sqlite';
+import { empty } from '../../../src/model.ts';
+import { legacyEngSnapshot, validateEngSnapshot } from '../../../src/eng-store.ts';
+const [out,nArg]=process.argv.slice(2),n=Number(nArg);
+if(process.platform!=='darwin'||!out||![20,50,100].includes(n))throw Error('Mac only: fixture.mjs NEW_DIRECTORY 20|50|100');
+mkdirSync(out);mkdirSync(join(out,'media'));
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function chunk(type,data){const t=Buffer.from(type),l=Buffer.alloc(4),c=Buffer.alloc(4);l.writeUInt32BE(data.length);c.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([l,t,data,c]);}
+function photo(seed,w,h){
+ let state=seed; const raw=Buffer.alloc((w*3+1)*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  const noise=(state>>>27)-16, i=y*(w*3+1)+1+x*3;
+  raw[i]=(x/8+y/12+seed*17+noise)&255;raw[i+1]=(x/10+y/5+seed*3+noise)&255;raw[i+2]=(x/5+y/9+seed*11+noise)&255;
+ }
+ const ih=Buffer.alloc(13);ih.writeUInt32BE(w);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=2;
+ return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',deflateSync(raw,{level:1})),chunk('IEND',Buffer.alloc(0))]);
+}
+const data=empty(),media=[],dimensions=[];
+for(let i=1;i<=n;i++){
+ const number=String(i).padStart(3,'0'),id='bench_'+number;
+ data.cards.push({id,spaceId:'home',title:'Benchmark item '+number,answer:'Synthetic household description '+number,location:'QA Room '+(i%5),notes:'Synthetic only',context:'Maintain',confidence:'Unknown',source:'QA',history:[]});
+ if(i%5===0)continue;
+ for(let j=1;j<=2;j++){
+  const pid='bench_'+n+'_'+number+'_'+j,w=j===1?1600:1280,h=j===1?1200:960,b=photo(n*1000+i*2+j,w,h);
+  if(b.length>10_000_000)throw Error('Image exceeds app limit');
+  writeFileSync(join(out,'media',pid+'.png'),b,{flag:'wx'});media.push({id:pid,cardId:id,path:'media/'+pid+'.png',mime:'image/png',bytes:b.length,sha256:hash(b)});dimensions.push({id:pid,width:w,height:h});
+ }
+}
+const s=validateEngSnapshot(legacyEngSnapshot(JSON.stringify(data),{version:2,media}));
+if(s.data.memories.length!==n||s.data.media.media.length!==n*1.6||new Set(media.map(x=>x.sha256)).size!==media.length)throw Error('Fixture count/hash mismatch');
+for(const e of media){const b=readFileSync(join(out,e.path));if(b.length!==e.bytes||hash(b)!==e.sha256)throw Error('Read-back mismatch');}
+const db=new DatabaseSync(join(out,'casitadex-development-v1.db'));db.exec('CREATE TABLE eng_state_v2(slot INTEGER PRIMARY KEY CHECK(slot=1),payload TEXT NOT NULL); CREATE TABLE eng_control_v2(key TEXT PRIMARY KEY,value TEXT NOT NULL);');db.prepare('INSERT INTO eng_state_v2 VALUES(1,?)').run(JSON.stringify(s));db.exec("INSERT INTO eng_control_v2 VALUES('initialized','3')");db.close();
+writeFileSync(join(out,'manifest.json'),JSON.stringify({memories:n,photoMemories:n*.8,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0),savedDataSha:hash(JSON.stringify(s.data)),dbSha:hash(readFileSync(join(out,'casitadex-development-v1.db'))),dimensions,media},null,2));
+console.log(JSON.stringify({n,photos:media.length,bytes:media.reduce((a,e)=>a+e.bytes,0)}));
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const [uid,root,nArg]=process.argv.slice(2),n=Number(nArg);
+assert.equal(process.platform,'darwin');assert.match(execFileSync('hostname',{encoding:'utf8'}),/^FA-MAC-DEV-01/);
+assert.ok([20,50,100].includes(n));
+const bid='com.designsbyfa.casitadex.platformqa', sim=(...args)=>execFileSync('xcrun',['simctl',...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+const listed=Object.values(JSON.parse(sim('list','devices','-j')).devices).flat().find(d=>d.udid===uid);
+assert.equal(listed?.name,'CD Native Photo Benchmark QA');assert.equal(listed.state,'Booted');
+const app=sim('get_app_container',uid,bid,'app'),data=sim('get_app_container',uid,bid,'data');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+assert.equal(sha(fs.readFileSync(path.join(app,'main.jsbundle'))),'8311f845712869d65a7f3b6f52ceb1d31f448c354ff03ce929a3bea5616c76bd');
+assert.equal(sha(fs.readFileSync(path.join(app,'CasitaDexPlatformQA'))),'825b97706bbdc10ee5cbf8991a6bfba4ccbce91b2615f5304124a847a860e726');
+assert.equal(execFileSync('/usr/libexec/PlistBuddy',['-c','Print CFBundleIdentifier',path.join(app,'Info.plist')],{encoding:'utf8'}).trim(),bid);
+const fixture=path.join(root,'fixture-'+n),m=JSON.parse(fs.readFileSync(path.join(fixture,'manifest.json'))),out=path.join(root,'ios-'+n+'-'+Date.now());
+fs.mkdirSync(out);assert.equal(m.memories,n);const dbname='casitadex-development-v1.db',docs=path.join(data,'Documents'),dbfile=path.join(docs,'SQLite',dbname),mediaRoot=path.join(docs,'casitadex-media-v2','media');
+function stop(){try{sim('terminate',uid,bid)}catch(e){if(!String(e.stderr).includes('found nothing to terminate'))throw e;}}
+function keep(p,dest){if(fs.existsSync(p))fs.renameSync(p,dest);}
+function state(){const db=new DatabaseSync(dbfile,{readOnly:true});try{return JSON.parse(db.prepare('select payload from eng_state_v2 where slot=1').get().payload)}finally{db.close()}}
+function audit(){const s=state();assert.equal(s.data.memories.length,n);assert.equal(s.data.media.media.length,m.photos);assert.equal(sha(JSON.stringify(s.data)),m.savedDataSha);for(const e of s.data.media.media){const b=fs.readFileSync(path.join(mediaRoot,path.basename(e.path)));assert.equal(b.length,e.bytes);assert.equal(sha(b),e.sha256);}return {memories:n,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}}
+function installDb(tag){stop();const dir=path.join(out,tag);fs.mkdirSync(dir);fs.mkdirSync(path.dirname(dbfile),{recursive:true});for(const suffix of ['','-wal','-shm'])keep(dbfile+suffix,path.join(dir,dbname+suffix));fs.copyFileSync(path.join(fixture,dbname),dbfile);assert.equal(sha(fs.readFileSync(dbfile)),m.dbSha);}
+installDb('previous-db');
+fs.mkdirSync(path.dirname(mediaRoot),{recursive:true});keep(mediaRoot,path.join(out,'previous-media'));fs.cpSync(path.join(fixture,'media'),mediaRoot,{recursive:true,errorOnExist:true});
+keep(path.join(data,'Library','Caches','casitadex-thumbnails-v1'),path.join(out,'previous-thumbnails'));
+const log=o=>{let row={at:new Date().toISOString(),platform:'ios-simulator',n,...o};fs.appendFileSync(path.join(out,'samples.jsonl'),JSON.stringify(row)+'\n');console.log(JSON.stringify(row))};
+log({case:'fixture',status:'PASS',...audit(),uid,bid,bundleSha:sha(fs.readFileSync(path.join(app,'main.jsbundle')))});
+appId: com.designsbyfa.casitadex.platformqa
+name: Option C photo-heavy native journey
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- assertNotVisible: "Retry loading memories"
+- tapOn: "Add Reminder"
+- assertVisible: "Reminder title (Required)"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Search Memories"
+- assertVisible:
+    id: "find-query"
+- extendedWaitUntil:
+    visible: "${COUNT} results"
+    timeout: 30000
+- takeScreenshot: full-find
+- tapOn:
+    id: "find-query"
+- inputText: "Benchmark item 001"
+- assertVisible: "1 result"
+- hideKeyboard
+- takeScreenshot: find-query
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Photos"
+- extendedWaitUntil:
+    visible: "View photo 1 of Benchmark item 001 full screen"
+    timeout: 30000
+- takeScreenshot: gallery
+- tapOn: "View photo 1 of Benchmark item 001 full screen"
+- assertVisible: "Photo 1 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-one
+- tapOn: "Next photo"
+- assertVisible: "Photo 2 of 2.*"
+- assertNotVisible: "Unable to display this photo.*"
+- takeScreenshot: photo-two
+- tapOn: "Close photo"
+- assertVisible: "View photo 1 of Benchmark item 001 full screen"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+- tapOn: "Add Memory"
+- assertVisible: "Memory name (Required)"
+- tapOn:
+    point: "50%,48%"
+- inputText: "Benchmark synthetic draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- assertVisible: "Resume draft"
+- takeScreenshot: draft-alert
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Memory"
+- assertVisible: "Resume draft"
+- tapOn: "Resume draft"
+- assertVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-resumed
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- tapOn: "Add Photo Memory"
+- assertVisible: "Unfinished memory"
+- tapOn: "Discard draft and start new"
+- assertVisible: "Memory name (Required)"
+- assertNotVisible: ".*Benchmark synthetic draft.*"
+- takeScreenshot: draft-discard-new-photo
+- tapOn: "Cancel"
+- assertVisible: "Search Memories"
+- assertNotVisible: "Loading saved memories.*"
+import fs from 'node:fs';import path from 'node:path';import {DatabaseSync} from 'node:sqlite';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const [dbfile,mediaRoot,manifest]=process.argv.slice(2);assert.equal(process.platform,'darwin');const m=JSON.parse(fs.readFileSync(manifest)),sha=b=>createHash('sha256').update(b).digest('hex');
+const db=new DatabaseSync(dbfile,{readOnly:true});const s=JSON.parse(db.prepare('select payload from eng_state_v2 where slot=1').get().payload);db.close();
+assert.equal(s.data.memories.length,m.memories);assert.equal(s.data.media.media.length,m.photos);assert.equal(sha(JSON.stringify(s.data)),m.savedDataSha);
+for(const e of s.data.media.media){const b=fs.readFileSync(path.join(mediaRoot,path.basename(e.path)));assert.equal(b.length,e.bytes);assert.equal(sha(b),e.sha256)}
+assert.notEqual(s.draft?.title,'Benchmark synthetic draft');
+console.log(JSON.stringify({status:'PASS',memories:m.memories,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,syntheticDraftRemoved:true,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}));
+"""Extract native automation-observed bounds, never app-only timings."""
+import json, sys, pathlib
+root=pathlib.Path(sys.argv[1])
+rows=[]
+for f in sorted(root.glob('maestro-*-*-r*/**/commands.json')):
+    run=f.relative_to(root).parts[0]
+    commands=json.loads(f.read_text())
+    c=[x for x in commands if next(iter(x['command'])) not in ('defineVariablesCommand','applyConfigurationCommand')]
+    def val(x):
+        d=next(iter(x['metadata'].get('evaluatedCommand',x['command']).values()))
+        selector=d.get('selector',{})
+        condition=d.get('condition',{})
+        return selector.get('textRegex') or next(iter(condition.values()),{}).get('textRegex') or selector.get('idRegex') or next(iter(condition.values()),{}).get('idRegex') or d.get('text') or d.get('point') or ''
+    def kind(x): return next(iter(x['command']))
+    def record(name,start,end):
+        span=c[start:end+1];status='PASS' if all(x['metadata']['status']=='COMPLETED' for x in span) else 'FAIL'
+        a,b=span[0]['metadata'],span[-1]['metadata']
+        rows.append(dict(run=run,case=name,status=status,ms=b['timestamp']+b.get('duration',0)-a['timestamp'] if status=='PASS' else None,first=a['sequenceNumber'],last=b['sequenceNumber'],source=str(f.relative_to(root))))
+    # Every actionable step gets a timing to its first assertion, with an explicit
+    # exception for cold launch (first visible + separate load-row/error checks).
+    seen={}
+    for i,x in enumerate(c):
+        k=kind(x);v=val(x)
+        if k=='launchAppCommand':
+            for name,j in [('cold-launch-home-visible',i+1),('cold-launch-no-loading-or-retry',i+3)]:
+                if j<len(c):record(name,i,j)
+        elif k in ('tapOnElement','inputTextCommand'):
+            j=i+1
+            if j>=len(c) or kind(c[j])!='assertConditionCommand':continue
+            while j+1<len(c) and kind(c[j+1])=='assertConditionCommand':j+=1
+            destination=val(c[j]);name=(v or 'find-query')+' -> '+destination
+            if v=='Home' and 'Loading saved memories' in destination:name='quiet-home-return (sampled)'
+            if v=='Search Memories':name='Find open to verified result count'
+            if v=='Add Photo Memory' and 'Resume draft' in destination:name='Add Photo Memory -> draft alert'
+            if v=='Discard draft and start new':name='Discard exact draft -> photo editor'
+            if v.startswith('View photo 1 of'):name='Photo viewer first with no sampled error'
+            if v=='Next photo':name='Photo viewer next with no sampled error'
+            if v=='Cancel' and 'Loading saved memories' in destination:name='Cancel -> quiet Home (sampled)'
+            seen[name]=seen.get(name,0)+1
+            record(name+' #'+str(seen[name]),i,j)
+out=root/'summary.json';out.write_text(json.dumps(rows,indent=2)+'\n')
+print('run\tcase\tstatus\tms')
+for x in rows:print(x['run'],x['case'],x['status'],x['ms'],sep='\t')
+  async function commit(before:EngSnapshot,next:EngSnapshot,recovery=true,mediaIds:string[]=[],checkFiles=true){
+    next.revision=before.revision+1;
+    const valid=validateEngSnapshot(next);
+    if(checkFiles)await verifyEngSnapshot(valid,files);
+    // Bound simultaneous snapshot, recovery and WAL writes; this is an operation estimate,
+    // not a calibrated device-pressure warning threshold.
+    const nextBytes=new TextEncoder().encode(JSON.stringify(valid)).length;
+    const previousBytes=new TextEncoder().encode(JSON.stringify(before)).length;
+    await files.capacity(nextBytes*3+previousBytes*2+65536);
+    await options.fault?.("before-state-commit");
+    await db.withExclusiveTransactionAsync(async tx=>{
+      const current=await read(tx);
+      if(JSON.stringify(current)!==JSON.stringify(before))throw Error("Collection changed; reload before retrying");
+      if(recovery)await tx.runAsync("INSERT OR REPLACE INTO eng_recovery_v2(slot,payload) VALUES(1,?)",JSON.stringify(before));
+      if(recovery){const marker=await tx.getFirstAsync<{name:string}>("SELECT name FROM sqlite_master WHERE type='table' AND name='eng_reminder_recovery_v4'");if(marker)await tx.runAsync("DELETE FROM eng_reminder_recovery_v4 WHERE slot=1");}
+      await tx.runAsync("UPDATE eng_state_v2 SET payload=? WHERE slot=1",JSON.stringify(valid));
+      for(const mediaId of mediaIds)await tx.runAsync("UPDATE eng_media_ops_v2 SET phase='committed' WHERE id=?",mediaId);
+      await markRestoreCommitted(tx,valid);
+    });
+    if(checkFiles||verifiedRevision===before.revision)verifiedRevision=valid.revision;
+  async function loaded(){
+    await init();const s=await read(db);
+    if(verifiedRevision!==s.revision){await verifyEngSnapshot(s,files);verifiedRevision=s.revision;}
+    return s;
+  }
+      if(old&&(old.id!==d.id||old.attempt!==d.attempt||old.memoryId!==d.memoryId))throw Error("Continue or discard the existing draft");
+      if(old&&(old.checkpoint>d.checkpoint||(old.checkpoint===d.checkpoint&&JSON.stringify(old)!==JSON.stringify(d))))throw Error("Stale or conflicting checkpoint");
+      if(JSON.stringify(old?.photos??[])!==JSON.stringify(d.photos))throw Error("Use photo operations to change durable draft photos");
+      next.draft=d;return commit(before,next,false,[],false);
+    }),
+    discard:(draftId:string,checkpoint:number)=>serial(()=>mutate(s=>{
+      if(!s.draft||s.draft.id!==draftId||s.draft.checkpoint!==checkpoint)throw Error("Draft changed; review before discarding");
+      s.draft=null;
+    })),
+    addPhoto:(draftId:string,bytes:Uint8Array)=>serial(async()=>{
+      const before=await loaded(),d=before.draft;
