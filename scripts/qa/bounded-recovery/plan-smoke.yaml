@@ -1,0 +1,23 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: QA17 restored collection remains at cap, accurate test plan notice
+---
+- launchApp:
+    clearState: false
+- tapOn: "Home"
+- tapOn: "Add Memory"
+- tapOn: "Resume draft"
+- assertVisible:
+    id: "memory-limit-notice"
+- assertVisible: ".*B1 blocked new memory.*"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: ".*Your free plan includes 20 saved memories.*"
+    timeout: 15000
+- takeScreenshot: blocked-save
+- tapOn: "View CasitaDex Plus"
+- scrollUntilVisible:
+    element: ".*Free memory-count limit and bounded recovery are enabled for testing.*"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: accurate-qa-preview
+- assertVisible: ".*25.99 once.*"

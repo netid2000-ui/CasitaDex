@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="CD UIUX AB QA - iOS 27.0 - 6B52F801-A406-435A-A1AE-5984E8E6F33F" tests="1" failures="1" time="31.009" timestamp="2026-11-29T17:36:50">
+    <testcase id="Delete one recovered memory via actual Find and native details" name="Delete one recovered memory via actual Find and native details" classname="Delete one recovered memory via actual Find and native details" file="scripts/qa/bounded-recovery/delete.yaml" time="31.001" timestamp="2026-11-29T17:36:50" status="ERROR">
+      <failure>Assertion is false: "Restore memory" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

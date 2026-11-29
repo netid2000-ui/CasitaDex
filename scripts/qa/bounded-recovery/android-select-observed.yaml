@@ -1,0 +1,4 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn: "CD-B1-35.cdxe"
+- runFlow: confirm-final.yaml

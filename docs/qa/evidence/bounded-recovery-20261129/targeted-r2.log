@@ -1,0 +1,27 @@
+(node:42213) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/eng-store.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ full v3 restore permits only retained counted identities, single/bulk and cold reopen (35.657917ms)
+✔ full v4 restore permits only retained counted identities, single/bulk and cold reopen (31.04675ms)
+✔ permanent removal reduces allowance; limited replacement clears metadata; local recovery restores matching allowance (29.608958ms)
+✔ old over-cap data without provenance never gains allowance automatically (23.935042ms)
+✔ full v4 prior recovery swaps bound grants with their respective snapshots (24.868875ms)
+✔ failed full v4 transaction leaves prior allowance and collection unchanged (23.047541ms)
+✔ ordinary slots never expand ceiling for unrelated identities (21.73275ms)
+✔ ordinary edit and draft checkpoint preserve allowance bound to updated snapshot (24.657291ms)
+(node:42214) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-accesspack-challenges-20261129/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the supported parsed binary archive types use existing-full recovery policy (0.258584ms)
+✔ validated full v3 backup restores 35 existing memories while offline, without granting new capacity (29.189833ms)
+✔ validated full v4 backup restores 35 existing memories while offline, without granting new capacity (24.946459ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.062708

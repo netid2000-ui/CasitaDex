@@ -1,0 +1,31 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- extendedWaitUntil:
+    visible: "Backup checked. Review before replacing your collection."
+    timeout: 90000
+- scrollUntilVisible:
+    element: ".*Any current recovery allowance is replaced.*"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
+- takeScreenshot: replacement-allowance-warning
+- runFlow:
+    when:
+      visible: "Keep current draft"
+    commands:
+      - tapOn: "Keep current draft"
+- scrollUntilVisible:
+    element: "Confirm replace with reviewed backup"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
+- runFlow:
+    when:
+      visible: "Keep current draft"
+    commands:
+      - tapOn: "Keep current draft"
+- tapOn: "Confirm replace with reviewed backup"
+- extendedWaitUntil:
+    visible: "Full collection restored and verified."
+    timeout: 90000
+- takeScreenshot: full-restored

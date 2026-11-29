@@ -1,0 +1,28 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Restore recovered memory after process restart using Recently Deleted
+---
+- launchApp:
+    clearState: false
+- tapOn: "Home"
+- tapOn: "Find"
+- tapOn: "Recently deleted"
+- extendedWaitUntil:
+    visible: "1 result"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Open regular memory B1 Synthetic 01"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: recently-deleted-copy
+- tapOn: "Open regular memory B1 Synthetic 01"
+- tapOn: "Restore memory"
+- extendedWaitUntil:
+    visible: "Edit memory"
+    timeout: 20000
+- takeScreenshot: restored-detail
+- tapOn: "‹ Results"
+- tapOn: "Active"
+- extendedWaitUntil:
+    visible: "35 results"
+    timeout: 20000
+- takeScreenshot: restored-35

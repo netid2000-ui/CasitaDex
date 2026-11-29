@@ -1,0 +1,20 @@
+{
+  "project": "casitadex",
+  "workflows": 12,
+  "uniqueTestReferences": 27,
+  "knownHistoricalFigmaReferences": 6,
+  "sourceCommands": [
+    "typecheck",
+    "test",
+    "lint"
+  ],
+  "mappedTestReferencesOutsideExistingSuite": [],
+  "nativeAcceptance": "NOT_RUN",
+  "nativeOrder": [
+    "ios-simulator",
+    "android-emulator",
+    "samsung-physical",
+    "owner-iphone"
+  ],
+  "errors": []
+}

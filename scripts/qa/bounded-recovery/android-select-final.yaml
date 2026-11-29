@@ -1,0 +1,12 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn: "Show roots"
+- extendedWaitUntil:
+    visible: "Downloads"
+    timeout: 10000
+- tapOn: "Downloads"
+- extendedWaitUntil:
+    visible: "CD-B1-35.cdxe"
+    timeout: 20000
+- tapOn: "CD-B1-35.cdxe"
+- runFlow: confirm-final.yaml

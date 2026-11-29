@@ -1,0 +1,9 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn: "Home"
+- tapOn: "Find"
+- tapOn: "Active"
+- extendedWaitUntil:
+    visible: ".*35 memories.*"
+    timeout: 12000
+- takeScreenshot: active-35

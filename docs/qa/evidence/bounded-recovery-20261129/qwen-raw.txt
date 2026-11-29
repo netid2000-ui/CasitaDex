@@ -1,0 +1,22 @@
+### Review of Francisco's Approved B: Permit for Restoration
+
+#### Challenge Data Retention
+The code ensures that only identities that were active or archived at the time of the full backup are eligible for restoration. This is a reasonable approach to prevent the restoration of deleted data. However, it might be beneficial to provide an option for users to restore deleted data if they have a valid reason, such as a legal obligation or a critical business need.
+
+#### Local Recovery/Replacement
+The code allows for local recovery and replacement of identities. This is a useful feature, but it should be clearly documented to avoid confusion. Users should be aware that replacing the collection will keep the current full state as a recoverable previous save, and any current recovery allowance will be replaced by the selected backup’s allowance.
+
+#### Ordinary Edit and Bulk Restore Logic
+The code handles ordinary edits and bulk restores logically. It ensures that only recorded recovered identities may return within the retained ceiling, which is a reasonable approach to prevent the restoration of deleted data. However, it might be beneficial to provide an option for users to bypass this restriction if they have a valid reason, such as a critical business need.
+
+#### UI Clarity and Gaps in Benign Acceptance Evidence
+The code provides clear UI messages for different scenarios, such as "Memories recovered from an over-20 full backup can return within the retained size if they were active or archived at import" and "Replacing the collection keeps the current full state as a recoverable previous save." However, there might be gaps in benign acceptance evidence, such as the lack of clear instructions on how to use the features or the lack of feedback on the status of the restoration process.
+
+#### Evidence-Based Claims vs. Uncertainty
+The code provides evidence-based claims, such as the use of JSON parsing to validate the snapshot and the use of a token for the snapshot hash. However, there might be uncertainty around the security of the token, as it is not clear how it is generated or stored.
+
+#### No Native Tests or Offensive Security Techniques
+The code does not use native tests or offensive security techniques, which is a positive aspect. However, it might be beneficial to provide an option for users to test the security of their data, such as by running a security scan or by using a security tool.
+
+#### Conclusion
+Overall, the code provides a reasonable approach to data retention, local recovery/replacement, ordinary edit and bulk restore logic, UI clarity, and gaps in benign acceptance evidence. However, there might be gaps in benign acceptance evidence and uncertainty around the security of the token. It might be beneficial to provide an option for users to bypass the restriction on restoring deleted data and to provide clear instructions on how to use the features.

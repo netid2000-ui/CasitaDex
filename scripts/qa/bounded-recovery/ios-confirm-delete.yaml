@@ -1,0 +1,8 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn:
+    point: "50%,54%"
+- extendedWaitUntil:
+    visible: "Restore memory"
+    timeout: 20000
+- takeScreenshot: deleted-detail
