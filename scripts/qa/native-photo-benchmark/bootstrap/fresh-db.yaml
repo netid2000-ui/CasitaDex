@@ -1,0 +1,15 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Fresh synthetic SQLite startup
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- assertNotVisible: "Retry loading memories"
+- assertNotVisible: "Saved memories could not be loaded.*"
+- takeScreenshot: fresh-home
+- tapOn: "Reminders"
+- takeScreenshot: fresh-reminders

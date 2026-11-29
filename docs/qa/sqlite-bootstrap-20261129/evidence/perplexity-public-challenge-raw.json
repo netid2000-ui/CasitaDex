@@ -1,0 +1,17 @@
+{
+  "site": "perplexity",
+  "title": "Independent fictional mobile database design review, no private source or app...",
+  "count": 2,
+  "answer": "Accept the warning-only stall timer for this candidate. Treat the unbounded hang as a documented liveness gap that is now observable.Challenging each position\"No material blocker\": This understates the risk. A never-settling await stalls every later caller, and the app has no recovery path other than restarting it.\"No deadline\": This is right that early release is unsafe, but it leaves the stall invisible.Reject after deadline, FIFO still held: This frees the caller's UI but not the resource. It adds a new state, \"rejected but still running\", which can mislead users into tapping Retry while the native work is still in flight. It is also a behavior change without native evidence.Warning-only: It adds no overlap and no retry. It can't fix a hang, and it only helps if someone acts on the warning.SQLite's docs say a busy handler isn't guaranteed to run when lock contention could deadlock . External locks therefore remain possible, so a stall can't be ruled out.sqliteEvidence that would reopen itA native open, close or migration call that never settles.A stall that lasts past the timer threshold.Evidence of overlap or corruption after a stall.Mandatory integrity tests (not yet run)Restore, then cold start, and check that all 20 records and 32 photo hashes are unchanged.Failed init, then Retry, then verify the hashes and the exact draft compare-and-discard behavior.Inject an unsettled native call and confirm that no second connection opens and the FIFO stays held.Run each test with an external lock held.",
+  "links": [
+    {
+      "text": "",
+      "url": "https://www.sqlite.org/c3ref/busy_handler.html"
+    },
+    {
+      "text": "sqlite",
+      "url": "https://www.sqlite.org/c3ref/busy_handler.html"
+    }
+  ],
+  "stop": false
+}

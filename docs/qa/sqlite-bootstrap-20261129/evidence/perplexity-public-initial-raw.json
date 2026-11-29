@@ -1,0 +1,16 @@
+{
+  "site": "perplexity",
+  "title": "Independent fictional mobile database design review, no private source or app...",
+  "answer": "Review of the startup design (research-based, no testing claimed). The design is mostly sound. Two credible issues are the journal-mode conversion path and the lack of any retry.Credible issuesConversion can fail without waiting. Changing a DELETE database to WAL needs a lock that other connections can block, and the busy handler isn't guaranteed to run when SQLite sees a deadlock risk . So your observed immediate lock despite the timeout fits the documented behavior. It doesn't prove this was the cause of the Android failures.sqlite+1The FIFO only serializes your own startup. It can't stop other connections, processes or restore code from holding locks. After a restore, the first conversion has no recovery path, so the error is rethrown and the user has to tap Retry.Limitations or proven defectsProven by your host test: DELETE-to-WAL can fail immediately while a competing writer is active.Not proven: the Android lock holder and the failing SQL. Those are unknown.Design limitation: \"no retry\" is a deliberate choice, not a defect. Closing the failed connection and rethrowing the original error are correct.Native testsHold a writer or reader on a DELETE database, then start. Record the result code, elapsed time and SQL for each attempt.Run restore followed by cold start 100 times, with and without a second process or connection.Confirm that WAL persists, that the busy timeout is in effect, and that the queue advances after a rejection.Confirm that 20 records and 32 photo hashes are unchanged after each failure.",
+  "links": [
+    {
+      "text": "",
+      "url": "https://www.sqlite.org/c3ref/busy_handler.html"
+    },
+    {
+      "text": "",
+      "url": "https://sqlite.org/forum/forumpost/c4dbf6ca17"
+    }
+  ],
+  "stop": false
+}

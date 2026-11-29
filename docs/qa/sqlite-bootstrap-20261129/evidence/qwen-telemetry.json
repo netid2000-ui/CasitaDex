@@ -1,0 +1,33 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "kind": "text",
+  "label": "qwen",
+  "guard": "resource guard",
+  "exit": -15,
+  "samples": [
+    {
+      "utc": "2026-11-29T08:24:22.386424+00:00",
+      "pressure": "1",
+      "swap_mib": 8206.56,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    },
+    {
+      "utc": "2026-11-29T08:24:24.469110+00:00",
+      "pressure": "1",
+      "swap_mib": 8206.56,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    },
+    {
+      "utc": "2026-11-29T08:24:26.569924+00:00",
+      "pressure": "2",
+      "swap_mib": 8535.12,
+      "loaded": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL       \nqwen2.5-coder:7b    dae161e27b0e    4.6 GB    100% GPU     2048       llamacpp    Stopping..."
+    },
+    {
+      "utc": "2026-11-29T08:24:26.605661+00:00",
+      "pressure": "2",
+      "swap_mib": 8535.12,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+Francisco's authorized independent CasitaDex review, no paid upgrade. Review the following candidate source against the exact observed synthetic Android startup logs (NativeDatabase.execAsync database is locked after legitimate restore twice; Retry recovered, all data and hashes intact). Exact failing SQL/lock holder unknown; host SQLite DELETE-to-WAL was immediately busy even timeout first, serialized writer release passed; already-WAL passed. Owner approved Option B only: serialized collection/reminder schema/journal bootstrap, early timeout, verify WAL, close failed open, safe non-sensitive diagnostic phases, NO auto retry, no media verification/cache/draft changes. Research authoritative SQLite and Expo SQLite documentation if available before reviewing. Independently challenge the actual diff including failure paths, concurrency order, stale promises and startup semantics. Distinguish proven defect, credible test gap and speculation. Give severity, exact code path, reproducible benign tests, alternatives. Do not infer release readiness/native tests. Source tests 610 passed, one historical skipped; native candidate not yet tested. Your initial position is preserved before any peer conclusions shown.
+diff --git a/src/eng-runtime.native.ts b/src/eng-runtime.native.ts
+index b74c054..233b2ae 100644
+--- a/src/eng-runtime.native.ts
++++ b/src/eng-runtime.native.ts
+@@ -5,6 +5,7 @@ import {sqliteWriteTransaction} from "./sqlite-write-transaction";
+ import Constants from "expo-constants";
+ import AsyncStorage from "@react-native-async-storage/async-storage";
+ import { openDatabaseAsync } from "expo-sqlite";
++import { sqliteBootstrap } from "./sqlite-bootstrap";
+ import { File, FileMode, Paths } from "expo-file-system";
+ import * as FileSystem from "expo-file-system/legacy";
+ import * as DocumentPicker from "expo-document-picker";
+@@ -27,12 +28,14 @@ export const engEnabled=environment==="development";
+ let pending:Promise<ReturnType<typeof createEngStore>>|undefined;
+ export function getEngStore(){
+   if(!engEnabled)return Promise.reject(Error("Full ENG is enabled only in Development"));
+-  pending??=(async()=>{
+-    const raw=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
++  pending??=sqliteBootstrap.run("collection",
++    ()=>openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true}),async(raw,step)=>{
++
+     const db:Database={execAsync:raw.execAsync.bind(raw),runAsync:raw.runAsync.bind(raw),getFirstAsync:raw.getFirstAsync.bind(raw),getAllAsync:raw.getAllAsync.bind(raw),
+       async withExclusiveTransactionAsync(fn){await sqliteWriteTransaction(raw,fn);}};
+     const legacy=sqliteRepository(db,AsyncStorage,"development");
+-    await db.execAsync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=3000;");
++    await step("collection-foreign-keys",()=>db.execAsync("PRAGMA foreign_keys=ON;"));
++    await step("collection-synchronous",()=>db.execAsync("PRAGMA synchronous=FULL;"));
+     const files={read:async(path:string)=>mediaFileByPath(path).bytes(),hash:sha256Media,
+       put:async(entry:import("./media-manifest").MediaEntry,bytes:Uint8Array)=>{
+         await requireNativeCapacity(entry.bytes+4_000_000);
+@@ -41,7 +44,7 @@ export function getEngStore(){
+       capacity:async(required:number)=>{
+         await requireNativeCapacity(required);
+       }};
+-    return createEngStore(db,files,async()=>{
++    const store=createEngStore(db,files,async()=>{
+       const data=await legacy.load();
+       const mediaTable=await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='media_v2'");
+       const rows=mediaTable?await db.getAllAsync<{id:string;card_id:string;relative_path:string;mime:string;byte_count:number;sha256:string}>("SELECT id,card_id,relative_path,mime,byte_count,sha256 FROM media_v2 ORDER BY id"):[];
+@@ -54,8 +57,10 @@ export function getEngStore(){
+       const attemptTable=await db.getFirstAsync("SELECT name FROM sqlite_master WHERE type='table' AND name='add_attempt_v1'");
+       if(attemptTable){const attempts=await db.getAllAsync<{token:string;memory_id:string}>("SELECT token,memory_id FROM add_attempt_v1");snapshot.attempts=Object.fromEntries(attempts.map(a=>[a.token,a.memory_id]));}
+       return validateEngSnapshot(snapshot);
+-    },{requireMemoryCapacity});
+-  })().catch(e=>{pending=undefined;throw e;});
++    },{requireMemoryCapacity,startupStep:step});
++    await step("collection-initialize",()=>store.initialize());
++    return store;
++  }).catch(e=>{pending=undefined;throw e;});
+   return pending;
+ }
+ export function engPhotoUri(path:string){return mediaFileByPath(path).uri;}
+diff --git a/src/eng-store.ts b/src/eng-store.ts
+index ba58f4e..7fa93ac 100644
+--- a/src/eng-store.ts
++++ b/src/eng-store.ts
+@@ -1,3 +1,4 @@
++import type {BootstrapStep} from "./sqlite-bootstrap.ts";
+ import {countedMemories} from "./plus-memory-limit.ts";
+ import {indexLocations,locationKey,sameLocation,unassignSpaceLocations} from "./locations.ts";
+ import {photoPermutation} from './photo-order.ts';
+@@ -96,7 +97,7 @@ CREATE TABLE IF NOT EXISTS eng_control_v2(key TEXT PRIMARY KEY,value TEXT NOT NU
+ CREATE TABLE IF NOT EXISTS eng_damaged_v2(id INTEGER PRIMARY KEY AUTOINCREMENT,payload TEXT NOT NULL,reason TEXT NOT NULL);`;
+ /** One serial queue for collection, draft, media, export, restore and recovery.
+  * Files are immutable and retained on uncertain outcomes; snapshot/recovery/journal owners are never swept. */
+-export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<EngSnapshot>,options:{requireMemoryCapacity?:(savedCount:number,additional?:number,action?:"save"|"restore")=>Promise<void>;now?:()=>Date;fault?:(phase:string)=>void|Promise<void>}={}) {
++export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<EngSnapshot>,options:{requireMemoryCapacity?:(savedCount:number,additional?:number,action?:"save"|"restore")=>Promise<void>;now?:()=>Date;fault?:(phase:string)=>void|Promise<void>;startupStep?:BootstrapStep}={}) {
+   const now=()=>options.now?.()??new Date();
+   function event(m:MemoryV2,type:MemoryEventKind,details:Partial<Omit<MemoryEvent,"id"|"type"|"at">>={}){
+     const at=now().toISOString();m.updatedAt=at;
+@@ -117,14 +118,15 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+   }
+   async function init(){
+     if(initialized)return;
+-    await db.execAsync(schema);
+-    const marker=await db.getFirstAsync<{value:string}>("SELECT value FROM eng_control_v2 WHERE key='initialized'");
++    const step:BootstrapStep=options.startupStep??((_phase,work)=>work());
++    await step("collection-schema",()=>db.execAsync(schema));
++    const marker=await step("collection-metadata",()=>db.getFirstAsync<{value:string}>("SELECT value FROM eng_control_v2 WHERE key='initialized'"));
+     if(marker&&marker.value!=="3")throw Error("This collection needs a newer CasitaDex build. Nothing was changed.");
+     const primary=await db.getFirstAsync<{payload:string}>("SELECT payload FROM eng_state_v2 WHERE slot=1");
+     if(primary)refuseFuture(primary.payload);
+     const recovery=await db.getFirstAsync("SELECT payload FROM eng_recovery_v2 WHERE slot=1");
+     if(!primary&&!marker&&!recovery){
+-      const initial=validateEngSnapshot(await migrate());await verifyEngSnapshot(initial,files);
++      const initial=await step("collection-migration",async()=>{const checked=validateEngSnapshot(await migrate());await verifyEngSnapshot(checked,files);return checked;});
+       await db.withExclusiveTransactionAsync(async tx=>{
+         if(!await tx.getFirstAsync("SELECT payload FROM eng_state_v2 WHERE slot=1"))
+           await tx.runAsync("INSERT INTO eng_state_v2(slot,payload) VALUES(1,?)",JSON.stringify(initial));
+@@ -252,7 +254,9 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
+             createdAt:at,updatedAt:at,...(due?{due}:{})});
+         });
+       });
+-    })),    load:()=>serial(loaded),
++    })),
++    initialize:()=>serial(init),
++    load:()=>serial(loaded),
+     checkpoint:(input:EngDraft)=>serial(async()=>{
+       const before=await loaded(),next=clone(before),d=validateEngDraft(input,before.data);
+       if(Object.hasOwn(before.attempts,d.attempt))throw Error("Draft was already saved");
+diff --git a/src/standalone-reminders.native.ts b/src/standalone-reminders.native.ts
+index 474fbd9..6cb1973 100644
+--- a/src/standalone-reminders.native.ts
++++ b/src/standalone-reminders.native.ts
+@@ -1,22 +1,21 @@
+ import { nextReminderDay, validReminderDay, type RepeatSchedule } from "./reminder-recurrence";
+ import { openDatabaseAsync } from "expo-sqlite";
++import { sqliteBootstrap } from "./sqlite-bootstrap";
+ import AsyncStorage from "@react-native-async-storage/async-storage";
+ import { reconcileReminderNotifications,readReminderAlertCoverage,readTitleBearingReminderCount } from "./reminder-alerts.native";
+ import { createLatestReminderRefresh } from "./reminder-refresh-queue";
+ export type StandaloneReminder={id:string;title:string;notes:string;memoryId?:string|null;dueDate:string;dueTime:string;repeat:RepeatSchedule;completed:boolean;createdAt:string;updatedAt:string};
+ let database:ReturnType<typeof openDatabaseAsync>|undefined;
+-async function initializeReminderDatabase(){
+- const d=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
+- try {
+- await d.execAsync("PRAGMA busy_timeout=3000;");
+- await d.execAsync("CREATE TABLE IF NOT EXISTS standalone_reminders_v1 (id TEXT PRIMARY KEY,title TEXT NOT NULL,notes TEXT NOT NULL,due_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)");
+- const columns=await d.getAllAsync<{name:string}>("PRAGMA table_info(standalone_reminders_v1)");
+- if(!columns.some(c=>c.name==="due_time"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN due_time TEXT NOT NULL DEFAULT '09:00'");
+- if(!columns.some(c=>c.name==="anchor_day"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN anchor_day INTEGER NOT NULL DEFAULT 0");
+- if(!columns.some(c=>c.name==="memory_id"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN memory_id TEXT");
+- if(!columns.some(c=>c.name==="repeat"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN repeat TEXT NOT NULL DEFAULT 'once'");
++function initializeReminderDatabase(){
++ return sqliteBootstrap.run("reminders",()=>openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true}),async(d,step)=>{
++ await step("reminder-schema",()=>d.execAsync("CREATE TABLE IF NOT EXISTS standalone_reminders_v1 (id TEXT PRIMARY KEY,title TEXT NOT NULL,notes TEXT NOT NULL,due_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)"));
++ const columns=await step("reminder-columns",()=>d.getAllAsync<{name:string}>("PRAGMA table_info(standalone_reminders_v1)"));
++ if(!columns.some(c=>c.name==="due_time"))await step("reminder-due-time",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN due_time TEXT NOT NULL DEFAULT '09:00'"));
++ if(!columns.some(c=>c.name==="anchor_day"))await step("reminder-anchor-day",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN anchor_day INTEGER NOT NULL DEFAULT 0"));
++ if(!columns.some(c=>c.name==="memory_id"))await step("reminder-memory-id",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN memory_id TEXT"));
++ if(!columns.some(c=>c.name==="repeat"))await step("reminder-repeat",()=>d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN repeat TEXT NOT NULL DEFAULT 'once'"));
+  return d;
+- }catch(error){await d.closeAsync().catch(()=>{});throw error;}
++ });
+ }
+ function db(){
+  database??=initializeReminderDatabase().catch(error=>{database=undefined;throw error;});
+
+New src/sqlite-bootstrap.ts:
+/** Coordinate only first-time connection configuration/schema work. No automatic retry. */
+export interface BootstrapConnection {
+  execAsync(sql: string): Promise<void>;
+  getFirstAsync<T>(sql: string): Promise<T | null>;
+  closeAsync(): Promise<void>;
+}
+export type BootstrapOwner = "collection" | "reminders";
+export type BootstrapPhase =
+  | "open" | "busy-timeout" | "journal-read" | "journal-enable-wal" | "journal-verify"
+  | "collection-foreign-keys" | "collection-synchronous" | "collection-schema"
+  | "collection-metadata" | "collection-migration" | "collection-initialize"
+  | "reminder-schema" | "reminder-columns" | "reminder-due-time" | "reminder-anchor-day"
+  | "reminder-memory-id" | "reminder-repeat" | "initialize" | "close-failed-open";
+export type BootstrapStep = <T>(phase: BootstrapPhase, work: () => Promise<T>) => Promise<T>;
+export type BootstrapDiagnostic = {owner: BootstrapOwner; phase: BootstrapPhase; kind: "busy-or-locked" | "sqlite" | "other"; code?: string};
+function diagnostic(owner: BootstrapOwner, phase: BootstrapPhase, error: unknown): BootstrapDiagnostic {
+  const e = error && typeof error === "object" ? error as {code?: unknown; message?: unknown} : {};
+  const code = typeof e.code === "string" && /^(?:ERR_INTERNAL_SQLITE_ERROR|SQLITE_(?:BUSY|LOCKED)(?:_[A-Z_]+)?)$/.test(e.code) ? e.code : undefined;
+  const locked = /SQLITE_(?:BUSY|LOCKED)|database (?:table )?is locked/i.test(typeof e.message === "string" ? e.message : "")
+    || Boolean(code && /^SQLITE_(?:BUSY|LOCKED)/.test(code));
+  return {owner, phase, kind: locked ? "busy-or-locked" : code ? "sqlite" : "other", ...(code ? {code} : {})};
+}
+export function createSqliteBootstrapCoordinator(report: (event: BootstrapDiagnostic) => void = () => {}) {
+  let tail: Promise<unknown> = Promise.resolve();
+  function run<C extends BootstrapConnection, T>(owner: BootstrapOwner, open: () => Promise<C>, initialize: (connection: C, step: BootstrapStep) => Promise<T>): Promise<T> {
+    const task = tail.then(async () => {
+      const step: BootstrapStep = async (phase, work) => {
+        try { return await work(); }
+        catch (error) {
+          // Only fixed phase, owner and allowlisted error code/category; no payload or raw SQL.
+          try { report(diagnostic(owner, phase, error)); } catch { /* reporting cannot mask the failure */ }
+          throw error;
+        }
+      };
+      let connection: C | undefined;
+      try {
+        connection = await step("open", open);
+        const db = connection;
+        await step("busy-timeout", () => db.execAsync("PRAGMA busy_timeout=3000;"));
+        const mode = await step("journal-read", async () => {
+          const before = await db.getFirstAsync<{journal_mode: string}>("PRAGMA journal_mode;");
+          if (typeof before?.journal_mode !== "string") throw Error("SQLite journal mode unavailable");
+          return before.journal_mode.toLowerCase();
+        });
+        if (mode !== "wal") {
+          await step("journal-enable-wal", async () => {
+            const result = await db.getFirstAsync<{journal_mode: string}>("PRAGMA journal_mode=WAL;");
+            if (result?.journal_mode?.toLowerCase() !== "wal") throw Error("SQLite WAL initialization did not complete");
+          });
+        }
+        await step("journal-verify", async () => {
+          const actual = await db.getFirstAsync<{journal_mode: string}>("PRAGMA journal_mode;");
+          if (actual?.journal_mode?.toLowerCase() !== "wal") throw Error("SQLite WAL verification failed");
+        });
+        return await step("initialize", () => initialize(db, step));
+      } catch (error) {
+        if (connection) {
+          const failed = connection;
+          try { await step("close-failed-open", () => failed.closeAsync()); } catch { /* keep original failure */ }
+        }
+        throw error;
+      }
+    });
+    tail = task.then(() => undefined, () => undefined);
+    return task;
+  }
+  return {run};
+}
+export const sqliteBootstrap = createSqliteBootstrapCoordinator(event => console.warn("CasitaDex SQLite startup", event));

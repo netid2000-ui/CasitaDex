@@ -1,0 +1,122 @@
+Final diagnostic correction review. Prior initial and challenge preserved. QA11 native exact builds: 3 mixed restore-seeded cold runs per OS including full draft/photo journey, 20/50/100 fresh DELETE fixtures per OS, all 12 PASS and active data/hash audits intact, no Retry observed in normal runs. Both OS deliberate external writer caused actual Retry, released and recovered, exact data retained. But Release QA system logs did not expose phase console warnings. Within owner-approved diagnostics/no automatic retry, QA12 adds bounded local AsyncStorage newest-eight fixed events, coalesces pending writes, no await on initialization, warning-only 15s timer (never rejects/releases queue), innermost error dedupe. Source 614 tests passed, one skip, typecheck/lint. Native QA12 build in progress; no native diagnostic claim yet. Review exact diff for privacy, liveness, no regressions, and material blockers. Challenge our decision, no paid upgrade, no native test claim.
+diff --git a/src/eng-runtime.native.ts b/src/eng-runtime.native.ts
+index 233b2ae..a03cd3d 100644
+--- a/src/eng-runtime.native.ts
++++ b/src/eng-runtime.native.ts
+@@ -5,7 +5,7 @@ import {sqliteWriteTransaction} from "./sqlite-write-transaction";
+ import Constants from "expo-constants";
+ import AsyncStorage from "@react-native-async-storage/async-storage";
+ import { openDatabaseAsync } from "expo-sqlite";
+-import { sqliteBootstrap } from "./sqlite-bootstrap";
++import { sqliteBootstrap } from "./sqlite-bootstrap-runtime.native";
+ import { File, FileMode, Paths } from "expo-file-system";
+ import * as FileSystem from "expo-file-system/legacy";
+ import * as DocumentPicker from "expo-document-picker";
+diff --git a/src/sqlite-bootstrap-runtime.native.ts b/src/sqlite-bootstrap-runtime.native.ts
+new file mode 100644
+index 0000000..075a35c
+--- /dev/null
++++ b/src/sqlite-bootstrap-runtime.native.ts
+@@ -0,0 +1,9 @@
++import AsyncStorage from "@react-native-async-storage/async-storage";
++import {createSqliteBootstrapCoordinator,createSqliteDiagnosticRecorder} from "./sqlite-bootstrap";
++// Fixed phase/category/code/timings only, newest eight events in private local storage.
++// Logging/persistence is best effort and never waits on or retries collection SQLite.
++const diagnostics=createSqliteDiagnosticRecorder((key,value)=>AsyncStorage.setItem(key,value));
++export const sqliteBootstrap=createSqliteBootstrapCoordinator(event=>{
++  diagnostics.record(event);
++  console.warn("CasitaDex SQLite startup",event);
++});
+diff --git a/src/sqlite-bootstrap.ts b/src/sqlite-bootstrap.ts
+index 296ce5c..e0432d3 100644
+--- a/src/sqlite-bootstrap.ts
++++ b/src/sqlite-bootstrap.ts
+@@ -12,25 +12,35 @@ export type BootstrapPhase =
+   | "reminder-schema" | "reminder-columns" | "reminder-due-time" | "reminder-anchor-day"
+   | "reminder-memory-id" | "reminder-repeat" | "initialize" | "close-failed-open";
+ export type BootstrapStep = <T>(phase: BootstrapPhase, work: () => Promise<T>) => Promise<T>;
+-export type BootstrapDiagnostic = {owner: BootstrapOwner; phase: BootstrapPhase; kind: "busy-or-locked" | "sqlite" | "other"; code?: string};
++export type BootstrapDiagnostic = {owner: BootstrapOwner; phase: BootstrapPhase; kind: "busy-or-locked" | "sqlite" | "other" | "stall"; code?: string; queuedMs?: number; elapsedMs?: number};
+ function diagnostic(owner: BootstrapOwner, phase: BootstrapPhase, error: unknown): BootstrapDiagnostic {
+   const e = error && typeof error === "object" ? error as {code?: unknown; message?: unknown} : {};
+-  const code = typeof e.code === "string" && /^(?:ERR_INTERNAL_SQLITE_ERROR|SQLITE_(?:BUSY|LOCKED)(?:_[A-Z_]+)?)$/.test(e.code) ? e.code : undefined;
++  const code = typeof e.code === "string" && /^(?:ERR_INTERNAL_SQLITE_ERROR|SQLITE_(?:BUSY|LOCKED|FULL|IOERR|CANTOPEN|CORRUPT|NOTADB|READONLY|PERM|PROTOCOL)(?:_[A-Z_]+)?)$/.test(e.code) ? e.code : undefined;
+   const locked = /SQLITE_(?:BUSY|LOCKED)|database (?:table )?is locked/i.test(typeof e.message === "string" ? e.message : "")
+     || Boolean(code && /^SQLITE_(?:BUSY|LOCKED)/.test(code));
+   return {owner, phase, kind: locked ? "busy-or-locked" : code ? "sqlite" : "other", ...(code ? {code} : {})};
+ }
+-export function createSqliteBootstrapCoordinator(report: (event: BootstrapDiagnostic) => void = () => {}) {
++export function createSqliteBootstrapCoordinator(report: (event: BootstrapDiagnostic) => void = () => {}, stallMs=15_000) {
+   let tail: Promise<unknown> = Promise.resolve();
+   function run<C extends BootstrapConnection, T>(owner: BootstrapOwner, open: () => Promise<C>, initialize: (connection: C, step: BootstrapStep) => Promise<T>): Promise<T> {
++    const queuedAt=Date.now();
+     const task = tail.then(async () => {
++      const started=Date.now(),queuedMs=Math.max(0,started-queuedAt);
++      let current:BootstrapPhase="open";
++      const reported=new Set<unknown>();
++      const emit=(event:BootstrapDiagnostic)=>{
++        try { report({...event,queuedMs,elapsedMs:Math.max(0,Date.now()-started)}); } catch { /* diagnostic failure cannot affect startup */ }
++      };
++      // This timer observes only. It neither rejects nor releases the queue.
++      const timer=setTimeout(()=>emit({owner,phase:current,kind:"stall"}),stallMs);
+       const step: BootstrapStep = async (phase, work) => {
++        const previous=current;current=phase;
+         try { return await work(); }
+         catch (error) {
+           // Only fixed phase, owner and allowlisted error code/category; no payload or raw SQL.
+-          try { report(diagnostic(owner, phase, error)); } catch { /* reporting cannot mask the failure */ }
++          if(!reported.has(error)){reported.add(error);emit(diagnostic(owner,phase,error));}
+           throw error;
+-        }
++        } finally { current=previous; }
+       };
+       let connection: C | undefined;
+       try {
+@@ -59,11 +69,33 @@ export function createSqliteBootstrapCoordinator(report: (event: BootstrapDiagno
+           try { await step("close-failed-open", () => failed.closeAsync()); } catch { /* keep original failure */ }
+         }
+         throw error;
+-      }
++      } finally { clearTimeout(timer); }
+     });
+     tail = task.then(() => undefined, () => undefined);
+     return task;
+   }
+   return {run};
+ }
+-export const sqliteBootstrap = createSqliteBootstrapCoordinator(event => console.warn("CasitaDex SQLite startup", event));
++/** One bounded local record of recent startup diagnostics; persistence never blocks database startup. */
++export const sqliteStartupDiagnosticKey="casitadex:sqlite-startup-diagnostics:v1";
++export function createSqliteDiagnosticRecorder(write:(key:string,value:string)=>Promise<void>){
++  let events:BootstrapDiagnostic[]=[];
++  let active:Promise<void>|undefined;
++  let dirty=false;
++  async function drain(){
++    while(dirty){
++      dirty=false;
++      try{await write(sqliteStartupDiagnosticKey,JSON.stringify({version:1,events}));}catch{/* never mask startup */}
++    }
++  }
++  function record(event:BootstrapDiagnostic){
++    events=[...events,event].slice(-8);
++    dirty=true;
++    // Coalesce while persistence is pending: at most one in-flight write and one latest snapshot.
++    start();
++  }
++  function start(){
++    if(!active)active=Promise.resolve().then(drain).finally(()=>{active=undefined;if(dirty)start();});
++  }
++  return {record,flush:()=>active??Promise.resolve()};
++}
+diff --git a/src/standalone-reminders.native.ts b/src/standalone-reminders.native.ts
+index 6cb1973..b353f34 100644
+--- a/src/standalone-reminders.native.ts
++++ b/src/standalone-reminders.native.ts
+@@ -1,6 +1,6 @@
+ import { nextReminderDay, validReminderDay, type RepeatSchedule } from "./reminder-recurrence";
+ import { openDatabaseAsync } from "expo-sqlite";
+-import { sqliteBootstrap } from "./sqlite-bootstrap";
++import { sqliteBootstrap } from "./sqlite-bootstrap-runtime.native";
+ import AsyncStorage from "@react-native-async-storage/async-storage";
+ import { reconcileReminderNotifications,readReminderAlertCoverage,readTitleBearingReminderCount } from "./reminder-alerts.native";
+ import { createLatestReminderRefresh } from "./reminder-refresh-queue";

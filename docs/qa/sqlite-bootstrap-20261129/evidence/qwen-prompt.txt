@@ -1,0 +1,56 @@
+Independent local source QA, final runtime c35f8ee. Old Android native cold Home error database is locked after valid restore; exact prior statement unknown. Approved shared SQLite startup FIFO, early timeout/read journal/enable only if needed/verify, no auto retry. QA11 12 normal native tests passed both platforms mixed restore seeded + 20/50/100 DELETE, data intact. QA12 same runtime safeguards plus warning-only stall timer and bounded local diagnostics. Exact QA12 native: both OS 20 full journey, 50/100 launch PASS and all active photo hashes intact; deliberate external writer actually caused Retry, recovered after release and persisted fixed journal-enable-wal/ERR_INTERNAL_SQLITE_ERROR events; fresh DB WAL zero records/reminders. No release claim. Code excerpts below, distinguish proven observations vs remaining risk, challenge privacy/liveness and no auto retry. Max 120 words.
+    const task = tail.then(async () => {
+      const started=Date.now(),queuedMs=Math.max(0,started-queuedAt);
+      let current:BootstrapPhase="open";
+      const reported=new Set<unknown>();
+      const emit=(event:BootstrapDiagnostic)=>{
+        try { report({...event,queuedMs,elapsedMs:Math.max(0,Date.now()-started)}); } catch { /* diagnostic failure cannot affect startup */ }
+      };
+      // This timer observes only. It neither rejects nor releases the queue.
+      const timer=setTimeout(()=>emit({owner,phase:current,kind:"stall"}),stallMs);
+      const step: BootstrapStep = async (phase, work) => {
+        const previous=current;current=phase;
+        try { return await work(); }
+        catch (error) {
+          // Only fixed phase, owner and allowlisted error code/category; no payload or raw SQL.
+          if(!reported.has(error)){reported.add(error);emit(diagnostic(owner,phase,error));}
+          throw error;
+        } finally { current=previous; }
+      };
+      let connection: C | undefined;
+      try {
+        if (connection) {
+          const failed = connection;
+          try { await step("close-failed-open", () => failed.closeAsync()); } catch { /* keep original failure */ }
+        }
+        throw error;
+      } finally { clearTimeout(timer); }
+    });
+    tail = task.then(() => undefined, () => undefined);
+    return task;
+  }
+  return {run};
+}
+/** One bounded local record of recent startup diagnostics; persistence never blocks database startup. */
+export const sqliteStartupDiagnosticKey="casitadex:sqlite-startup-diagnostics:v1";
+export function createSqliteDiagnosticRecorder(write:(key:string,value:string)=>Promise<void>){
+  let events:BootstrapDiagnostic[]=[];
+  let active:Promise<void>|undefined;
+  let dirty=false;
+  async function drain(){
+    while(dirty){
+      dirty=false;
+      try{await write(sqliteStartupDiagnosticKey,JSON.stringify({version:1,events}));}catch{/* never mask startup */}
+    }
+  }
+  function record(event:BootstrapDiagnostic){
+    events=[...events,event].slice(-8);
+    dirty=true;
+    // Coalesce while persistence is pending: at most one in-flight write and one latest snapshot.
+    start();
+  }
+  function start(){
+    if(!active)active=Promise.resolve().then(drain).finally(()=>{active=undefined;if(dirty)start();});
+  }
+  return {record,flush:()=>active??Promise.resolve()};
+}

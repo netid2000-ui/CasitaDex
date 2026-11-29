@@ -1,0 +1,473 @@
+[
+  {
+    "build": 11,
+    "case": "ios-mixed-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0202",
+    "headerAfter": "0202",
+    "junitSha256": "103f789feba83a8e51ba445cc79f5116f2c71890f948fffd6ea47f858f05016c"
+  },
+  {
+    "build": 11,
+    "case": "ios-mixed-r2",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0202",
+    "headerAfter": "0202",
+    "junitSha256": "869cb8ddbf5f0c863d10f7efcb413c173f6e17a55d26d03da66d36fdb3fd4c0c"
+  },
+  {
+    "build": 11,
+    "case": "ios-mixed-r3",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0202",
+    "headerAfter": "0202",
+    "junitSha256": "d41c83574e3648dced5fe97693fab584c8c161452b52bd931b2167299230ef57"
+  },
+  {
+    "build": 11,
+    "case": "android-mixed-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "a86a8e2b43b70977f698267b68d86c4a7596bc26f1b7332942a7f45e8a1fbdc7"
+  },
+  {
+    "build": 11,
+    "case": "android-mixed-r2",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "709c73c763c16d8077a74dc85f30c424ff62e17cb4ea4744c26c36ec9c569a3e"
+  },
+  {
+    "build": 11,
+    "case": "android-mixed-r3",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "2f8cb4108bda386625bb21bcda46021445337c25c10f42e58fbcbe006ce4c025"
+  },
+  {
+    "build": 11,
+    "case": "ios-direct-20",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "ae6941eeb4b05d35a8996578e19fc1fe37b186da86f375d899009fcc728612b6"
+  },
+  {
+    "build": 11,
+    "case": "ios-direct-50",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 50,
+      "photos": 80,
+      "bytes": 362788060,
+      "savedDataSha": "fe8576174deb27fa49df78c0be871fe07d9b419e89131a9d67bac5cd2ebd3f11",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "0dadf290a735079fb110a0297bb2d6bf98bccf3692321c12b78316d56b02670f"
+  },
+  {
+    "build": 11,
+    "case": "ios-direct-100",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 100,
+      "photos": 160,
+      "bytes": 725407482,
+      "savedDataSha": "3af70feeda1b1dd25b3d301d252c26f559b73f8b13bcee9658d38bc24eb2d2bf",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "fd1016911192f919a6945c3a4515ad69dec286ab7faec124ec6092717725a0ed"
+  },
+  {
+    "build": 11,
+    "case": "bootstrap-android-20-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "5ef72745396319894aaa5d779f410f738bd08978cc74ac875b2380cf46fa5ea4"
+  },
+  {
+    "build": 11,
+    "case": "bootstrap-android-50-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 50,
+      "photos": 80,
+      "bytes": 362788060,
+      "savedDataSha": "fe8576174deb27fa49df78c0be871fe07d9b419e89131a9d67bac5cd2ebd3f11",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "f98ac17f2b331f09c69f668b7f012214adebb93ce933e72a5be79cd9b2208008"
+  },
+  {
+    "build": 11,
+    "case": "bootstrap-android-100-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 100,
+      "photos": 160,
+      "bytes": 725407482,
+      "savedDataSha": "3af70feeda1b1dd25b3d301d252c26f559b73f8b13bcee9658d38bc24eb2d2bf",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "e4f34396aa5692988991d0edd587bf68f30548012df7a12dfa1788be026c4ab8"
+  },
+  {
+    "build": 11,
+    "case": "ios-controlled-writer",
+    "exit": 0,
+    "retryObserved": true,
+    "retryRecovered": true,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "5f96fcacc7a6152e40ddb9c9ef8f1479558bf48ed174fdc4135fc7dc87314b82"
+  },
+  {
+    "build": 11,
+    "case": "android-controlled-writer",
+    "exit": 0,
+    "retryObserved": true,
+    "retryRecovered": true,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "df1e310d52b78821a3278cc3e93e4d42ea4cc20c4b90e50afc926b13af2368c5"
+  },
+  {
+    "build": 12,
+    "case": "ios-20-journey",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerAfter": "0202",
+    "junitSha256": "aabcb7b3214657d6e99f97b0d2aaaefe7b73c33cb693dffc047aee8c98fd01b2"
+  },
+  {
+    "build": 12,
+    "case": "ios-direct-50",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 50,
+      "photos": 80,
+      "bytes": 362788060,
+      "savedDataSha": "fe8576174deb27fa49df78c0be871fe07d9b419e89131a9d67bac5cd2ebd3f11",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "23603e6bb100461112529e0d0d6f012db0248159740b14fd9a7d94ed37018e97"
+  },
+  {
+    "build": 12,
+    "case": "ios-direct-100",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 100,
+      "photos": 160,
+      "bytes": 725407482,
+      "savedDataSha": "3af70feeda1b1dd25b3d301d252c26f559b73f8b13bcee9658d38bc24eb2d2bf",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "f86c7ccff8615b5e71e56d7823bae982322fcbd9b4cc45d98ae639c98dfe9e1f"
+  },
+  {
+    "build": 12,
+    "case": "ios-controlled-writer",
+    "exit": 0,
+    "retryObserved": true,
+    "retryRecovered": true,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "diagnostic": {
+      "version": 1,
+      "events": [
+        {
+          "owner": "reminders",
+          "phase": "journal-enable-wal",
+          "kind": "busy-or-locked",
+          "code": "ERR_INTERNAL_SQLITE_ERROR",
+          "queuedMs": 3,
+          "elapsedMs": 16
+        },
+        {
+          "owner": "collection",
+          "phase": "journal-enable-wal",
+          "kind": "busy-or-locked",
+          "code": "ERR_INTERNAL_SQLITE_ERROR",
+          "queuedMs": 16,
+          "elapsedMs": 0
+        }
+      ]
+    },
+    "junitSha256": "f6843ed72f98fbe863b4ca404d687f9b58b29434e710be3fb7430d08d613195d"
+  },
+  {
+    "build": 12,
+    "case": "ios-fresh-db",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "dbState": {
+      "journal": "wal",
+      "memories": 0,
+      "photos": 0,
+      "reminder_rows": 0
+    },
+    "junitSha256": "5160ad24ab242086b32a03eb50e3e1e25fef544bc4c0aedba0f3483490af63ed"
+  },
+  {
+    "build": 12,
+    "case": "android-20-journey",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "junitSha256": "9dd35c55dbaed26acb6ee94c102a377830e207da7c6b3aff40c947ff8893eab2"
+  },
+  {
+    "build": 12,
+    "case": "bootstrap-android-50-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 50,
+      "photos": 80,
+      "bytes": 362788060,
+      "savedDataSha": "fe8576174deb27fa49df78c0be871fe07d9b419e89131a9d67bac5cd2ebd3f11",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "9afccf54eb00b6d145903638ec91ca23c2ab82baa703c20f126064a82388e918"
+  },
+  {
+    "build": 12,
+    "case": "bootstrap-android-100-r1",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "audit": {
+      "status": "PASS",
+      "memories": 100,
+      "photos": 160,
+      "bytes": 725407482,
+      "savedDataSha": "3af70feeda1b1dd25b3d301d252c26f559b73f8b13bcee9658d38bc24eb2d2bf",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "headerBefore": "0101",
+    "headerAfter": "0202",
+    "junitSha256": "c1dbf326c8a02f04f69605397adf755003556f072b0f43cc2738ab33270bd835"
+  },
+  {
+    "build": 12,
+    "case": "android-controlled-writer",
+    "exit": 0,
+    "retryObserved": true,
+    "retryRecovered": true,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "diagnostic": {
+      "version": 1,
+      "events": [
+        {
+          "owner": "reminders",
+          "phase": "journal-enable-wal",
+          "kind": "busy-or-locked",
+          "code": "ERR_INTERNAL_SQLITE_ERROR",
+          "queuedMs": 8,
+          "elapsedMs": 6
+        },
+        {
+          "owner": "collection",
+          "phase": "journal-enable-wal",
+          "kind": "busy-or-locked",
+          "code": "ERR_INTERNAL_SQLITE_ERROR",
+          "queuedMs": 7,
+          "elapsedMs": 2
+        }
+      ]
+    },
+    "junitSha256": "9feb68879eb5be91b110b8866b5717b496e738b7e47b0cb5d18ab4403a131307"
+  },
+  {
+    "build": 12,
+    "case": "android-fresh-db",
+    "exit": 0,
+    "retryObserved": false,
+    "retryRecovered": false,
+    "dbState": {
+      "journal": "wal",
+      "memories": 0,
+      "photos": 0,
+      "reminder_rows": 0
+    },
+    "junitSha256": "6d82b4792c02508d681b1c559c58f292ea143415e218e514a78e25f30bf56964"
+  }
+]

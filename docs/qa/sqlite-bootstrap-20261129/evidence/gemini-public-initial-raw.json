@@ -1,0 +1,7 @@
+{
+  "site": "gemini",
+  "title": "SQLite Startup Design Review - Google Gemini",
+  "answer": "Credible Design IssuesUnretried journal-mode transition contention: Switching from DELETE to WAL requires exclusive database access across connections and can immediately return SQLITE_BUSY despite busy_timeout when another connection/writer holds conflicting locks. Without retry/backoff, a transient external lock fails startup.In-process FIFO cannot coordinate external/restore locks: Serializing two connections in-process prevents self-collision, but cannot prevent contention from another process, lingering handles, or restore file replacement.Limitations vs. Proven DefectsLimitations (not proven bugs here): Exact failing SQL, lock holder, and root cause of the two old-app restore lock logs remain unknown; 20 records/32 photo hashes stayed intact; post-release serialization succeeded.Observed/credible failure mode: Competing writer caused immediate DELETE-to-WAL lock failure despite busy_timeout, and no automatic retry exists.Precise Native Android TestsRestore + cold open: Restore a DELETE-mode DB snapshot, launch startup, assert zero SQLITE_BUSY errors, WAL active, and all 20 records/32 hashes intact.Competing writer during transition: Hold a write lock on a DELETE-mode DB across startup, verify lock behavior vs. timeout, release lock, and assert subsequent connection opens succeed.",
+  "links": [],
+  "stop": false
+}

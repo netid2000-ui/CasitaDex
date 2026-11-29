@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "owner": "reminders",
+      "phase": "journal-enable-wal",
+      "kind": "busy-or-locked",
+      "code": "ERR_INTERNAL_SQLITE_ERROR",
+      "queuedMs": 8,
+      "elapsedMs": 6
+    },
+    {
+      "owner": "collection",
+      "phase": "journal-enable-wal",
+      "kind": "busy-or-locked",
+      "code": "ERR_INTERNAL_SQLITE_ERROR",
+      "queuedMs": 7,
+      "elapsedMs": 2
+    }
+  ]
+}

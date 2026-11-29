@@ -100,3 +100,20 @@ test('local diagnostic recorder keeps latest eight fixed events and coalesces de
  assert.equal(writes.at(-1).events.at(-1).elapsedMs,11);
  const fail=createSqliteDiagnosticRecorder(async()=>{throw Error('storage unavailable')});fail.record({owner:'collection',phase:'open',kind:'other'});await fail.flush();
 });
+test('diagnostic record is bounded to latest events of the process, not durable multi-launch history',async()=>{
+ const {createSqliteDiagnosticRecorder}=await import('../src/sqlite-bootstrap.ts');let stored;
+ const write=async(_key,value)=>{stored=JSON.parse(value)};
+ const a=createSqliteDiagnosticRecorder(write),b=createSqliteDiagnosticRecorder(write);
+ a.record({owner:'collection',phase:'open',kind:'other'});await a.flush();
+ b.record({owner:'reminders',phase:'reminder-schema',kind:'sqlite'});await b.flush();
+ assert.equal(stored.events.length,1);assert.equal(stored.events[0].owner,'reminders');
+});
+test('both native startup owners explicitly import one coordinator singleton',async()=>{
+ const {readFileSync}=await import('node:fs');
+ for(const name of ['eng-runtime.native.ts','standalone-reminders.native.ts']){
+  const source=readFileSync(new URL('../src/'+name,import.meta.url),'utf8');
+  assert.match(source,/import \{ sqliteBootstrap \} from "\.\/sqlite-bootstrap-runtime\.native"/);
+ }
+ const native=readFileSync(new URL('../src/sqlite-bootstrap-runtime.native.ts',import.meta.url),'utf8');
+ assert.equal((native.match(/export const sqliteBootstrap=createSqliteBootstrapCoordinator\(/g)||[]).length,1);
+});

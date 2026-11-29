@@ -1,0 +1,8 @@
+{
+  "site": "gemini",
+  "title": "SQLite Startup Design Review - Google Gemini",
+  "count": 2,
+  "answer": "Challenging Every Position\"No material blocker\" / \"No deadline\": Validly avoids premature queue release\u2014since SQLite C APIs (sqlite3_open, sqlite3_close) do not preemptively abort hung OS I/O, releasing the FIFO early risks concurrent initialization overlap. However, silent infinite stalls mask hangs and block user recovery.\"Accept as documented liveness gap\": Under-instrumented; leaves native stalls indistinguishable from slow init.\"Reject caller after deadline while keeping FIFO held\": Fails callers while still wedging subsequent startup callers behind an unsettled native call.Recommended Option & Reopening TriggerAccept warning-only stall timer (no early queue release) for this native test candidate. Reopen only if native testing logs a true non-settling open/close/migration or a post-restore SQLITE_BUSY where manual recovery fails.Mandatory Data-Integrity TestsPer SQLite WAL and atomic commit guarantees:Post-restore cold open: Verify WAL activation, zero SQLITE_BUSY, and intact 20 records/32 photo hashes.Competing external lock: Hold external lock past busy_timeout, release, then verify clean recovery without corruption.Draft compare-and-discard & hash verification: Confirm uncommitted/discarded drafts leave zero partial writes or hash mismatches.",
+  "links": [],
+  "stop": false
+}
