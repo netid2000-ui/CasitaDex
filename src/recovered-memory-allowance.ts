@@ -21,3 +21,6 @@ export function withinRecoveredAllowance(snapshot:EngSnapshot,additions:readonly
     current+ordinary<=Math.max(current,FREE_MEMORY_LIMIT)&&
     current+additions.length<=eligible.size;
 }
+
+export const RECOVERED_RESTORE_COPY="Memories recovered from an over-20 full backup can return within the retained size if they were active or archived at import. Memories already deleted in the backup and other memories need an available slot or verified Plus.";
+export const REPLACE_ALLOWANCE_COPY="Replacing the collection keeps the current full state as a recoverable previous save. Any current recovery allowance is replaced by the selected backup’s allowance. Recover the previous full save to return to the earlier collection and its allowance.";

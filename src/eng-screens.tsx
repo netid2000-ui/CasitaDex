@@ -1,3 +1,4 @@
+import {RECOVERED_RESTORE_COPY,REPLACE_ALLOWANCE_COPY} from "./recovered-memory-allowance";
 import {MaterialPreferencePanel} from './platform/material-preference-panel';
 import {PhotoSourceButton} from "./photo-source-button";
 import {TaxonomyPicker} from "./taxonomy-picker";
@@ -253,7 +254,7 @@ export function EngMemories(){
  <View style={[s.row,{alignItems:"center",justifyContent:"space-between"}]}><Copy kind="small">{records.length} {records.length===1?"memory":"memories"}</Copy><Button compact label={selecting?"Cancel selection":"Select memories"} onPress={()=>{setSelecting(!selecting);setSelected([]);}} /></View>{selecting?<><Copy>{selected.length} selected</Copy>{(["active","archived","recently_deleted"] as const).filter(state=>state!==f.lifecycle).map(state=><Button compact key={state} label={state==="active"?"Restore selected":state==="archived"?"Archive selected":"Delete selected"} disabled={e.busy||!selected.length} onPress={()=>bulk(state)} />)}</>:null}{records.slice(currentPage*50,(currentPage+1)*50).map(m=><View key={m.id}>{selecting?<Button compact label={`Select ${m.title}`} disabled={e.busy} selected={selected.includes(m.id)} onPress={()=>setSelected(old=>old.includes(m.id)?old.filter(id=>id!==m.id):[...old,m.id])} />:null}<MemoryLink memory={m} data={e.snapshot!.data} /></View>)}
  {e.snapshot&&!records.length?<><BrandArt name="find" size={120} /><Copy>No memories match. Try fewer words or clear filters.</Copy></>:null}
  {records.length>50?<View style={s.row}><Copy>Page {currentPage+1} of {Math.ceil(records.length/50)}</Copy><Button compact label="Previous 50 results" disabled={!currentPage} onPress={()=>setPage(currentPage-1)} /><Button compact label="Next 50 results" disabled={(currentPage+1)*50>=records.length} onPress={()=>setPage(currentPage+1)} /></View>:null}
- {f.lifecycle==="recently_deleted"?<Copy>Deleted memories and photos remain recoverable. Free plan: they do not count toward your limit. Previously recovered memories that counted toward your full backup can return within its retained size. Other restores need an available slot or verified Plus.</Copy>:null}<Status text={e.status} />
+ {f.lifecycle==="recently_deleted"?<Copy>Deleted memories and photos remain recoverable. Free plan: they do not count toward your limit. {RECOVERED_RESTORE_COPY}</Copy>:null}<Status text={e.status} />
  </Page>;
 }
 
@@ -496,7 +497,7 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
       <Copy>{incoming.source}</Copy>{incoming.reminders?<Copy>Standalone reminders in backup: {incoming.reminders.rows.length}. Confirming replaces all current standalone reminders.</Copy>:<Copy>Legacy archive: current standalone reminders will be kept.</Copy>}<Copy>{incoming.snapshot.data.memories.length} memories, {incoming.snapshot.data.media.media.length} saved photos, {incoming.snapshot.draft?"1 unfinished draft":"no unfinished draft"}, {incoming.snapshot.draft?.photos.length??0} draft photos.</Copy>
       <Copy>Active: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="active").length}; Archived: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="archived").length}; Recently Deleted: {incoming.snapshot.data.memories.filter(m=>m.lifecycle==="recently_deleted").length}.</Copy>
       {memoryLimitEnforcementEnabled&&countedMemories(incoming.snapshot.data.memories)>FREE_MEMORY_LIMIT&&plusState.entitlement!=="plus"?<Copy style={{fontWeight:"700"}}>{archiveRecoveryKind(incoming.source)==="full"?"This full backup contains more than 20 active and archived memories. You can recover and edit existing memories. If you delete a recovered active or archived memory, you can restore it within the retained collection size. New additions above 20 require verified Plus. Only restore a backup you trust; its integrity is checked, not its original owner.":"This limited backup contains more than 20 active and archived memories. Use a smaller backup or verified Plus. Your current collection is kept if restoration is blocked."}</Copy>:null}
-      <Copy>Replacing the collection keeps the current full state as a recoverable previous save.</Copy>
+      <Copy>{REPLACE_ALLOWANCE_COPY}</Copy>
       {incoming.review.draft.hasDraft?<>
         <Copy>You already have an unfinished draft. Choose which one to use.</Copy>
         {incoming.review.draft.space?<Copy>Keeping your draft also keeps Space: {incoming.review.draft.space}.</Copy>:null}

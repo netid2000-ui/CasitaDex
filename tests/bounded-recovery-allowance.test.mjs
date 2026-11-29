@@ -101,3 +101,18 @@ test('ordinary slots never expand ceiling for unrelated identities',async()=>{
  for(const m of eligible.slice(0,10))m.lifecycle='active';
  assert.equal(withinRecoveredAllowance(copy,additions,ids),false);
 });
+test('ordinary edit and draft checkpoint preserve allowance bound to updated snapshot',async()=>{
+ const backup=await fixture(),x=setup(undefined,{requireMemoryCapacity:gate()});
+ try{
+  const current=await replace(x.store,backup,4),m=current.data.memories[0];
+  const edited=await x.store.updateMemory({...m,title:'Edited recovered memory'},current.revision);
+  const allowance=JSON.parse(x.raw.prepare("SELECT value FROM eng_control_v2 WHERE key='recovered_allowance_primary'").get().value);
+  assert.equal(allowance.ids.length,35);assert.ok(allowance.ids.includes(m.id));
+  assert.equal(allowance.snapshotHash,await x.port.hash(new TextEncoder().encode(JSON.stringify(edited))));
+  await assert.rejects(add(x.store,{title:'Blocked draft'}),/20 saved memories/);
+  await x.store.lifecycle(m.id,'recently_deleted',day);
+  await x.store.lifecycle(m.id,'active',day);
+  const after=await x.store.load();assert.equal(after.data.memories.find(n=>n.id===m.id).title,'Edited recovered memory');
+  assert.equal(after.draft.title,'Blocked draft');assert.equal(countedMemories(after.data.memories),35);
+ }finally{x.close()}
+});

@@ -1,3 +1,4 @@
+import {RECOVERED_RESTORE_COPY} from "../recovered-memory-allowance";
 import {ThemeMaterial} from "../platform/theme-material";
 import {Button,useTheme} from '../ui';
 import {filterFindResults,locationAfterSpaceChange} from '../find-filters';
@@ -61,6 +62,7 @@ function NativeFind(){
    return <Button key={scope} compact label={label} selected={scope===lifecycle} onPress={()=>{if(scope!==lifecycle)router.setParams({lifecycle:scope});}}/>;
   })}
  </View>
+ {lifecycle==="recently_deleted"?<Text style={{color:colors.ink,paddingHorizontal:18,paddingVertical:8}}>{RECOVERED_RESTORE_COPY}</Text>:null}
  {error?<Text accessibilityLiveRegion='polite'>{error}</Text>:null}
  <View onLayout={event=>{listTop.current=event.nativeEvent.layout.y;}}>{snapshot && !error?<FigmaFind lifecycle={lifecycle} onClearCriteria={hasCriteria?clearCriteria:undefined} hideSearchControls onResultsLayout={y=>{resultsTop.current=y;}} query={query} onQueryChange={updateQuery} results={results} data={snapshot?.data} onOpen={id=>router.push({pathname:'/card',params:{id,origin:'find'}})} page={page} pageSize={pageSize} onPageChange={changePage} onPageSizeChange={changePageSize}/>:null}</View>
  </ScrollView>;
