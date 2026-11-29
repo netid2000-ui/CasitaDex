@@ -4,4 +4,4 @@ const db=new DatabaseSync(dbfile,{readOnly:true});const s=JSON.parse(db.prepare(
 assert.equal(s.data.memories.length,m.memories);assert.equal(s.data.media.media.length,m.photos);assert.equal(sha(JSON.stringify(s.data)),m.savedDataSha);
 for(const e of s.data.media.media){const b=fs.readFileSync(path.join(mediaRoot,path.basename(e.path)));assert.equal(b.length,e.bytes);assert.equal(sha(b),e.sha256)}
 assert.notEqual(s.draft?.title,'Benchmark synthetic draft');
-console.log(JSON.stringify({status:'PASS',memories:m.memories,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,syntheticDraftRemoved:true,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}));
+console.log(JSON.stringify({status:'PASS',memories:m.memories,photos:m.photos,bytes:m.bytes,savedDataSha:m.savedDataSha,syntheticDraftTitleAbsent:true,draft:s.draft?{id:s.draft.id,checkpoint:s.draft.checkpoint,title:s.draft.title}:null}));
