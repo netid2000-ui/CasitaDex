@@ -1,0 +1,30 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Native Android mixed JPEG PNG Full v4 restore
+---
+- tapOn: "Show roots"
+- extendedWaitUntil:
+    visible: "Downloads"
+    timeout: 10000
+- tapOn: "Downloads"
+- extendedWaitUntil:
+    visible: "CD-QA-mixed-20.cdxe"
+    timeout: 20000
+- tapOn: "CD-QA-mixed-20.cdxe"
+- extendedWaitUntil:
+    visible: "Backup checked. Review before replacing your collection."
+    timeout: 90000
+- scrollUntilVisible:
+    element: "20 memories, 32 saved photos.*"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: mixed-android-review
+- scrollUntilVisible:
+    element: "Confirm replace with reviewed backup"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- tapOn: "Confirm replace with reviewed backup"
+- extendedWaitUntil:
+    visible: "Full collection restored and verified."
+    timeout: 90000
+- takeScreenshot: mixed-android-restored

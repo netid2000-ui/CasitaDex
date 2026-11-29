@@ -1,0 +1,18 @@
+{
+  "site": "gemini",
+  "title": "iOS Photo Library QA Analysis - Google Gemini",
+  "hasChallenge": true,
+  "responseCount": 2,
+  "answer": "Challenge to Positions (SQLite Docs)Per SQLite Busy Timeout and SQLite WAL, PRAGMA busy_timeout sets a sleep/retry handler per connection, while WAL mode persists on the database file once set. However, switching journal modes, WAL recovery, or competing locks can still fail with SQLITE_BUSY even when a timeout is configured.A (Manual Retry): Safe for user state, but leaves race conditions exposed if unlogged.B (Serialized bootstrap + timeout + close on fail): Partially justified. Serializing schema/WAL setup and setting busy_timeout upfront reduces races, but cannot guarantee zero SQLITE_BUSY during mode changes or recovery.C (Bounded auto-retry): Risky without statement/error-code specificity; blind retries can mask deadlocks or transaction state issues.Signposts & read-only profiling: Helpful context, but neither identifies the exact failing statement or write contention.Unproven & Native VerificationExact failing SQL, lock holder, and whether Android hits WAL transition, schema DDL, or normal writes remain unproven.Bootstrap + busy_timeout + explicit error logging (log statement, extended code, and read/write integrity). Risk: Hides underlying contention if timeout is too long.Single-writer queue or BEGIN IMMEDIATE for writes. Risk: Write serialization latency.Decisive native verification plan: Log exact failing NativeDatabase.execAsync statements and error codes across cold Android/iOS launches with hash checks on media files and atomic/exact draft state guards\u2014no actual test claimed.Recommend Option 1 paired with invariant guards keeping original media immutable and drafts intact.",
+  "links": [
+    {
+      "text": "SQLite Busy Timeout",
+      "url": "https://www.sqlite.org/c3ref/busy_timeout.html"
+    },
+    {
+      "text": "SQLite WAL",
+      "url": "https://www.sqlite.org/wal.html"
+    }
+  ],
+  "stop": false
+}

@@ -1,0 +1,12 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Scroll backup restore action clear of bottom navigation
+---
+- swipe:
+    start: "50%,70%"
+    end: "50%,30%"
+    duration: 600
+- takeScreenshot: choose-backup-visible
+- tapOn: "Choose backup to review"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: picker-after-tap

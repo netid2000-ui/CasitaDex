@@ -1,0 +1,26 @@
+{
+  "site": "perplexity",
+  "title": "Independent mobile QA research exercise about a fictional offline photo...",
+  "hasChallenge": true,
+  "responseCount": 2,
+  "answer": "Verdict: B is justified as a hypothesis-driven hardening step, not as a proven fix. The evidence is circumstantial: the exact failing statement was never logged.ChallengesA leaves a startup race in place. Your host test shows the DELETE-to-WAL switch failing immediately even with a timeout set first. That fits SQLite's note that a busy handler isn't guaranteed to be invoked when waiting could deadlock, and that setting a timeout replaces any earlier handler. So B's \"timeout first\" ordering is necessary but not sufficient.B is plausible because WAL is a persistent journal mode that can be set once. Serializing that switch removes the contention. It can't fix other locks, because WAL can still return SQLITE_BUSY in some cases.C is only a mitigation. A retry can mask the cause, and repeating a non-idempotent write could duplicate or corrupt data. Allow it only for idempotent operations.UnprovenWhich statement failed.Whether Android's actual driver behaves like the host test.Whether the iOS error has the same cause.Decisive native verificationLog the statement, the SQLite result code, the journal mode, and which connection ran it.Run repeated cold launches on a native Android build with an injected competing writer, both before and after B.After each run, check that the 20 records and 32 hashes are unchanged and that drafts are byte-identical.Ship B with those guards, and treat C as a fallback.",
+  "links": [
+    {
+      "text": "isn't guaranteed to be invoked",
+      "url": "https://www.sqlite.org/c3ref/busy_handler.html"
+    },
+    {
+      "text": "replaces any earlier handler",
+      "url": "https://www.sqlite.org/c3ref/busy_handler.html"
+    },
+    {
+      "text": "WAL",
+      "url": "https://sqlite.org/wal.html"
+    },
+    {
+      "text": "some cases",
+      "url": "https://sqlite.org/wal.html"
+    }
+  ],
+  "stop": false
+}

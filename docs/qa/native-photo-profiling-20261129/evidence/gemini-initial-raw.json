@@ -1,0 +1,16 @@
+{
+  "site": "gemini",
+  "title": "iOS Photo Library QA Analysis - Google Gemini",
+  "answer": "Supported vs. UnresolvedSupported: Three cold simulator launches with 20 records/32 PNGs passed without reproducing the prior Home error. In the Instruments trace, 32 original-file reads totaled 145,081,254 logical bytes between 2.291s and 3.319s (1.028s span), with read syscalls summing to 0.0132s.Unresolved: App-only latency, root cause of the intermittent Home error, lifecycle state transitions (empty export; tool warnings), and 100-record timings (~12.54s iOS, ~13.39s Android ready; 8.64s, 11.94s draft discard) confounded by automation overhead.Next StepsIsolated signposts & clean traces: Instrument launch/discard intervals with os_signpost and run unautomated traces without tool warnings. Risk: Overhead or simulator variance.Error & lifecycle fault injection: Reproduce transient Home failures and verify Retry preserves originals and exact drafts. Risk: Flaky reproduction; missed edge states.Thumbnail/paging pipeline audit: Check decoding/main-thread work outside the 0.0132s read syscalls. Risk: Premature caching compromising originals/drafts.Recommendation: Run clean, signposted traces (#1) before optimizing, keeping original files immutable and draft discard atomic/exact.Refs: Apple Instruments Tutorials, Reducing App Launch Time.",
+  "links": [
+    {
+      "text": "Apple Instruments Tutorials",
+      "url": "https://developer.apple.com/tutorials/instruments"
+    },
+    {
+      "text": "Reducing App Launch Time",
+      "url": "https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time"
+    }
+  ],
+  "stop": false
+}

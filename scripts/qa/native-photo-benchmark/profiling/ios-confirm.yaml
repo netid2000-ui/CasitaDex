@@ -1,0 +1,24 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Select exact observed native file icon and confirm synthetic restore
+---
+- tapOn:
+    point: "18%,28%"
+- extendedWaitUntil:
+    visible: "Backup checked. Review before replacing your collection."
+    timeout: 45000
+- scrollUntilVisible:
+    element: "20 memories, 32 saved photos.*"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- takeScreenshot: mixed-review
+- scrollUntilVisible:
+    element: "Confirm replace with reviewed backup"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- tapOn: "Confirm replace with reviewed backup"
+- extendedWaitUntil:
+    visible: "Full collection restored and verified."
+    timeout: 90000
+- takeScreenshot: mixed-restored

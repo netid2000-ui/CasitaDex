@@ -1,0 +1,18 @@
+{
+  "target_fs_rows": 6228,
+  "media_syscalls": {
+    "open": 32,
+    "sys_fstat64": 32,
+    "read": 32,
+    "sys_close": 32
+  },
+  "logical_read_bytes": 145081254,
+  "unique_media_files_read": 32,
+  "expected_files": 32,
+  "exact_filename_set": true,
+  "expected_media_bytes": 145081254,
+  "first_media_operation_trace_s": 2.291404333,
+  "last_media_operation_trace_s": 3.31881775,
+  "sum_read_syscall_durations_s": 0.01319121,
+  "sqlite_path_rows": 237
+}

@@ -1,0 +1,51 @@
+Independent local source QA. Exact runtime 62d6940. Native Android restore of 20 synthetic memories/32 JPEG+PNG files passed byte audit. Cold Home failed twice, actual ReactNativeJS log: Home store load failed; NativeDatabase.execAsync rejected, database is locked (ERR_INTERNAL_SQLITE_ERROR). Actual Retry recovered and 20 results/photos remained intact. iOS earlier error not reproduced now. Exact failing SQL statement not logged. App Launch trace separate: all 32 PNGs read at startup (145 MB logical) in 1.027s span, 0.0132s sum read syscall, no causal proof. Benign Mac SQLite host harness: DELETE mode held writer + PRAGMA journal_mode=WAL failed immediately with database locked whether timeout set first or last; existing WAL both orders succeeded after writer released. Native Expo race not reproduced by host alone.
+Exact source snippets:
+export function getEngStore(){
+  if(!engEnabled)return Promise.reject(Error("Full ENG is enabled only in Development"));
+  pending??=(async()=>{
+    const raw=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
+    const db:Database={execAsync:raw.execAsync.bind(raw),runAsync:raw.runAsync.bind(raw),getFirstAsync:raw.getFirstAsync.bind(raw),getAllAsync:raw.getAllAsync.bind(raw),
+      async withExclusiveTransactionAsync(fn){await sqliteWriteTransaction(raw,fn);}};
+    const legacy=sqliteRepository(db,AsyncStorage,"development");
+    await db.execAsync("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=3000;");
+    const files={read:async(path:string)=>mediaFileByPath(path).bytes(),hash:sha256Media,
+      if(attemptTable){const attempts=await db.getAllAsync<{token:string;memory_id:string}>("SELECT token,memory_id FROM add_attempt_v1");snapshot.attempts=Object.fromEntries(attempts.map(a=>[a.token,a.memory_id]));}
+      return validateEngSnapshot(snapshot);
+    },{requireMemoryCapacity});
+  })().catch(e=>{pending=undefined;throw e;});
+let database:ReturnType<typeof openDatabaseAsync>|undefined;
+async function initializeReminderDatabase(){
+ const d=await openDatabaseAsync("casitadex-development-v1.db",{useNewConnection:true});
+ try {
+ await d.execAsync("PRAGMA busy_timeout=3000;");
+ await d.execAsync("CREATE TABLE IF NOT EXISTS standalone_reminders_v1 (id TEXT PRIMARY KEY,title TEXT NOT NULL,notes TEXT NOT NULL,due_date TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)");
+ const columns=await d.getAllAsync<{name:string}>("PRAGMA table_info(standalone_reminders_v1)");
+ if(!columns.some(c=>c.name==="due_time"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN due_time TEXT NOT NULL DEFAULT '09:00'");
+ if(!columns.some(c=>c.name==="anchor_day"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN anchor_day INTEGER NOT NULL DEFAULT 0");
+ if(!columns.some(c=>c.name==="memory_id"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN memory_id TEXT");
+ if(!columns.some(c=>c.name==="repeat"))await d.execAsync("ALTER TABLE standalone_reminders_v1 ADD COLUMN repeat TEXT NOT NULL DEFAULT 'once'");
+ return d;
+ }catch(error){await d.closeAsync().catch(()=>{});throw error;}
+}
+function db(){
+ database??=initializeReminderDatabase().catch(error=>{database=undefined;throw error;});
+ return database;
+  useEffect(()=>{
+    let active=true;
+    const refreshAlerts=()=>{void listStandaloneReminders().catch(()=>{});};
+    refreshAlerts();
+    const foreground=AppState.addEventListener("change",state=>{if(state==="active")refreshAlerts();});
+  async function loaded(){
+    await init();const s=await read(db);
+    if(verifiedRevision!==s.revision){await verifyEngSnapshot(s,files);verifiedRevision=s.revision;}
+    return s;
+  }
+  async function mutate(fn:(s:EngSnapshot)=>void|Promise<void>,recovery=true){
+    const before=await loaded(),next=clone(before);await fn(next);return commit(before,next,recovery);
+  }
+    }),
+    discard:(draftId:string,checkpoint:number)=>serial(()=>mutate(s=>{
+      if(!s.draft||s.draft.id!==draftId||s.draft.checkpoint!==checkpoint)throw Error("Draft changed; review before discarding");
+      s.draft=null;
+
+Separately state confirmed symptom, plausible vs unproven contention path, recommend 2 alternatives and decisive native verification. Do not relax photo SHA/draft compare guards, change user data, claim exact failing statement, or claim tests not executed. Max 150 words.

@@ -1,0 +1,38 @@
+{
+  "sqlite_version": "3.54.0",
+  "scope": "Mac host harness only; synthetic database, competing writer, no Expo/native inference",
+  "cases": [
+    {
+      "initial_mode": "DELETE",
+      "order": "timeout-last",
+      "failed_at": "PRAGMA journal_mode=WAL",
+      "error": "database is locked",
+      "elapsed_s": 0.0,
+      "preserved_row": true
+    },
+    {
+      "initial_mode": "DELETE",
+      "order": "timeout-first",
+      "failed_at": "PRAGMA journal_mode=WAL",
+      "error": "database is locked",
+      "elapsed_s": 0.0,
+      "preserved_row": true
+    },
+    {
+      "initial_mode": "WAL",
+      "order": "timeout-last",
+      "failed_at": null,
+      "error": null,
+      "elapsed_s": 0.282,
+      "preserved_row": true
+    },
+    {
+      "initial_mode": "WAL",
+      "order": "timeout-first",
+      "failed_at": null,
+      "error": null,
+      "elapsed_s": 0.292,
+      "preserved_row": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "site": "perplexity",
+  "title": "Independent mobile QA research exercise about a fictional offline photo...",
+  "answer": "Bottom line: the evidence supports \"launch and load worked in a simulator, and the media reads look small.\" It doesn't support a cause for the slowness or the earlier error.SupportedThree cold simulator launches passed with 20 records and 32 PNGs.The trace shows 32 reads, about 145 MB, within a window of about 1.03s (2.291s to 3.319s). The read syscalls summed to 0.0132s. So raw file reads are unlikely to explain the 12.54s and 13.39s ready times.UnresolvedThe cause of the earlier Home error. It wasn't reproduced, and Retry only shows it was recoverable.App-only timing. The 100-record samples include automation overhead, and the iOS and Android figures aren't comparable.Lifecycle data. That export was empty and the tool reported warnings, so the trace is incomplete.Device behavior. Everything above ran in a simulator.OptionsApple's launch-time guide uses the App Launch template, which records a time profile and thread states.Re-trace with Time Profiler. Apple's performance guide recommends it for hangs. The risk is more tool noise. It's read-only, so media and drafts stay safe.Add XCTest metrics. XCTApplicationLaunchMetric and measure(metrics:) give repeatable baselines. The risk is overhead in the UI-test path.Add logging and fault injection around the Home load and retry. It can find the cause of the error, but any change to code on the load path could affect media or drafts.RecommendationDo option 2 first, then option 1, both read-only. Use synthetic data and compare file checksums and exact draft contents before and after each run. Hold off on option 3 until the error reproduces. Repeat on a physical device.",
+  "links": [
+    {
+      "text": "launch-time guide",
+      "url": "https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time"
+    },
+    {
+      "text": "performance guide",
+      "url": "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance"
+    },
+    {
+      "text": "XCTApplicationLaunchMetric",
+      "url": "https://developer.apple.com/documentation/xctest/performance-tests"
+    },
+    {
+      "text": "measure(metrics:)",
+      "url": "https://developer.apple.com/documentation/xcode/writing-and-running-performance-tests"
+    }
+  ],
+  "stop": false
+}

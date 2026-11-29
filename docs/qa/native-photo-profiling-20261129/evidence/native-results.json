@@ -1,0 +1,188 @@
+[
+  {
+    "case": "direct-20-r1",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "b326abffb928997d82c6de711dce08fb78b1e91e1a7b79def1e4dd0dfbc3d352"
+  },
+  {
+    "case": "direct-20-r2",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "3410ed12fad0a29980c626f4012d5c45e87593cd7996fefa56d7c5b9525a6050"
+  },
+  {
+    "case": "direct-20-r3",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 145081254,
+      "savedDataSha": "77976dd1cbf4f09901d40166dd892f8707e1445bb970b36559fc3e7d19b6e137",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "4909426772b4c7eb856c422d309c26d0b6645adb4a6754959e17aaec03ae4524"
+  },
+  {
+    "case": "mixed/restore-open",
+    "exit": 0,
+    "retry_observed": false,
+    "junit_sha256": "d6ce4178730fa909582286815e8883cf0e83b42349ab079bd025a4f331d1879c"
+  },
+  {
+    "case": "mixed/restore-open-r2",
+    "exit": 0,
+    "retry_observed": false,
+    "junit_sha256": "ce0348d58cc6d4dd002ec5cb96ba5a32d3afff3369c858790aa28ca68fc45950"
+  },
+  {
+    "case": "mixed/restore-browse",
+    "exit": 0,
+    "retry_observed": false,
+    "junit_sha256": "69b130fc3668d6f101a0f6bc27acd4f7c8020557f3893f517ae5c618233f9598"
+  },
+  {
+    "case": "mixed/restore-confirm",
+    "exit": 1,
+    "retry_observed": false,
+    "junit_sha256": "f9d3fc7f8ea986c757ff944a0259d3293721b2e51d0da13b13400e71055dc1e4"
+  },
+  {
+    "case": "mixed/restore-confirm-r2",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "d6cc0ca2a24c48220ba39dbc113bf73bb78c583fb82f49b5603e94542f5f30e7"
+  },
+  {
+    "case": "mixed/relaunch-1",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "fb2b6647473b8922dd8780c39deb3aac673945647c83de6fa9b6e33aed56c4c8"
+  },
+  {
+    "case": "mixed/relaunch-2",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "8b04be766aa6cf0a8e4e770a7e9ad826c86dd57359023e56b33570c5ca583797"
+  },
+  {
+    "case": "mixed/relaunch-3",
+    "exit": null,
+    "blocked": "Pressure warning",
+    "retry_observed": false
+  },
+  {
+    "case": "android/restore-open",
+    "exit": 0,
+    "retry_observed": false,
+    "junit_sha256": "0d1b9d1d6500b08b2c77b58eb79e379f3dfb8fcbd6d922891a9fbd50baf3ccaf"
+  },
+  {
+    "case": "android/restore-confirm",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "5adbb6b4c00e4ede8abedfa3e06344aa815b4d03b099fc0057b2fa6f1deca4c4"
+  },
+  {
+    "case": "android/relaunch-journey",
+    "exit": 1,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "ae0784387007bcc1a605f1ddc5d3ecd70db4bef51c66903b069d9f4601d760b1"
+  },
+  {
+    "case": "android/retry-1",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": false,
+    "junit_sha256": "f5c4ca711102ac83d08673b6361b0300a969f43218af093017d187faaf0d570a"
+  },
+  {
+    "case": "android/retry-2",
+    "exit": 0,
+    "audit": {
+      "status": "PASS",
+      "memories": 20,
+      "photos": 32,
+      "bytes": 78717314,
+      "savedDataSha": "2a127782a2269829808e7174f7540b592571316924090c6d2a116c69d2402d95",
+      "syntheticDraftTitleAbsent": true,
+      "draft": null
+    },
+    "retry_observed": true,
+    "junit_sha256": "ed73663e93cb83a5b50d1463c7c25313b5efdd8933e9e79865472292679e3075"
+  }
+]

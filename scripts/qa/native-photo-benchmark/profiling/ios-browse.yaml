@@ -1,0 +1,11 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Browse local Files on dedicated simulator
+---
+- tapOn: "Browse"
+- extendedWaitUntil:
+    visible: "On My iPhone"
+    timeout: 10000
+- tapOn: "On My iPhone"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: local-files

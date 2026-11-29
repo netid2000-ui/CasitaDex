@@ -1,0 +1,33 @@
+{
+  "model": "gemma4:e2b-it-q4_K_M",
+  "kind": "text",
+  "label": "gemma",
+  "guard": "resource guard",
+  "exit": -15,
+  "samples": [
+    {
+      "utc": "2026-11-29T07:30:27.570098+00:00",
+      "pressure": "1",
+      "swap_mib": 8084.81,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    },
+    {
+      "utc": "2026-11-29T07:30:29.638222+00:00",
+      "pressure": "1",
+      "swap_mib": 8084.81,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    },
+    {
+      "utc": "2026-11-29T07:30:31.756549+00:00",
+      "pressure": "2",
+      "swap_mib": 8084.81,
+      "loaded": "NAME                    ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL       \ngemma4:e2b-it-q4_K_M    b37049369adf    256 MB    100% GPU     2048       llamacpp    Stopping..."
+    },
+    {
+      "utc": "2026-11-29T07:30:31.934011+00:00",
+      "pressure": "2",
+      "swap_mib": 8084.81,
+      "loaded": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    }
+  ]
+}
