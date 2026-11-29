@@ -111,3 +111,15 @@ test('vanished draft cannot be resumed or discarded from old alert',async()=>{
  h.alerts[0][2][1].onPress();await settle();h.resolve(2,snap());await settle();
  assert.deepEqual(h.routes,[]);assert.deepEqual(h.discards,[]);assert.equal(h.home().actionBusy,false);
 });
+test('actual FigmaHome commands expose disabled/busy state and remain layout-stable',()=>{
+ const source=readFileSync(new URL('../src/figma-first/FigmaHome.tsx',import.meta.url),'utf8');
+ const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
+ const exports={},react={createElement:(type,props,...children)=>({type,props:{...props,children}})};
+ const colors={paper:'paper',ink:'ink',focus:'focus',accent:'accent',separator:'separator'};
+ const modules={react,'react-native':{Image:'Image',Pressable:'Pressable',Text:'Text',View:'View'},'../ui':{useTheme:()=>({colors}),Copy:'Copy'},'../state':{useData:()=>({large:false})},'../theme':{editorialFonts:{heading:'heading',body:'body'}}};
+ vm.runInNewContext(js,{exports,require:key=>key.includes('home-botanical.png')?1:modules[key]});
+ const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];
+ function controls(busy){return nodes(exports.FigmaHome({actionBusy:busy,draftPending:false,onAction(){},onFind(){},onSettings(){}})).filter(n=>n.type==='Pressable').map(n=>({label:n.props.accessibilityLabel,disabled:n.props.disabled,state:n.props.accessibilityState,style:typeof n.props.style==='function'?n.props.style({pressed:false}):n.props.style}));}
+ const idle=controls(false),busy=controls(true);assert.equal(idle.length,4);assert.equal(busy.length,4);
+ for(let i=0;i<busy.length;i++){assert.equal(busy[i].label,idle[i].label);assert.equal(busy[i].disabled,true);assert.equal(busy[i].state.disabled,true);assert.equal(busy[i].style.opacity,0.55);assert.equal(idle[i].disabled,false);assert.equal(idle[i].style.opacity,1);assert.equal(busy[i].style.minHeight,idle[i].style.minHeight);if(i>0)assert.equal(busy[i].state.busy,true);}
+});
