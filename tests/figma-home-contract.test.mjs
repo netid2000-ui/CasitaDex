@@ -28,7 +28,7 @@ test('Figma-first Home never exposes an unfinished draft card or delete control'
  const home=read('../src/figma-first/FigmaHome.tsx');
  const entry=read('../src/app/index.tsx');
  assert.doesNotMatch(home,/Unfinished Memory|Resume Draft|Delete Draft|draft\.title/);
- assert.match(entry,/const draft=snapshot\?\.draft/);
+ assert.match(entry,/const draft=fresh\.draft/);
  assert.match(entry,/Resume draft/);
  assert.match(entry,/Discard draft and start new/);
 });

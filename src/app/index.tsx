@@ -1,7 +1,7 @@
 import {beginFreshFind} from "../find-context";
 import Constants from "expo-constants";
 import {qaIllustrationBytes} from '../qa-illustration-bytes';
-import React,{useCallback,useState} from 'react';
+import React,{useCallback,useRef,useState} from 'react';
 import {Alert,ScrollView} from 'react-native';
 import {router,useFocusEffect} from 'expo-router';
 import {getEngStore} from '../eng-runtime';
@@ -9,58 +9,107 @@ import {Button,Copy,useTheme} from '../ui';
 import {FigmaHome} from '../figma-first/FigmaHome';
 import type {EngSnapshot} from '../eng-types';
 import type {HomeActionKind} from '../figma-first/HomeActionCard';
+import {createHomeRefreshGate,sameHomeDraft,type HomeRead,type HomeCommand} from '../home-refresh-gate';
+
 function FigmaNativeHome(){
  const [snapshot,setSnapshot]=useState<EngSnapshot|null>(null);
  const [error,setError]=useState('');
  const [loadAttempt,setLoadAttempt]=useState(0);
  const [loading,setLoading]=useState(true);
+ const [actionBusy,setActionBusy]=useState(false);
+ const verified=useRef<EngSnapshot|null>(null);
+ const gate=useRef(createHomeRefreshGate());
  const {colors}=useTheme();
+ const publish=useCallback((read:HomeRead,loaded:EngSnapshot,message='')=>{
+  if(!gate.current.isCurrentRead(read))return;
+  verified.current=loaded;setSnapshot(loaded);setError(message);setLoading(false);
+ },[]);
+ const publishFailure=useCallback((read:HomeRead,message:string)=>{
+  if(!gate.current.isCurrentRead(read))return;
+  // The last verified snapshot is presentation only; commands never use it for authority.
+  setError(message);setLoading(false);
+ },[]);
  useFocusEffect(useCallback(()=>{
-  let active=true;
-  setLoading(true);setError('');
+  const owner=gate.current.enter(),read=gate.current.beginRead(owner);
+  setActionBusy(false);setLoading(verified.current===null);
   void (async()=>{
-   let store:Awaited<ReturnType<typeof getEngStore>>, loaded:EngSnapshot;
+   let store:Awaited<ReturnType<typeof getEngStore>>,loaded:EngSnapshot;
    try {store=await getEngStore();loaded=await store.load();}
-   catch(error){console.warn('Home store load failed',loadAttempt,error);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}return;}
-   if(active){setSnapshot(loaded);setError('');setLoading(false);}
-   if(Constants.expoConfig?.extra?.parityQaSeed===true){
+   catch(error){console.warn('Home store load failed',loadAttempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
+   publish(read,loaded);
+   if(Constants.expoConfig?.extra?.parityQaSeed===true&&gate.current.isCurrentRead(read)){
     try {
      if(!loaded.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();loaded=await store.load();}
      const fixtures=[{id:"sb26qa_001",image:"home"},{id:"sb26qa_007",image:"find"},{id:"sb26qa_013",image:"backup"}];
-     for(const item of fixtures){const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
-     if(active)setSnapshot(loaded);
+     for(const item of fixtures){if(!gate.current.isCurrentRead(read))return;const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
+     publish(read,loaded);
     }catch(error){
      console.warn('Home QA fixture preparation failed',error);
-     try {const refreshed=await store.load();if(active){setSnapshot(refreshed);setError('Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}}
-     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);if(active){setSnapshot(null);setError('Saved memories could not be loaded. Try again before editing.');setLoading(false);}}
+     try {const refreshed=await store.load();publish(read,refreshed,'Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}
+     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');}
     }
    }
   })();
-  return ()=>{active=false;};
- },[loadAttempt]));
+  return ()=>{gate.current.leave(owner);};
+ },[loadAttempt,publish,publishFailure]));
+ const finish=(owner:HomeCommand)=>{if(gate.current.finishCommand(owner))setActionBusy(false);};
  const action=(kind:HomeActionKind)=>{
-  if(loading||!snapshot){Alert.alert(loading?'Loading saved memories':'Memories not loaded',loading?'Please wait until your saved memories are loaded.':'Try loading saved memories before editing.');return;}
-  if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
+  const owner=gate.current.beginCommand();if(!owner)return;
+  setActionBusy(true);
+  const read=gate.current.beginRead(owner.focus);
+  const fail=(message:string)=>{if(gate.current.ownsCommand(owner)){publishFailure(read,message);finish(owner);}};
   const target=kind==='photo'?'/add?mode=photo':'/add';
-  const draft=snapshot?.draft;
-  if(!draft){router.push(target);return;}
-  Alert.alert('Unfinished memory', 'A draft is saved on this device. Resume it, or discard it before starting a new memory. Saved memories will not be deleted.',[
-   {text:'Cancel',style:'cancel'},
-   {text:'Resume draft',onPress:()=>router.push('/add')},
-   {text:'Discard draft and start new',style:'destructive',onPress:()=>{void getEngStore().then(async store=>{
-    const fresh=await store.load();
-    if(fresh.draft)await store.discard(fresh.draft.id,fresh.draft.checkpoint);
-    setSnapshot(await store.load());
-    router.push(target);
-   }).catch(()=>setError('Could not discard the draft. No saved memories were changed.'));}}
-  ]);
+  void (async()=>{
+   try{
+    const store=await getEngStore(),fresh=await store.load();
+    if(!gate.current.ownsCommand(owner))return;
+    publish(read,fresh);
+    if(kind==='reminder'){router.push('/reminders-manage?mode=new&origin=home');return;}
+    const draft=fresh.draft;
+    if(!draft){router.push(target);return;}
+    // Capture the exact draft the owner is asked to resume or discard.
+    const expected={id:draft.id,checkpoint:draft.checkpoint};
+    let choiceMade=false;
+    const choose=(discard:boolean)=>{
+     if(choiceMade||!gate.current.ownsCommand(owner))return;
+     choiceMade=true;
+     const confirmationRead=gate.current.beginRead(owner.focus);
+     void (async()=>{
+      try{
+       const current=await store.load();
+       if(!gate.current.ownsCommand(owner))return;
+       publish(confirmationRead,current);
+       if(!sameHomeDraft(expected,current.draft)){
+        publishFailure(confirmationRead,'The unfinished memory changed. Review it again before continuing.');finish(owner);return;
+       }
+       if(!discard){router.push('/add');return;}
+       // The store checks id and checkpoint atomically; never discard a newly encountered draft.
+       await store.discard(expected.id,expected.checkpoint);
+       if(!gate.current.ownsCommand(owner))return;
+       const after=await store.load();
+       if(!gate.current.ownsCommand(owner))return;
+       publish(confirmationRead,after);
+       if(after.draft){publishFailure(confirmationRead,'Another unfinished memory is present. Review it before continuing.');finish(owner);return;}
+       router.push(target);
+      }catch(error){
+       console.warn('Home draft confirmation failed',error);
+       if(gate.current.ownsCommand(owner)){publishFailure(confirmationRead,discard?'Could not verify draft discard. Review your saved draft before continuing.':'Could not verify the unfinished memory. Try again.');finish(owner);}
+      }
+     })();
+    };
+    const cancel=()=>{if(!choiceMade){choiceMade=true;finish(owner);}};
+    Alert.alert('Unfinished memory','A draft is saved on this device. Resume it, or discard it before starting a new memory. Saved memories will not be deleted.',[
+     {text:'Cancel',style:'cancel',onPress:cancel},
+     {text:'Resume draft',onPress:()=>choose(false)},
+     {text:'Discard draft and start new',style:'destructive',onPress:()=>choose(true)}
+    ],{cancelable:true,onDismiss:cancel});
+   }catch(error){console.warn('Home command verification failed',error);fail('Saved memories could not be verified. Try again before editing.');}
+  })();
  };
  return <ScrollView contentContainerStyle={{flexGrow:1,backgroundColor:'transparent'}}>
   {loading?<Copy accessibilityLiveRegion='polite' kind='small' style={{paddingHorizontal:16}}>Loading saved memories…</Copy>:null}
-  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' onPress={()=>{setLoading(true);setError('');setLoadAttempt(n=>n+1);}}/></>:null}
-
-  <FigmaHome showFirstMemoryPrompt={!!snapshot && !error && !snapshot.draft && snapshot.data.memories.length===0 && Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}})}/>
-
+  {error&&!loading?<><Copy accessibilityLiveRegion='polite' style={{padding:16,color:colors.ink}}>{error}</Copy><Button label='Retry loading memories' disabled={actionBusy} onPress={()=>{if(gate.current.hasCommand())return;setLoading(verified.current===null);setError('');setLoadAttempt(n=>n+1);}}/></>:null}
+  <FigmaHome showFirstMemoryPrompt={!!snapshot&&!error&&!snapshot.draft&&snapshot.data.memories.length===0&&Object.keys(snapshot.attempts).length===0} draftPending={!!snapshot?.draft} actionBusy={actionBusy} onAction={action} onSettings={()=>router.push("/more")} onFind={()=>{if(!gate.current.hasCommand())router.push({pathname:"/answers",params:{lifecycle:"active",fresh:beginFreshFind()}});}}/>
  </ScrollView>;
 }
 export default function Home(){return <FigmaNativeHome/>;}
