@@ -1,0 +1,51 @@
+{
+  "project": "CasitaDex",
+  "commit": "fc69fc2dd2f72643df8973c82f51be4cfd44aabc",
+  "scope": "CasitaDex approved Free capacity: 20 saved active/archived memories; Recently Deleted and drafts do not consume a slot. Successful 20th save allowed, 21st blocked without removing prior records or losing draft. Scope limited to shown count/gate and targeted test; identify what code proves and what cannot be established from excerpt or without executing tests.",
+  "stage": "challenge",
+  "excerpts": [
+    {
+      "path": "src/plus-memory-limit.ts",
+      "lines": [
+        1,
+        19
+      ],
+      "file_sha256": "93ec3bf6ea756330d701b5ba2c019c401a8934addf8cc1ccede38b2ff17112e1",
+      "text": "1: import type {EntitlementSnapshot} from './plus-entitlement-store';\n2: export const FREE_MEMORY_LIMIT=20;\n3: export function countedMemories(memories:readonly {lifecycle:string}[]):number{\n4:  return memories.filter(memory=>memory.lifecycle!=='recently_deleted').length;\n5: }\n6: /** Active and archived count; drafts and Recently Deleted do not. No data is removed. */\n7: export function createMemoryLimitGate(dependencies:{enabled:boolean;refresh():Promise<void>;getSnapshot():EntitlementSnapshot}){\n8:  return async function requireMemoryCapacity(savedCount:number,additional=1,action:\"save\"|\"restore\"=\"save\"):Promise<void>{\n9:   if(!Number.isSafeInteger(savedCount)||savedCount<0||!Number.isSafeInteger(additional)||additional<1)throw Error(\"Invalid memory count\");\n10:   if(!dependencies.enabled||savedCount+additional<=FREE_MEMORY_LIMIT)return;\n11:   await dependencies.refresh();\n12:   const state=dependencies.getSnapshot();\n13:   if(state.entitlement==='plus'&&(state.status==='ready'||state.status==='error'||state.status==='cached'))return;\n14:   if(state.status!=='ready')throw new Error('Unable to verify Plus right now. Try again. Your draft and existing memories are kept.');\n15:   if(action==='restore'&&savedCount===0&&additional>FREE_MEMORY_LIMIT)throw new Error(\"This backup contains more than 20 active and archived memories. Use a smaller backup or verified Plus. Your current collection is unchanged.\");\n16:   if(action==='restore')throw new Error('Free plan: restore requires an available slot (20 active and archived memories). Move another memory to Recently Deleted or choose CasitaDex Plus. Your deleted memories remain safe and shareable.');\n17:   throw new Error('Your free plan includes 20 saved memories (active and archived). Recently Deleted does not count. Move a memory to Recently Deleted or choose CasitaDex Plus. Your draft and existing memories are kept.');\n18:  };\n19: }"
+    },
+    {
+      "path": "tests/plus-memory-limit.test.mjs",
+      "lines": [
+        25,
+        29
+      ],
+      "file_sha256": "1e24a9fdfa2d3de71cf87a04b73872f29d47f709ab45a69c5f183d7787088418",
+      "text": "25: test('unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected',async()=>{\n26:  for(const status of ['checking','error','unavailable'])await assert.rejects(policy({entitlement:'free',status})(20),/Unable to verify/);\n27:  await policy({entitlement:'plus',status:'error'})(25);\n28:  await policy({entitlement:'free',status:'unavailable'})(19);\n29:  await policy(undefined,false)(90);"
+    },
+    {
+      "path": "tests/plus-memory-limit.test.mjs",
+      "lines": [
+        103,
+        116
+      ],
+      "file_sha256": "1e24a9fdfa2d3de71cf87a04b73872f29d47f709ab45a69c5f183d7787088418",
+      "text": "103:  try{\n104:   for(let i=0;i<21;i++)await add(source.store,{title:'Incoming '+i});\n105:   const all=await source.store.load();\n106:   await add(x.store,{title:'Existing'});\n107:   const before=await x.store.load();const token=await x.store.restoreToken();\n108:   await assert.rejects(x.store.stageRestore(all,async()=>assert.fail('read before capacity gate'),token),/more than 20/);\n109:   await assert.rejects(x.store.restore(all,'incoming',token),/more than 20/);\n110:   assert.deepEqual(await x.store.load(),before);\n111:   await source.store.lifecycle(all.data.memories[0].id,'recently_deleted','2026-11-27');\n112:   await source.store.lifecycle(all.data.memories[1].id,'archived','2026-11-27');\n113:   const twenty=await source.store.load();await x.store.stageRestore(twenty,async()=>assert.fail('no photos in fixture'),token);\n114:   const restored=await x.store.restore(twenty,'incoming',token);\n115:   assert.equal(restored.data.memories.filter(m=>m.lifecycle!=='recently_deleted').length,20);\n116:  }finally{x.close();source.close();}"
+    }
+  ],
+  "prior_qwen": "**Supported Behavior:**\n- The code correctly implements a memory limit of 20 for free users.\n- It allows saving up to 20 memories and blocks the 21st save without removing prior records or losing drafts.\n- The `countedMemories` function filters out \"recently_deleted\" memories when counting.\n\n**Material Concern:**\n- The code does not handle the case where a user tries to restore a backup with more than 20 active and archived memories. This could lead to an error message that might confuse users.\n\n**Evidence Limitations:**\n- The provided test does not cover the scenario where a user tries to restore a backup with more than 20 active and archived memories.\n\n**Verification Suggestion:**\n- Add a test case to verify the behavior when attempting to restore a backup with more than 20 active and archived memories.",
+  "peer_positions": [
+    {
+      "name": "claude-initial-raw.txt",
+      "sha256": "33858716887e6829168c6732f633277fa67796c39a43afe1a7e540675abfb468",
+      "text": "Claude responded: CasitaDex (fc69fc2)\nChecking when the memory limit gate lets saves through\n\uf003\nChecking when the memory limit gate lets saves through\n\nCasitaDex (fc69fc2)\n\nSupported: The excerpt shows a limit of 20, and countedMemories excludes only recently_deleted. The gate allows savedCount+additional<=20, or any count when disabled. Beyond 20 it refreshes, lets verified Plus pass, and otherwise throws without touching data. The test shows a 20th save succeeds, a duplicate retry returns the same result, the 21st is rejected, load() is unchanged, and editing still works.\nConcern: Plus passes on error and cached status too. That looks deliberate, but it fails open, so confirm it\u2019s intended.\nMissing: The excerpt doesn\u2019t show what callers pass as savedCount, or that drafts are excluded. The test has no archived or Recently Deleted records, and restore is untested. I haven\u2019t run the test.\nVerify: Seed 19 active plus archived items and several Recently Deleted. Check that the 20th saves and the 21st is blocked, then check each Plus status.\n\nEvent Command (8e4293c)\n\nSupported: Confirmed is attendingCount ?? partySize for Attending households, and 0 otherwise. Declined people include whole Declined households plus the remainder of partial Attending ones. Pending households and people are separate. The test covers one partial household (4 invited, 3 attending).\nConcern: eventGuestTotals doesn\u2019t re-validate. An attendingCount above partySize would make declinedPeople negative, and an RSVP value other than these three lands in no bucket. Whether normalizeAttendance runs on every write isn\u2019t shown.\nVerify: Test the default count, a declined household, pending, and mixed events, asserting that invited equals confirmed plus declined plus pending. Add an out-of-range count.\n\ue056\n\ue0e4\n\ue0fb\n\ue0f9\n\uf0b8\njust now\n"
+    },
+    {
+      "name": "CD-chatgpt-disposition.md",
+      "sha256": "a129e50b9cb115c60e8cf96d4734fedd95ffe167c83d68dc85b25fcbf9972a90",
+      "text": "Post-peer evidence only, scoped to pinned fc69fc2. Qwen's claim that code does not handle restore >20 is contradicted by plus-memory-limit.ts lines 13\u201316 and the complete existing tests/plus-memory-limit.test.mjs lines 103\u2013116. All nine existing source-test cases ran successfully on the Mac, including restore, archive/Recently Deleted, draft preservation and oversized collection. Qwen was correct about the *initial excerpt's* missing restore test; its suggestion triggered a verification. Claude's concern about cached/error Plus is a valid requirement question, but docs/qa/PLUS_MEMORY_LIMIT_20261114.md line 12 explicitly documents previously verified Plus remains usable during temporary error, unknown ownership not authorized; test lines 25\u201329 assert this expected policy. Not a new defect. No native acceptance claimed; no source change.\n"
+    }
+  ],
+  "source_access": "explicit pinned local Git excerpts only; no native test or web access claimed",
+  "model": "fa-qwen-coder-baseline:20261128",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+}

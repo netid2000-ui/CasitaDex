@@ -1,0 +1,23 @@
+Claude responded: CasitaDex (fc69fc2)
+Checking when the memory limit gate lets saves through
+
+Checking when the memory limit gate lets saves through
+
+CasitaDex (fc69fc2)
+
+Supported: The excerpt shows a limit of 20, and countedMemories excludes only recently_deleted. The gate allows savedCount+additional<=20, or any count when disabled. Beyond 20 it refreshes, lets verified Plus pass, and otherwise throws without touching data. The test shows a 20th save succeeds, a duplicate retry returns the same result, the 21st is rejected, load() is unchanged, and editing still works.
+Concern: Plus passes on error and cached status too. That looks deliberate, but it fails open, so confirm it’s intended.
+Missing: The excerpt doesn’t show what callers pass as savedCount, or that drafts are excluded. The test has no archived or Recently Deleted records, and restore is untested. I haven’t run the test.
+Verify: Seed 19 active plus archived items and several Recently Deleted. Check that the 20th saves and the 21st is blocked, then check each Plus status.
+
+Event Command (8e4293c)
+
+Supported: Confirmed is attendingCount ?? partySize for Attending households, and 0 otherwise. Declined people include whole Declined households plus the remainder of partial Attending ones. Pending households and people are separate. The test covers one partial household (4 invited, 3 attending).
+Concern: eventGuestTotals doesn’t re-validate. An attendingCount above partySize would make declinedPeople negative, and an RSVP value other than these three lands in no bucket. Whether normalizeAttendance runs on every write isn’t shown.
+Verify: Test the default count, a declined household, pending, and mixed events, asserting that invited equals confirmed plus declined plus pending. Add an out-of-range count.
+
+
+
+
+
+just now

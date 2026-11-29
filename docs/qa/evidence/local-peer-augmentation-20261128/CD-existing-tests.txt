@@ -1,0 +1,21 @@
+(node:86236) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/src/plus-memory-limit.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CasitaDex-independence-20261127/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds (18.422792ms)
+✔ Plus allows above limit; refund blocks only new saves and preserves oversized collection (9.271166ms)
+✔ unknown access cannot exceed limit; previously verified Plus survives transient error; preview unaffected (0.060417ms)
+✔ upgrading at twenty saves the same photo-backed draft exactly once (9.5135ms)
+✔ Recently Deleted frees a slot; archive and unarchive preserve count; at-cap restores are atomic (11.041958ms)
+✔ bulk restore reserves all slots at once and retains data when blocked (11.838959ms)
+✔ over-cap legitimate data remains editable and shareable; deletion to 19 lets restore once (9.830625ms)
+✔ Free external restore counts incoming active and archived, not the replaced collection; over-cap staging and commit preserve data (9.469ms)
+✔ v4 replacement rechecks Free cap at commit and keeps previous reminders and collection (8.712208ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.318625

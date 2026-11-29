@@ -1,0 +1,31 @@
+{
+  "project": "CasitaDex",
+  "commit": "fc69fc2dd2f72643df8973c82f51be4cfd44aabc",
+  "scope": "CasitaDex approved Free capacity: 20 saved active/archived memories; Recently Deleted and drafts do not consume a slot. Successful 20th save allowed, 21st blocked without removing prior records or losing draft. Scope limited to shown count/gate and targeted test; identify what code proves and what cannot be established from excerpt or without executing tests.",
+  "stage": "independent",
+  "excerpts": [
+    {
+      "path": "src/plus-memory-limit.ts",
+      "lines": [
+        1,
+        19
+      ],
+      "file_sha256": "93ec3bf6ea756330d701b5ba2c019c401a8934addf8cc1ccede38b2ff17112e1",
+      "text": "1: import type {EntitlementSnapshot} from './plus-entitlement-store';\n2: export const FREE_MEMORY_LIMIT=20;\n3: export function countedMemories(memories:readonly {lifecycle:string}[]):number{\n4:  return memories.filter(memory=>memory.lifecycle!=='recently_deleted').length;\n5: }\n6: /** Active and archived count; drafts and Recently Deleted do not. No data is removed. */\n7: export function createMemoryLimitGate(dependencies:{enabled:boolean;refresh():Promise<void>;getSnapshot():EntitlementSnapshot}){\n8:  return async function requireMemoryCapacity(savedCount:number,additional=1,action:\"save\"|\"restore\"=\"save\"):Promise<void>{\n9:   if(!Number.isSafeInteger(savedCount)||savedCount<0||!Number.isSafeInteger(additional)||additional<1)throw Error(\"Invalid memory count\");\n10:   if(!dependencies.enabled||savedCount+additional<=FREE_MEMORY_LIMIT)return;\n11:   await dependencies.refresh();\n12:   const state=dependencies.getSnapshot();\n13:   if(state.entitlement==='plus'&&(state.status==='ready'||state.status==='error'||state.status==='cached'))return;\n14:   if(state.status!=='ready')throw new Error('Unable to verify Plus right now. Try again. Your draft and existing memories are kept.');\n15:   if(action==='restore'&&savedCount===0&&additional>FREE_MEMORY_LIMIT)throw new Error(\"This backup contains more than 20 active and archived memories. Use a smaller backup or verified Plus. Your current collection is unchanged.\");\n16:   if(action==='restore')throw new Error('Free plan: restore requires an available slot (20 active and archived memories). Move another memory to Recently Deleted or choose CasitaDex Plus. Your deleted memories remain safe and shareable.');\n17:   throw new Error('Your free plan includes 20 saved memories (active and archived). Recently Deleted does not count. Move a memory to Recently Deleted or choose CasitaDex Plus. Your draft and existing memories are kept.');\n18:  };\n19: }"
+    },
+    {
+      "path": "tests/plus-memory-limit.test.mjs",
+      "lines": [
+        7,
+        16
+      ],
+      "file_sha256": "1e24a9fdfa2d3de71cf87a04b73872f29d47f709ab45a69c5f183d7787088418",
+      "text": "7: test('free saves twentieth, refuses twenty-first without changing draft or collection; duplicate retry succeeds',async()=>{\n8:  const x=setup(undefined,{requireMemoryCapacity:policy()});try{\n9:   for(let i=0;i<19;i++)await add(x.store);\n10:   const d={...newEngDraft(),checkpoint:1,title:'Twentieth',answer:'Kept'};await x.store.checkpoint(d);\n11:   const twentieth=await x.store.saveDraft(d.attempt,d.memoryId);assert.equal(twentieth.data.memories.length,20);\n12:   assert.deepEqual(await x.store.saveDraft(d.attempt,d.memoryId),twentieth);\n13:   const blocked={...newEngDraft(),checkpoint:1,title:'Twenty first',answer:'Preserved draft'};await x.store.checkpoint(blocked);\n14:   const before=await x.store.load();await assert.rejects(x.store.saveDraft(blocked.attempt,blocked.memoryId),/20 saved memories/);assert.deepEqual(await x.store.load(),before);\n15:   const m={...before.data.memories[0],title:'Editable at limit'};await x.store.updateMemory(m,before.revision);assert.equal((await x.store.load()).data.memories[0].title,m.title);\n16:  }finally{x.close();}"
+    }
+  ],
+  "prior_qwen": null,
+  "peer_positions": [],
+  "source_access": "explicit pinned local Git excerpts only; no native test or web access claimed",
+  "model": "fa-qwen-coder-baseline:20261128",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+}
