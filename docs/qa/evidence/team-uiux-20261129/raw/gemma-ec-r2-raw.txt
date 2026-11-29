@@ -1,0 +1,3 @@
+Two visible findings are the lack of explicit labels for some fields (e.g., "Guest name" is implied by the input field) and the generic "Save guest" button.
+
+One native validation is missing for required fields. For instance, the "Guest name" field should have clear error messaging if left blank. Ensure all input fields have proper associated labels or ARIA attributes for screen reader users. The "Save guest" button should clearly indicate its action.

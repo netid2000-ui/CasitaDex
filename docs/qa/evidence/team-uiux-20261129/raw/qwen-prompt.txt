@@ -1,0 +1,72 @@
+Independent senior mobile UI/UX review. No other reviewer positions are included. Two actual app specifications, not proof of native behavior: CasitaDex local-first household recall; owner-approved Home prominent Search routes Find, three explicit create paths, Home/Photos/Reminders/Find, required title first, optional taxonomy, top Save/Cancel, 5 photos, free 20 memories + one-time Plus 25.99. Quiet refocus, fresh draft read before Add. Event Command local-first event planning; warm personalized photo themes, Home/Guests/Tasks/More, compact review for started/no-end event, next action, explicit completion choice, optional contact and dietary/accessibility sections, private notes. Size-selected fold empty vendors/docs, user can expand and save; direct once populated. 12/12 native Vendor/Document entry tests at 10/11/30/31/100/101, first save each at 10; no proof first-time discovery, assistive tech, other modules. Keep owner constraints; identify specific credible UX risks, one alternative and concrete native check per app, distinguish hypotheses and evidence. No code execution, security/offensive testing, paid services or release claim. Concise 250 words.
+Pinned source candidates: CD c35f8ee90b1308d0f1fb48b0dcdc759c4a28e614; EC d5ce803b438a873d925712288dba0165a8b4ff7c.
+Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/app/index.tsx lines 36-67
+ },[]);
+ const refresh=useCallback((owner:number)=>{
+  if(!gate.current.isFocused(owner))return;
+  const read=gate.current.beginRead(owner),attempt=++loadAttempt.current;
+  setLoading(verified.current===null);
+  void (async()=>{
+   let store:Awaited<ReturnType<typeof getEngStore>>,loaded:EngSnapshot;
+   try {store=await getEngStore();loaded=await store.load();}
+   catch(error){console.warn('Home store load failed',attempt,error);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');return;}
+   publish(read,loaded);
+   if(Constants.expoConfig?.extra?.parityQaSeed===true&&gate.current.isCurrentRead(read)){
+    try {
+     if(!loaded.data.memories.some(m=>m.id.startsWith("sb26qa_"))){await store.seedSyntheticQa();loaded=await store.load();}
+     const fixtures=[{id:"sb26qa_001",image:"home"},{id:"sb26qa_007",image:"find"},{id:"sb26qa_013",image:"backup"}];
+     for(const item of fixtures){if(!gate.current.isCurrentRead(read))return;const m=loaded.data.memories.find(m=>m.id===item.id);if(m&&m.mediaIds.length===0){await store.addMemoryPhoto(item.id,qaIllustrationBytes(item.image));loaded=await store.load();}}
+     publish(read,loaded);
+    }catch(error){
+     console.warn('Home QA fixture preparation failed',error);
+     try {const refreshed=await store.load();publish(read,refreshed,'Test sample preparation incomplete. Saved memories loaded; retry to check samples.');}
+     catch(loadError){console.warn('Home store reload failed after QA preparation',loadError);publishFailure(read,'Saved memories could not be loaded. Try again before editing.');}
+    }
+   }
+  })();
+ },[publish,publishFailure]);
+ useFocusEffect(useCallback(()=>{
+  const owner=gate.current.enter();focusedOwner.current=owner;setActionBusy(false);refresh(owner);
+  return ()=>{
+   gate.current.leave(owner);focusedOwner.current=null;clearNavigationTimer();retryLock.current=false;setRetrying(false);setActionBusy(false);
+  };
+ },[refresh,clearNavigationTimer]));
+ const finish=(owner:HomeCommand)=>{if(gate.current.finishCommand(owner)){clearNavigationTimer();setActionBusy(false);}};
+ const navigate=(owner:HomeCommand,target:Parameters<typeof router.push>[0])=>{
+Development/CasitaDex/CD-sqlite-bootstrap-20261129/src/eng-screens.tsx lines 338-351
+        {(form?.photos.length??0)>0?<Copy kind="small">Tap a photo to view or remove it. Maximum five.</Copy>:null}
+      </View>:null}
+      <View style={addCardStyle}><Field editorial iosTextView={plusFeatureEnforcementEnabled} maxLength={200} label="Memory name (Required)" value={form?.title??""} onChangeText={title=>change({title})} /></View>
+      <View style={addCardStyle}><Field editorial maxLength={1000} label="Description" value={form?.answer??""} onChangeText={answer=>change({answer})} multiline compactMultiline /></View>
+      {!editingPhotoDraft?<View style={{gap:10}}>
+        <Copy accessibilityRole="header">Photos · {form?.photos.length??0}/5</Copy>
+        <View style={{flexDirection:"row",flexWrap:"wrap",gap:10}}>{form?.photos.map((item,index)=><Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`View photo ${index+1} full screen`} onPress={()=>router.push({pathname:"/photo-viewer",params:{draftId:form.id,photoId:item.id,label:`Draft photo ${index+1}`}})} style={{width:96,height:96,borderRadius:8,overflow:"hidden",borderWidth:1,borderColor:colors.line}}><Image source={{uri:engPhotoUri(item.path)}} resizeMode="cover" style={{width:"100%",height:"100%"}} /></Pressable>)}</View>
+        <PhotoSourceButton disabled={disabled||(form?.photos.length??0)>=5} onSelect={source=>void photo(source)}/>
+        {(form?.photos.length??0)>0?<Copy kind="small">Tap a photo to view or remove it. Maximum five.</Copy>:null}
+      </View>:null}
+      <Copy kind="small" style={{color:colors.muted}}>{editingPhotoDraft?"Attach at least one photo; up to five photos per memory.":"Add a description or a photo to save your memory."}</Copy>
+      <Pressable accessibilityRole="button" accessibilityLabel={showMemoryDetails?"Hide memory details":"Memory details"} accessibilityHint="Space, categories, location, notes and reference" accessibilityValue={{text:form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?"Details saved in draft":"No optional details entered"}} accessibilityState={{expanded:showMemoryDetails,disabled}} disabled={disabled} onPress={()=>setShowMemoryDetails(v=>!v)} style={{minHeight:48,paddingVertical:10,borderBottomWidth:1,borderColor:colors.separator}}><Copy style={{fontWeight:"700"}}>{showMemoryDetails?"Hide memory details ↑":"Memory details ›"}</Copy><Copy kind="small">Space, categories, location, notes and reference (optional){form&&(form.spaceId||form.categoryIds.length||form.location||form.notes||form.source)?" · Details saved in draft":""}</Copy></Pressable>
+      {showMemoryDetails?<View style={{gap:10}}>
+      <TaxonomyPicker label="Space" noun="Space" choices={e.snapshot?.data.spaces??[]} selected={form?.spaceId?[form.spaceId]:[]} disabled={disabled} onSelect={ids=>change({spaceId:ids[0]??null})} onCreate={async name=>{let id:string|null=null;await action(async store=>{const next=await store.taxonomy("space",name);id=next.data.spaces.at(-1)!.id;});return id;}}/>
+Development/Event-Command/EC-planning-boundary-20261129/src/components/MoreMenu.tsx lines 29-49
+    {sections.map(([heading, items]) => <View key={heading} style={{ gap: 4 }}>
+      {heading ? <Text accessibilityRole="header" style={[styles.meta, fonts.bold, { color: palette.muted }]}>{heading}</Text> : null}
+      {items.filter(item => showCatering || item !== 'Catering summary').filter(item => showDishes || item !== 'Who’s bringing what').filter(item => expanded || !(item === 'Vendors' && foldVendors || item === 'Documents' && foldDocuments)).map(item => <Pressable key={item} accessibilityRole="button" accessibilityLabel={item}
+        onPress={() => open(item)} style={[styles.row, { paddingVertical: 9, minHeight: 44, backgroundColor: palette.card, borderColor: palette.border }]}>
+        <Text style={[styles.value, fonts.body, styles.copy, { color: palette.text }]}>{item}</Text>
+        {item === 'Documents' ? <Text style={[styles.meta, fonts.body, { color: palette.muted }]}>{documents}</Text> : null}
+        <ChevronRight size={18} color={palette.action} />
+      </Pressable>)}
+      {heading === 'Event planning' && (foldVendors || foldDocuments) && <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)} style={[styles.secondary, { backgroundColor: palette.card, borderColor: palette.border }]}>
+        <NavigationLabel direction={expanded ? 'collapse' : 'expand'} style={[styles.label, fonts.bold, { color: palette.action }]}>{expanded ? 'Show fewer tools' : 'More planning tools'}</NavigationLabel>
+      </Pressable>}
+    </View>)}
+  </View>;
+}
+Development/Event-Command/EC-planning-boundary-20261129/src/screens/MoreScreen.tsx lines 383-388
+        <NavigationLabel direction="back" style={[planningStyles.label, (menuPage || hostPage) && { color: palette.action }]}>Back to {addingActivity ? 'Run of Show' : detailsEdit || editingTitle ? 'Event details' : vendorKey && !returnFromVendor ? 'vendors' : backLabel}</NavigationLabel>
+      </Pressable></ThemeMaterial> : null}
+      <Text accessibilityRole="header" style={[planningStyles.title, fonts.heading, (menuPage || hostPage) && { color: palette.text }, hostPage && {fontSize:34}]}>{vendorKey ? 'Vendor details' : page}</Text>
+      {menuPage ? <MoreMenu showCatering={!!snapshot.catering || profile?.kind === 'wedding' || snapshot.gatheringPlan?.size === 'large' || vendors.some(v => /cater/i.test(v.category))} palette={palette} page={page} open={open} documents={documents.length} showDishes={dishPreference.visible}
+        foldVendors={foldPlanningTools && !usesTool(plan,'vendors',profile?.kind) && !profile?.enabledModules.includes('vendors') && vendors.length === 0}
+        foldDocuments={foldPlanningTools && !usesTool(plan,'documents',profile?.kind) && !profile?.enabledModules.includes('documents') && documents.length === 0} /> : null}

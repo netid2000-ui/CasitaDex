@@ -1,0 +1,59 @@
+Fresh independent research review of two fictional local-first mobile app designs (no code or real user data). Household recall: four tabs Home/Photos/Reminders/Find, prominent Search, explicit three creation paths, title first, sticky top Save/Cancel, optional taxonomy, five photos, quiet refresh with fresh draft check. Event planner: warm personalized photo header/background, compact review for started/no-end event with explicit choices, next action, optional contact/dietary details, private notes, actionable size-based More planning tools for Vendors/Documents. Native route tests at six size boundaries passed 12/12; not a first-time user trial. Research official Apple HIG, Android accessibility and WCAG 2.2; verify actual standards (contrast and touch targets), propose ranked actionable UI/UX improvements and measurable acceptance tests per app, tradeoffs, avoid unsupported claims, no paid tools. 450 words with authoritative source links.
+
+Read more
+Finished
+9s
+
+Verified standards, then ranked fixes. Targets: WCAG 2.2 AA (2.5.8) requires at least 24×24 CSS px unless an exception applies, such as spacing . Apple recommends a hit region of at least 44×44 pt . Android recommends at least 48×48 dp , with 8 dp or more of spacing . Use 48 dp or 44 pt as the working target, because that satisfies all three.w3
++3
+
+Contrast: the 4.5:1 minimum for normal text comes from WCAG 1.4.3. My search didn't pull the W3C page for it, so check the W3C page yourself. WCAG also sets 3:1 for large text and UI components. The 12/12 route tests cover size boundaries only. They don't show usability or accessibility.
+
+Household recall
+
+Sticky Save/Cancel: Make each at least 48 dp or 44 pt, with 8 dp or more between them. Keep Cancel away from Save, and require confirmation if there are unsaved changes. Acceptance: a sticky bar never hides the focused field at 200% font scale.
+
+Prominent Search: Test that it returns results for title, taxonomy and photo-linked items. Acceptance: in a scripted task, a seeded item is found in two or fewer steps.
+
+Three creation paths: Label them in plain text, not icons alone. Acceptance: TalkBack and VoiceOver read each path's purpose.
+
+Quiet refresh: Announce when a draft is protected. Acceptance: a refresh never changes the focus or text of an open draft.
+
+Tradeoff: sticky bars use screen space, especially with the keyboard open.
+
+Event planner
+
+Warm photo header: Check text contrast over the photo, including worst-case user photos. Add a scrim. Acceptance: at least 4.5:1 for text at every sampled point.
+
+Started/no-end review: Offer explicit choices with distinct labels, and make the safe option the default. Acceptance: each choice is reachable by screen reader and has a target of at least 48 dp.
+
+Size-based More tools: Vendors and Documents must stay reachable at every size. Acceptance: tools are identical in function at all six boundaries.
+
+Private notes and optional details: Mark them as private and optional in the text. Acceptance: no information is conveyed by color alone.
+
+Tradeoff: personalization improves feel but makes contrast harder to guarantee.
+
+Required validation
+
+Run a small first-time user trial with TalkBack and VoiceOver, plus 200% font scale. Use free tools only: the Android Accessibility Scanner and Xcode's Accessibility Inspector.
+
+
+15 sources
+Compare Design A vs Design B touch targets and IA — 44pt Apple vs 48dp Android standards across Home, Photos, Reminders, and Find tabs
+Computer
+Build a local-first mobile app evaluation checklist and UI scoring rubric for household database architectures and search ergonomics
+Computer
+Review the Event Planner tab design next
+Check the local-first sync conflict handling
+Analyze the database write queue under load
+⠋
+Run in Computer for a sharper mobile app design review
+Computer can better synthesize authoritative standards into ranked UI improvements, tradeoffs, and measurable acceptance tests for both fictional apps.
+Run task
+
+
+
+Ask a follow-up
+Search
+Computer
+Model

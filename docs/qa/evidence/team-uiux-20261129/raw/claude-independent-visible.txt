@@ -1,0 +1,63 @@
+Fresh independent UI/UX assessment for both apps. Please reason independently of other current reviewers; do not assume prior fixes solved all UX. Review scope: CasitaDex approved four tabs Home/Photos/Reminders/Find, prominent Search opens Find, three separate create paths, required title FIRST, description/photos then optional taxonomy, sticky top Save/Cancel, 5 photos, quiet verified Home refocus and fresh draft read before Add. Latest QA12 corrected SQLite startup; no claim of full native acceptance. Event Command warm personalized themes; compact explicit review only for started/no-end event, next action, optional contact and dietary/accessibility detail disclosure, private host notes, More planning tools actionable for folded empty Vendors/Documents and direct after first save. Exact tests 12/12 routes at selected size boundaries 10/11/30/31/100/101; first saves both at 10, not user discoverability. Figma selected review variants show title-first, compact Home and long contact-expanded guest form. Please research official Apple HIG, Android accessibility/Material and WCAG contrast where possible. Rank specific credible concerns and alternatives for each app; separate evidence from hypotheses, no native execution claim. Keep approved product defaults unless supported by new evidence; 450 words.
+
+Message collapsed
+Show more
+1 minute ago
+
+
+
+Claude responded: Limits: No frames came with this message, so I observed nothing directly.
+Weighing the three create paths against search
+Searched the web
+
+Searched the web
+
+Limits: No frames came with this message, so I observed nothing directly. Every concern below is a hypothesis from your descriptions. I did not re-fetch Apple HIG this turn.
+
+Standards retrieved:
+
+WCAG 2.2 sets a 24×24 CSS pixel minimum target size, which is a floor. w3
+
+Android recommends at least 48dp×48dp touch targets and 4.5:1 contrast for text under 18pt. android
+
+WCAG 1.4.11 asks that meaningful visual cues reach 3:1 against the background. w3
+
+CasitaDex (ranked)
+Add Memory and Add Photo Memory may blur together. If both allow up to five photos, the difference between them isn’t clear. Keep three paths, since they’re approved, and add a one-line subtitle to each. Alternative: make Photo Memory open the photo picker first.
+Sticky Save when title is empty. If Save looks disabled, people won’t know why. Alternatives: a visible “Title required” hint, or an enabled Save that scrolls to the title with an inline error. The first is quieter, the second is clearer.
+Hidden taxonomy hurts later retrieval. Space and Category drive Find filters. Alternatives: pre-fill the last-used Space, or show a one-line summary of chosen values under the collapsed row.
+Fresh read before Add. Any dimming or delay on tap needs timing on a photo-heavy device. I can’t judge it without a native run.
+Tab, Save and Search targets and borders. Test them against 48dp, 44pt and 3:1.
+Event Command (ranked)
+Folded Vendors and Documents. Your 12/12 route tests prove reachability, not that a host finds the entry. Run a moderated task: “add a vendor” for a 10-guest event, with a target of two taps unaided. Alternatives: move “More planning tools” above Settings, or rename it with examples (“Vendors, documents…”).
+Dietary and accessibility disclosure. Allergy information is safety-relevant and now sits one tap deeper. Keep the collapsed summary prompt (“Add allergies or needs”), and check that screen readers announce “details entered”.
+Compact review row. Check that Mark completed, Set an end and Keep open stay reachable after the sheet closes, and that the row’s contrast holds on seasonal themes.
+Themes and photo headers. Your 624 contrast checks cover opaque cases only. Test header photos and blur at 4.5:1 for text and 3:1 for control boundaries, in light and dark.
+Long contact-expanded guest form. If Save isn’t sticky, it can scroll away. Alternative: two steps (name, party and contact, then details), at the cost of one more screen.
+Cross-app test
+
+At 200% text on Android and iOS, check that nothing clips, that targets pass, and that every disabled or busy state is announced by VoiceOver and TalkBack. Test tab bars with Reduce Transparency on.
+
+Keep: The approved four-tab bars, title-first Add, and the explicit review choices. I have no evidence against them.
+
+
+Create a doc
+
+
+
+
+
+just now
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check cited sources.
+
+Sonnet 5.5
+ Medium
+Claude finished the response

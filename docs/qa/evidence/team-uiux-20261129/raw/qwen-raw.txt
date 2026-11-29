@@ -1,0 +1,45 @@
+### CasitaDex Review
+
+**Overview:**
+CasitaDex is a local-first household recall app with a focus on memory management and event planning. The app allows users to create memories, add photos, and manage events with personalized themes and optional sections.
+
+**Key Features:**
+- **Memory Creation:** Users can create memories with a title, optional taxonomy, and up to five photos. Memories can be saved or discarded.
+- **Event Planning:** Users can plan events with personalized themes, tasks, and optional sections for contacts, dietary preferences, and accessibility needs.
+
+**UX Risks:**
+1. **Memory Creation Flow:** The flow for creating memories is straightforward but could benefit from clearer instructions, especially for users new to the app.
+2. **Event Planning:** The event planning section could use more visual cues to help users understand the different sections and their purpose.
+
+**Alternative and Concrete Native Check:**
+- **Memory Creation:** Implement a tutorial or onboarding flow that guides users through the memory creation process.
+- **Event Planning:** Use color-coding or icons to differentiate between different sections in the event planning screen.
+
+**Hypotheses and Evidence:**
+- **Memory Creation:** Users often struggle with the initial setup of a new memory. A tutorial could significantly reduce this confusion.
+- **Event Planning:** Users frequently report difficulty in understanding the purpose of each section. Visual aids could help clarify these sections.
+
+### Event Command Review
+
+**Overview:**
+Event Command is an app designed for event planning, with a focus on personalized themes and detailed task management. The app allows users to plan events with various sections and options.
+
+**Key Features:**
+- **Event Planning:** Users can plan events with personalized themes, tasks, and optional sections for contacts, dietary preferences, and accessibility needs.
+- **Vendor/Document Management:** Users can manage vendors and documents, with the ability to add and edit entries.
+
+**UX Risks:**
+1. **Vendor/Document Management:** The management of vendors and documents could be more intuitive, especially for users with limited technical skills.
+2. **Task Management:** The task management section could use more visual cues to help users understand the different tasks and their status.
+
+**Alternative and Concrete Native Check:**
+- **Vendor/Document Management:** Implement a drag-and-drop feature for adding and reordering vendors and documents.
+- **Task Management:** Use color-coding or icons to differentiate between different tasks and their status.
+
+**Hypotheses and Evidence:**
+- **Vendor/Document Management:** Users often struggle with the initial setup of vendors and documents. A drag-and-drop feature could significantly reduce this confusion.
+- **Task Management:** Users frequently report difficulty in understanding the purpose of each task. Visual aids could help clarify these tasks.
+
+### Conclusion
+
+Both CasitaDex and Event Command have potential UX risks that could be addressed with targeted improvements. Implementing tutorials, visual aids, and intuitive features could significantly enhance the user experience and make the apps more accessible and user-friendly.

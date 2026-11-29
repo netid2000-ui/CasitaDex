@@ -1,0 +1,61 @@
+Here’s a concise **senior-friendly UX review** for both apps, addressing visible issues and actionable risks based on the provided screenshots and specifications:
+
+---
+
+### **CasitaDex: Local-First Memory App**
+**Visible Issues & Risks:**
+1. **Clarity in "Add Photo" Button:**
+   - The button lacks a clear visual cue for photo selection (e.g., a camera icon overlay). Seniors may struggle to recognize it as a photo upload prompt, especially if text is small or unreadable.
+   - *Hypothesis:* Users might accidentally tap elsewhere, leading to confusion or missed uploads.
+   - *Alternative:* Add a subtle camera icon or expand the button to show a preview thumbnail.
+
+2. **Collapsed "Memory Details" Section:**
+   - The "Memory details" link is unclickable (grayed out) and lacks visual feedback for expansion. Seniors may not realize it’s expandable.
+   - *Hypothesis:* Users could overlook additional fields (e.g., tags, location) or private notes, reducing usability.
+   - *Alternative:* Use an arrow icon or animated cursor to indicate expandability.
+
+3. **Optional vs. Required Fields Ambiguity:**
+   - The "Memory name" field is marked as required but lacks a clear visual indicator (e.g., a red asterisk or tooltip). Seniors might skip it unintentionally.
+   - *Alternative:* Add a tooltip or underline the field with a red border when empty.
+
+4. **Photo Limit Notification:**
+   - The "Photos: 0/5" counter is minimal. Seniors might not grasp the 5-photo limit, especially if they’re unsure about memory size constraints.
+   - *Alternative:* Show a progress bar or a friendly prompt like, "You have 5 slots. Add a photo to save your memory."
+
+---
+
+### **Event Command: Local-First Event Planning**
+**Visible Issues & Risks:**
+1. **Guest Entry Flow:**
+   - The "Contact information" and "Import from phone contacts" fields are optional but critical for event coordination. Seniors might miss them if they’re not prompted clearly.
+   - *Hypothesis:* Incomplete guest details could lead to missed invitations or confusion.
+   - *Alternative:* Add a tooltip or a "Why is this optional?" explanation near the fields.
+
+2. **Mobile Phone Field:**
+   - The "+1 202 555 0100" example is generic and unhelpful. Seniors might not recognize it as a placeholder.
+   - *Alternative:* Replace with a realistic example (e.g., "+1 202 555-1234") or a "Use your phone number" prompt.
+
+3. **Dietary/Accessibility Section:**
+   - The optional section is buried under "Private host notes," which might confuse users. Seniors could overlook it entirely.
+   - *Hypothesis:* Critical details (e.g., allergies) might be forgotten.
+   - *Alternative:* Move it to a more prominent tab (e.g., "Details") or add a sticky note reminder.
+
+4. **Preferred Contact Method:**
+   - The radio buttons are compact and unlabelled for "Text," "Email," and "Phone." Seniors might misclick or misread them.
+   - *Alternative:* Use larger, labeled buttons with icons (e.g., 📱 for Text, 📧 for Email).
+
+5. **Empty State Handling:**
+   - The "New guest" form is empty, and there’s no visual feedback when saving. Seniors might not realize they need to fill in details.
+   - *Alternative:* Add a "You have 1 guest to add" counter or a "Save changes" confirmation dialog.
+
+---
+
+### **Cross-App UX Risks:**
+- **Consistency:** Both apps lack consistent visual cues (e.g., color schemes, icons) for actions like "Save" or "Cancel," which could cause confusion.
+- **Assistive Tech:** Missing ARIA labels or keyboard navigation support may exclude users with disabilities.
+- **Error Handling:** No clear feedback for invalid inputs (e.g., invalid email or phone number).
+
+---
+**Evidence-Based Recommendations:**
+- Test with seniors to validate hypotheses (e.g., photo uploads, optional fields).
+- Prior

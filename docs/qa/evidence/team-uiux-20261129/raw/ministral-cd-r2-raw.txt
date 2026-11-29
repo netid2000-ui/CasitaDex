@@ -1,0 +1,6 @@
+1. **Missing Required Field Validation**: The "Memory name" field lacks real-time validation to ensure it is filled before submission, risking empty entries.
+
+2. **Accessibility Concerns for Save Button**:
+   - The **Save** button lacks keyboard focus indicators (e.g., outline/color change).
+   - **Visual contrast** may be insufficient for users with low vision; ensure sufficient contrast (e.g., dark text on light background).
+   - **Missing ARIA attributes** (e.g., `aria-label="Save Memory"`) could hinder screen reader users.

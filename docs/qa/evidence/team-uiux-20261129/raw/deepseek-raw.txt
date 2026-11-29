@@ -1,0 +1,19 @@
+### CasitaDex: Household Recall  
+**Risk:** Discoverability of "Create Paths" may hinder user adoption due to lack of clear entry points. The prominent "Home" route and three explicit create paths (Home/Photos/Reminders/Find) may confuse users unfamiliar with the app's structure, leading to missed opportunities for customization.  
+
+**Alternative:** Implement a guided onboarding flow or contextual help to explain the purpose and benefits of "Create Paths."  
+
+**Native Check:** Observe if users navigate to "Create Paths" organically or require prompts to utilize the feature.  
+
+---
+
+### Event Command: Event Planning  
+**Risk:** Information density in the "More" section (e.g., contacts, dietary, accessibility) may overwhelm users, causing drop-offs during event setup.  
+
+**Alternative:** Streamline the form by prioritizing essential fields and offering a "Quick Setup" option for common events.  
+
+**Native Check:** Test if users complete the form without hesitation or if they skip optional sections, indicating usability issues.  
+
+---
+
+Both apps require careful attention to user guidance and task prioritization to ensure adoption and satisfaction.

@@ -1,0 +1,59 @@
+Peer challenge: Gemini withdrew proposed consolidation and disabled empty tools; it retains measured photo contrast, keyboard and unprompted discovery. Perplexity verified platform targets and recommends testing labels/hints before changing approved flow. Qwen and DeepSeek suggested tutorials/quick setup without observed user trials; Qwen also suggested drag-and-drop and conflated the apps. Exact source recheck: CD src/app/index.tsx target photo mode /add?mode=photo; src/eng-screens.tsx 322-348 renders Photos first specifically for editingPhotoDraft, then required title, while standard Add Memory puts title first and photos later. Existing helper text says attach a photo vs add description or photo. Save disabled when title empty, review Add screenshot shows required label. EC GuestsScreen.tsx 293 accessibleValue Details entered · host only, 300 Save guest after fields; MoreMenu.tsx 38 explicit More planning tools. Reassess your proposals with the evidence. What should we actually prioritize versus merely test? Distinguish confirmed observations, conditional improvements and owner decisions; no native claims, 250 words.
+
+Message collapsed
+Show more
+1 minute ago
+
+
+
+Claude responded: Reassessment
+Checking the title-first ordering against the photo draft
+
+Checking the title-first ordering against the photo draft
+Reassessment
+
+I haven’t seen the code or run anything, so this rests on your excerpts.
+
+Confirmed observations
+CD photo mode: editingPhotoDraft renders photos first, then the required title. Standard Add Memory puts the title first. That gives the two paths a real structural difference, so my “Add Memory vs Add Photo Memory may blur together” concern is mostly withdrawn.
+Save and title: Save is disabled when the title is empty, and the required label is visible in the review screenshot. My “disabled Save needs a hint” concern is narrowed.
+Helper copy: The text “Add a description or a photo to save your memory” doesn’t mention the title, though Save also needs one. That is a copy mismatch from your own excerpts.
+EC disclosure: accessibleValue carries “Details entered · host only”, which answers my announcement concern. MoreMenu line 38 names “More planning tools” explicitly, which reduces my labeling concern.
+EC Save: Save guest (line 300) comes after the fields. Whether it stays visible while scrolling is not shown.
+Prioritize
+CD helper copy: Say “Add a title, then a description or photo.” It’s a one-line change and needs no new flow.
+Conditional (change only if a test shows a problem)
+EC Save placement: At large text or with contact expanded, check whether Save scrolls out of reach. If so, consider a sticky bar. The cost is less room for the form.
+Disabled Save hint: Add it only if unprompted users get stuck.
+Test, don’t change
+
+Unprompted discovery of “More planning tools” for a first vendor (Gemini and I agree), photo-header contrast, keyboard behavior, and 200% text. Perplexity’s platform-target check is the right method.
+
+Owner decisions
+Is photo-first in photo mode an intended exception to “title first”?
+Is the EC Save placement acceptable?
+Rejected
+
+Tutorials, quick-setup flows and drag-and-drop have no observed user evidence. They conflict with EC’s “less is more”, and Qwen’s drag-and-drop suggestion mixed up the two apps.
+
+
+Create a doc
+
+
+
+
+
+1 minute ago
+
+Write a message…
+
+
+
+
+
+
+Claude is AI and can make mistakes. Please double-check responses.
+
+Sonnet 5.5
+ Medium
+Claude finished the response
