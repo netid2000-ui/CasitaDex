@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+import {createHomeRefreshGate,sameHomeDraft} from '../src/home-refresh-gate.ts';
+const source=readFileSync(new URL('../src/app/index.tsx',import.meta.url),'utf8');
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
+const snap=(draft=null)=>({draft,data:{memories:[]},attempts:{}});
+const settle=async()=>{for(let i=0;i<25;i++)await Promise.resolve();};
+function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject};}
+function harness(){
+ let cursor=0,focusEffect,cleanup;const slots=[],reads=[],routes=[],alerts=[],discards=[];
+ const react={createElement:(type,props,...children)=>({type,props:{...props,children}}),useCallback:fn=>fn,useRef:v=>{const i=cursor++;return slots[i]??={current:v};},useState:v=>{const i=cursor++;if(!(i in slots))slots[i]=v;return[slots[i],n=>{slots[i]=typeof n==='function'?n(slots[i]):n;}];}};
+ const store={load:()=>{const d=deferred();reads.push(d);return d.promise;},discard:async(...args)=>{discards.push(args);}};
+ const modules={react,'react-native':{Alert:{alert:(...args)=>alerts.push(args)},ScrollView:'ScrollView'},'expo-router':{router:{push:x=>routes.push(x)},useFocusEffect:fn=>{focusEffect=fn;}},
+ 'expo-constants':{expoConfig:{extra:{parityQaSeed:false}}},'../find-context':{beginFreshFind:()=>1},'../qa-illustration-bytes':{},'../eng-runtime':{getEngStore:async()=>store},'../ui':{Button:'Button',Copy:'Copy',useTheme:()=>({colors:{ink:'black'}})},'../figma-first/FigmaHome':{FigmaHome:'FigmaHome'},'../home-refresh-gate':{createHomeRefreshGate,sameHomeDraft}};
+ const exports={};vm.runInNewContext(js,{exports,require:key=>{if(!(key in modules))throw Error('Unexpected dependency '+key);return modules[key];},console:{warn(){}}});
+ // Home default renders the nested component; execute it with the actual source hooks.
+ function render(){cursor=0;const outer=exports.default();return outer.type(outer.props);}
+ function nodes(n){return !n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];}
+ const home=()=>nodes(render()).find(n=>n.type==='FigmaHome').props;
+ const hasText=text=>nodes(render()).some(n=>n.type==='Copy'&&n.props.children.includes(text));
+ const retry=()=>nodes(render()).find(n=>n.type==='Button'&&n.props.label==='Retry loading memories')?.props;
+ return {reads,routes,alerts,discards,home,hasText,retry,focus(){render();cleanup=focusEffect();},blur(){cleanup?.();},resolve(i,value){reads[i].resolve(value);},reject(i){reads[i].reject(Error('Synthetic read rejection'));}};
+}
+test('cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation',async()=>{
+ const h=harness();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
+ h.resolve(0,snap());await settle();assert.equal(h.hasText('Loading saved memories…'),false);
+ h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),false);
+ h.home().onAction('memory');h.home().onAction('photo');await settle();assert.equal(h.reads.length,3);assert.equal(h.home().actionBusy,true);
+ h.resolve(2,snap({id:'new',checkpoint:2}));await settle();assert.equal(h.alerts[0][0],'Unfinished memory');
+ h.resolve(1,snap());await settle();assert.equal(h.home().draftPending,true);
+ h.alerts[0][2][0].onPress();assert.equal(h.home().actionBusy,false);assert.deepEqual(h.routes,[]);
+});
+test('focus loss invalidates an outstanding command and confirmed discard never touches a changed draft',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onAction('photo');await settle();h.blur();h.resolve(1,snap());await settle();assert.deepEqual(h.routes,[]);
+ h.focus();await settle();h.resolve(2,snap());await settle();
+ h.home().onAction('memory');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();
+ h.alerts[0][2][2].onPress();await settle();h.resolve(4,snap({id:'B',checkpoint:1}));await settle();
+ assert.deepEqual(h.discards,[]);assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
+});
+test('failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation',async()=>{
+ const h=harness();h.focus();await settle();h.reject(0);await settle();assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
+ h.retry().onPress();h.blur();h.focus();await settle();assert.equal(h.hasText('Loading saved memories…'),true);
+ h.resolve(1,snap());await settle();
+ h.home().onAction('reminder');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);assert.ok(h.retry());
+ h.home().onAction('reminder');await settle();h.resolve(3,snap({id:'A',checkpoint:1}));await settle();assert.deepEqual(h.routes,['/reminders-manage?mode=new&origin=home']);
+});
+test('confirmed discard passes exact identity, then rereads before navigating',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onAction('photo');await settle();h.resolve(1,snap({id:'A',checkpoint:4}));await settle();
+ h.alerts[0][2][2].onPress();await settle();h.resolve(2,snap({id:'A',checkpoint:4}));await settle();
+ assert.deepEqual(h.discards,[['A',4]]);
+ h.resolve(3,snap());await settle();assert.deepEqual(h.routes,['/add?mode=photo']);
+});
+test('resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap());await settle();
+ h.home().onAction('memory');await settle();h.resolve(1,snap({id:'A',checkpoint:1}));await settle();
+ const old=h.alerts[0];old[3].onDismiss();assert.equal(h.home().actionBusy,false);
+ h.home().onAction('memory');await settle();h.resolve(2,snap({id:'A',checkpoint:2}));await settle();
+ old[2][2].onPress();await settle();assert.equal(h.reads.length,3);
+ h.alerts[1][2][1].onPress();await settle();h.resolve(3,snap({id:'A',checkpoint:2}));await settle();
+ assert.deepEqual(h.routes,['/add']);assert.deepEqual(h.discards,[]);
+});
+test('a cached presentation survives refocus read failure but cannot authorize a command',async()=>{
+ const h=harness();h.focus();await settle();h.resolve(0,snap({id:'A',checkpoint:1}));await settle();
+ h.blur();h.focus();await settle();h.reject(1);await settle();
+ assert.equal(h.home().draftPending,true);assert.ok(h.retry());assert.equal(h.hasText('Loading saved memories…'),false);
+ h.home().onAction('photo');await settle();h.reject(2);await settle();assert.deepEqual(h.routes,[]);assert.equal(h.home().actionBusy,false);
+ h.home().onAction('photo');await settle();h.resolve(3,snap());await settle();assert.deepEqual(h.routes,['/add?mode=photo']);
+});
