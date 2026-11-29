@@ -1,0 +1,27 @@
+appId: com.designsbyfa.casitadex.platformqa
+name: Observe native Home error and conditional Retry
+---
+- stopApp
+- launchApp:
+    clearState: false
+- assertVisible: "Search Memories"
+- extendedWaitUntil:
+    notVisible: "Loading saved memories.*"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Retry loading memories"
+    commands:
+      - takeScreenshot: retry-observed
+      - tapOn: "Retry loading memories"
+      - extendedWaitUntil:
+          notVisible: "Retry loading memories"
+          timeout: 60000
+      - assertNotVisible: "Loading saved memories.*"
+      - takeScreenshot: retry-recovered
+- assertNotVisible: "Saved memories could not be loaded.*"
+- tapOn: "Search Memories"
+- extendedWaitUntil:
+    visible: "${COUNT} results"
+    timeout: 30000
+- takeScreenshot: verified-count
