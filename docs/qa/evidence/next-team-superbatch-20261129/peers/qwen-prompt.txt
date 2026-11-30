@@ -1,0 +1,87 @@
+Independent Designs by FA QA review, please research current official React Native 0.86 ScrollView/FlatList and Expo SDK57 docs before concluding. Both apps are local-first; no paid or production changes. Exact synthetic CasitaDex QA17 evidence: Android label-target automation previously navigated to plan, corrected class-specific EditText scrolling entered a title, Cancel retained draft, after force-stop/relaunch Resume retained exact title. Event Command QA3 1,000-guest filter passed; add form lived in FlatList header with 1,000 disabled rows, repeated scroll overshoot missed dietary field. QA4 renders existing name/party/contact/dietary/assistance/Save/Cancel controls in bounded ScrollView with automaticallyAdjustKeyboardInsets, keeps roster FlatList when not adding; existing recovery/dirty/save handlers unchanged. 1325 source domain tests + typecheck/lint pass, native QA4 tests not yet executed. Independently challenge architecture/assumptions, distinguish observed facts vs hypotheses, specify top 3 benign acceptance tests and alternatives. No offensive testing or invented results. 170 words max; give official docs links and disclose if not browsed.
+
+Local reviewer: no web access; supplied references https://reactnative.dev/docs/0.86/scrollview and https://reactnative.dev/docs/0.86/flatlist and https://docs.expo.dev/versions/v57.0.0/ . Inspect this actual tracked diff. Identify concrete concern or explicitly state insufficient evidence.
+diff --git a/src/screens/GuestsScreen.tsx b/src/screens/GuestsScreen.tsx
+index 5654f03..daf7b5c 100644
+--- a/src/screens/GuestsScreen.tsx
++++ b/src/screens/GuestsScreen.tsx
+@@ -266,12 +266,7 @@ export default function GuestsScreen({ startAdding, onReviewBudget, onNavigation
+     <Text accessibilityRole="header" style={[styles.title, fonts.heading]}>{title}</Text>
+   </View>;
+ 
+-  if (bulk) return <ScrollView style={styles.screen} contentContainerStyle={styles.content}><BulkGuestCommunications guests={guests} onClose={()=>setBulk(false)}/></ScrollView>;
+-  return <View style={styles.screen}>
+-    <FlatList style={selected && !adding ? styles.hidden : undefined} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+-      data={visible}
+-      keyExtractor={guest => guest.id}
+-      ListHeaderComponent={<View style={{ gap: 12 }}>
++  const guestStatus = <>
+       {!offlineQueueVerified ? <View accessibilityRole="alert" style={{ padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.amber, backgroundColor: colors.amberSoft, marginBottom: 12 }}><Text style={{ color: colors.ink, fontSize: 16, fontWeight: '700' }}>Checking pending changes — editing temporarily blocked</Text><Text style={{ color: colors.ink, fontSize: 15 }}>Do not clear app storage. Refresh when connectivity returns.</Text></View> : null}
+       {pendingOfflineCount > 0 ? <View accessibilityRole="alert" style={{ padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.amber, backgroundColor: colors.amberSoft, marginBottom: 12 }}>
+         <Text style={{ color: colors.ink, fontWeight: '700', fontSize: 16 }}>{pendingOfflineCount} change{pendingOfflineCount === 1 ? '' : 's'} saved on this device — not synced</Text>
+@@ -281,14 +276,20 @@ export default function GuestsScreen({ startAdding, onReviewBudget, onNavigation
+         <Text style={{ color: colors.ink, fontSize: 15, marginTop: 4 }}>Showing saved event information. Task completion and RSVP changes can be saved on this device. Other edits require reconnection.</Text>
+       </View> : null}
+ 
+-      {!compactSearch && heading("Guests")}
+-      {!compactSearch && (adding || mayManage) && <Pressable accessibilityRole="button" accessibilityLabel={adding ? 'Cancel adding guest' : 'Add guest'} disabled={creating} onPress={() => { if (adding) cancelAddGuest(); else void openAddGuest(); }} style={{ minHeight: 48, padding: 12, backgroundColor: palette.action, borderRadius: 8 }}><NavigationLabel direction={adding ? 'collapse' : 'expand'} style={{ color: colors.onAction, fontWeight: '700' }}>{adding ? 'Cancel adding guest' : 'Add guest'}</NavigationLabel></Pressable>}
+-      {adding ? <Card style={{ gap: 12 }}>
++  </>;
++  // The finite guest editor must not share scroll geometry with a potentially
++  // thousand-row virtualized roster. Keep all draft state and save/cancel handlers.
++  if (adding) return <ScrollView testID="guest-add-form" style={styles.screen} automaticallyAdjustKeyboardInsets
++      contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
++      {guestStatus}
++      {heading("Guests")}
++      <Pressable accessibilityRole="button" accessibilityLabel="Cancel adding guest" disabled={creating} onPress={cancelAddGuest} style={{ minHeight: 48, padding: 12, backgroundColor: palette.action, borderRadius: 8 }}><NavigationLabel direction="collapse" style={{ color: colors.onAction, fontWeight: '700' }}>Cancel adding guest</NavigationLabel></Pressable>
++      <Card style={{ gap: 12 }}>
+         <Text style={[styles.label, fonts.bold]}>New guest</Text>
+         <Text style={[styles.label, fonts.bold]}>Guest name (required)</Text>
+-        <TextInput value={guestName} onChangeText={setGuestName} maxLength={120} placeholder="Guest name" placeholderTextColor={palette.muted} accessibilityLabel="Guest name, required" style={{ minHeight: 48, borderWidth: 1, borderColor: colors.green, borderRadius: 8, padding: 12, color: colors.ink }} />
++        <TextInput editable={!creating} value={guestName} onChangeText={setGuestName} maxLength={120} placeholder="Guest name" placeholderTextColor={palette.muted} accessibilityLabel="Guest name, required" style={{ minHeight: 48, borderWidth: 1, borderColor: colors.green, borderRadius: 8, padding: 12, color: colors.ink }} />
+         <Text style={[styles.label, fonts.bold]}>Invited people (required) · 1–20</Text>
+-        <TextInput value={guestPartySize} onChangeText={setGuestPartySize} keyboardType="number-pad" placeholder="Party size" placeholderTextColor={palette.muted} accessibilityLabel="Party size, required" style={{ minHeight: 48, borderWidth: 1, borderColor: colors.green, borderRadius: 8, padding: 12, color: colors.ink }} />
++        <TextInput editable={!creating} value={guestPartySize} onChangeText={setGuestPartySize} keyboardType="number-pad" placeholder="Party size" placeholderTextColor={palette.muted} accessibilityLabel="Party size, required" style={{ minHeight: 48, borderWidth: 1, borderColor: colors.green, borderRadius: 8, padding: 12, color: colors.ink }} />
+         <GuestContactFields value={guestContact} onChange={setGuestContact} onName={n=>{if(n)setGuestName(current=>current.trim()?current:n)}} disabled={creating}/>
+         <Pressable accessibilityRole="button" accessibilityLabel={guestNeedsOpen?"Hide guest needs":"Dietary and accessibility details (optional)"} accessibilityValue={{text:guestDietary.trim()||guestAccess.trim()?"Details entered · host only":"No details entered"}} accessibilityState={{expanded:guestNeedsOpen}} onPress={()=>setGuestNeedsOpen(v=>!v)} style={[styles.secondary,{minHeight:48}]}><NavigationLabel direction={guestNeedsOpen?'collapse':'expand'} style={[styles.label,fonts.bold]}>{guestNeedsOpen?'Hide guest needs':'Dietary and accessibility details (optional)'}</NavigationLabel>{!guestNeedsOpen&&(guestDietary.trim()||guestAccess.trim())?<Text style={[styles.meta,fonts.body]}>Details entered · host only</Text>:null}</Pressable>
+         {guestNeedsOpen?<View style={{gap:12}}>
+@@ -298,9 +299,20 @@ export default function GuestsScreen({ startAdding, onReviewBudget, onNavigation
+         <Text style={[styles.label,fonts.bold]}>Accessibility or assistance notes (optional · host only)</Text><TextInput accessibilityLabel="New guest assistance notes" value={guestAccess} onChangeText={setGuestAccess} editable={!creating} maxLength={500} multiline style={[styles.field,styles.dietaryField,fonts.body]}/>
+         </View>:null}
+         <Pressable accessibilityRole="button" accessibilityLabel="Save new guest" accessibilityState={{ disabled: creating || !mayManage }} disabled={creating || !mayManage} onPress={() => { void submitGuest(); }} style={[styles.primary, (creating || !mayManage) && styles.disabled]}><NavigationLabel style={[styles.primaryText, fonts.bold]}>{creating ? 'Saving…' : 'Save guest'}</NavigationLabel></Pressable>
+-      </Card> : null}
++      </Card>
++  </ScrollView>;
++  if (bulk) return <ScrollView style={styles.screen} contentContainerStyle={styles.content}><BulkGuestCommunications guests={guests} onClose={()=>setBulk(false)}/></ScrollView>;
++  return <View style={styles.screen}>
++    <FlatList style={selected ? styles.hidden : undefined} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
++      data={visible}
++      keyExtractor={guest => guest.id}
++      ListHeaderComponent={<View style={{ gap: 12 }}>
++      {guestStatus}
++      {!compactSearch && heading("Guests")}
++      {!compactSearch && mayManage && <Pressable accessibilityRole="button" accessibilityLabel="Add guest" disabled={creating} onPress={()=>void openAddGuest()} style={{ minHeight: 48, padding: 12, backgroundColor: palette.action, borderRadius: 8 }}><NavigationLabel direction="expand" style={{ color: colors.onAction, fontWeight: '700' }}>Add guest</NavigationLabel></Pressable>}
++
+ 
+-      {!adding && mayManage && <Pressable accessibilityRole="button" style={styles.secondary} onPress={()=>setBulk(true)}><NavigationLabel style={[styles.label,fonts.bold]}>Contact multiple guests</NavigationLabel></Pressable>}
++      {mayManage && <Pressable accessibilityRole="button" style={styles.secondary} onPress={()=>setBulk(true)}><NavigationLabel style={[styles.label,fonts.bold]}>Contact multiple guests</NavigationLabel></Pressable>}
+       <View style={styles.searchWrap}>
+         <Search size={17} color={colors.muted} />
+         <TextInput
+@@ -358,14 +370,14 @@ export default function GuestsScreen({ startAdding, onReviewBudget, onNavigation
+       </View>}
+       renderItem={({ item: guest }) => <Pressable key={guest.id} style={[styles.row, { marginVertical: 4 }]} accessibilityRole="button"
+         accessibilityLabel={guest.name + ', party of ' + guest.partySize + ', ' + guest.rsvp}
+-        disabled={adding} onPress={() => { Keyboard.dismiss(); setSavedId(null); setGuestCopyId(null); setSelectedId(guest.id); }}>
++        onPress={() => { Keyboard.dismiss(); setSavedId(null); setGuestCopyId(null); setSelectedId(guest.id); }}>
+         <View style={styles.copy}><Text style={[styles.name, fonts.heading]}>{guest.name}</Text>
+           <Text style={[styles.meta, fonts.body]}>Party of {guest.partySize} · {guest.rsvp}</Text>
+           {savedId === guest.id && <Text accessibilityLiveRegion="polite" style={[styles.status, fonts.bold]}>Guest saved</Text>}
+         </View><ChevronRight size={20} color={palette.action} />
+       </Pressable>}
+     />
+-    {selected && !adding && <ScrollView key={selected.id} automaticallyAdjustKeyboardInsets contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
++    {selected && <ScrollView key={selected.id} automaticallyAdjustKeyboardInsets contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+       {heading(guestCopyId===snapshot.eventId+':'+selected.id ? 'Guest copy' : detailsId ? 'Edit guest' : 'Guest details')}
+       {guestCopyId===snapshot.eventId+':'+selected.id ? <>
+         <Pressable accessibilityRole="button" style={styles.secondary} onPress={()=>setGuestCopyId(null)}><NavigationLabel direction="back" style={[styles.label,fonts.bold]}>Back to guest details</NavigationLabel></Pressable>

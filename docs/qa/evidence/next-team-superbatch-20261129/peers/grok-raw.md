@@ -1,0 +1,9 @@
+I'll check the official React Native 0.86 and Expo SDK 57 docs first, then separate observed QA facts from assumptions.Official pages confirm SDK 57 tracks RN 0.86. I’m checking whether keyboard inset and list-header behavior actually cover the Android failure.**QA note (local only).** Browsed: [ScrollView](https://reactnative.dev/docs/scrollview), [FlatList](https://reactnative.dev/docs/flatlist), [Expo SDK 57](https://docs.expo.dev/versions/v57.0.0/). SDK 57.0.0 pins RN 0.86. KeyboardAvoidingView, the 0.86 blog, and the SDK 57 changelog were search snippets only, not fully browsed.
+
+**Facts:** CasitaDex QA17 retained an Android title across Cancel and force-stop/Resume. Event Command QA3’s 1,000-guest filter passed; the add form sat in a FlatList header and scroll overshot dietary. QA4 puts those controls in a bounded ScrollView with `automaticallyAdjustKeyboardInsets` and keeps the roster FlatList when not adding. Handlers are unchanged. Domain tests, typecheck, and lint passed; native QA4 was not run.
+
+**Challenge:** Docs mark that prop iOS-only (default false). It does not fix Android overshoot. FlatList virtualizes and can drop offscreen state; a header form over a long list is a poor scroll target. ScrollView needs a bounded parent height. CasitaDex is not evidence this field is reachable. JS green is not a native pass.
+
+**Accept (synthetic, local):** (1) Android, 1,000 rows: dietary fully visible and editable, no overshoot. (2) Cancel and force-stop/Resume keep the exact dietary string; scroll alone does not dirty. (3) iOS keyboard keeps the field visible; repeat on Android without treating the iOS prop as a pass.
+
+**If Android keyboard still covers it:** use KeyboardAvoidingView with an explicit `behavior`, or scroll the form ScrollView on `keyboardDidShow`. Do not return the form to `ListHeaderComponent`.
