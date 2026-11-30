@@ -1,0 +1,9 @@
+# Current authoritative checks (November 29 Central)
+- Apple physical-device testing https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices — simulator is not equivalent to hardware for features or performance. Physical iPhone installation not owner acceptance.
+- Apple assistive technology https://developer.apple.com/documentation/accessibility/performing-accessibility-testing-for-your-app — VoiceOver requires physical device and actual task execution.
+- Android accessibility https://developer.android.com/guide/topics/ui/accessibility/views/testing-views — manual assistive technology and analysis tools complement automated checks; hierarchy/screenshots alone are not speech tests.
+- Apple Sandbox https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox — development-signed app/real product sandbox test accounts and no charge in sandbox only.
+- Google test billing https://developer.android.com/google/play/billing/test — test-track ordinary purchase may result in actual charge unless license tester; no checkout or publishing here without verified test account eligibility and separately approved store operations.
+- Apple privacy https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy/ and https://developer.apple.com/app-store/app-privacy-details/ — declarations include third-party code and must correspond to actual behavior.
+- Google data safety https://support.google.com/googleplay/android-developer/answer/10144311 — developer accountable for accurate declarations.
+Claude/Gemini/Grok summaries are not independent authoritative source proof. Any price and competitor feature claim not separately verified is a hypothesis, not used to change approved tiers. Perplexity not offered in existing AccessPack model menu; no new account or paid service.

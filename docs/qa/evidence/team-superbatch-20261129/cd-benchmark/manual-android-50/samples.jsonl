@@ -1,0 +1,11 @@
+{"case": "process-cold home visible", "status": "PASS", "ms": 3106, "detail": ""}
+{"case": "quiet home sampled", "status": "PASS", "ms": 1966, "detail": ""}
+{"case": "Add Reminder cancel return", "status": "PASS", "ms": 7921, "detail": ""}
+{"case": "Find verified count", "status": "PASS", "ms": 4491, "detail": ""}
+{"case": "Find selective query", "status": "PASS", "ms": 4938, "detail": ""}
+{"case": "Home quiet refocus", "status": "PASS", "ms": 3994, "detail": ""}
+{"case": "photo gallery", "status": "PASS", "ms": 4337, "detail": ""}
+{"case": "photo viewer first", "status": "PASS", "ms": 4268, "detail": ""}
+{"case": "photo viewer next", "status": "PASS", "ms": 4251, "detail": ""}
+{"case": "photo viewer close", "status": "PASS", "ms": 4016, "detail": ""}
+{"case": "Add Memory draft", "status": "FAIL", "ms": 40036, "detail": "Not found .*Benchmark synthetic draft.* / absent None"}

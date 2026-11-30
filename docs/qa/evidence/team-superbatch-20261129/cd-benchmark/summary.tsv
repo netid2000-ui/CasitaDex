@@ -1,0 +1,70 @@
+run	case	status	ms
+maestro-ios-100-r1	cold-launch-home-visible	PASS	2617
+maestro-ios-100-r1	cold-launch-no-loading-or-retry	PASS	8769
+maestro-ios-100-r1	Add Reminder -> Reminder title (Required) #1	PASS	920
+maestro-ios-100-r1	Cancel -> quiet Home (sampled) #1	PASS	1369
+maestro-ios-100-r1	Find open to verified result count #1	PASS	1181
+maestro-ios-100-r1	Benchmark item 001 -> 1 result #1	PASS	1728
+maestro-ios-100-r1	quiet-home-return (sampled) #1	PASS	1675
+maestro-ios-100-r1	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	912
+maestro-ios-100-r1	Photo viewer first with no sampled error #1	PASS	1945
+maestro-ios-100-r1	Photo viewer next with no sampled error #1	PASS	1641
+maestro-ios-100-r1	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	1348
+maestro-ios-100-r1	quiet-home-return (sampled) #2	PASS	1572
+maestro-ios-100-r1	Add Memory -> Memory name (Required) #1	PASS	964
+maestro-ios-100-r1	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	1991
+maestro-ios-100-r1	Cancel -> Search Memories #1	PASS	1406
+maestro-ios-100-r1	Add Photo Memory -> draft alert #1	PASS	1177
+maestro-ios-100-r1	Cancel -> Search Memories #2	PASS	1115
+maestro-ios-100-r1	Add Memory -> Resume draft #1	PASS	1140
+maestro-ios-100-r1	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	1125
+maestro-ios-100-r1	Cancel -> Search Memories #3	PASS	849
+maestro-ios-100-r1	Add Photo Memory -> Unfinished memory #1	PASS	1129
+maestro-ios-100-r1	Discard exact draft -> photo editor #1	PASS	6723
+maestro-ios-100-r1	Cancel -> quiet Home (sampled) #2	PASS	1444
+maestro-ios-20-r1	cold-launch-home-visible	PASS	2880
+maestro-ios-20-r1	cold-launch-no-loading-or-retry	PASS	5105
+maestro-ios-20-r1	Add Reminder -> Reminder title (Required) #1	PASS	1077
+maestro-ios-20-r1	Cancel -> quiet Home (sampled) #1	PASS	1395
+maestro-ios-20-r1	Find open to verified result count #1	PASS	1316
+maestro-ios-20-r1	Benchmark item 001 -> 1 result #1	PASS	2108
+maestro-ios-20-r1	quiet-home-return (sampled) #1	PASS	1683
+maestro-ios-20-r1	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	859
+maestro-ios-20-r1	Photo viewer first with no sampled error #1	PASS	1908
+maestro-ios-20-r1	Photo viewer next with no sampled error #1	PASS	1975
+maestro-ios-20-r1	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	1811
+maestro-ios-20-r1	quiet-home-return (sampled) #2	PASS	2312
+maestro-ios-20-r1	Add Memory -> Memory name (Required) #1	PASS	1075
+maestro-ios-20-r1	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	2024
+maestro-ios-20-r1	Cancel -> Search Memories #1	PASS	1489
+maestro-ios-20-r1	Add Photo Memory -> draft alert #1	PASS	1416
+maestro-ios-20-r1	Cancel -> Search Memories #2	PASS	1337
+maestro-ios-20-r1	Add Memory -> Resume draft #1	PASS	1294
+maestro-ios-20-r1	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	1232
+maestro-ios-20-r1	Cancel -> Search Memories #3	PASS	972
+maestro-ios-20-r1	Add Photo Memory -> Unfinished memory #1	PASS	1218
+maestro-ios-20-r1	Discard exact draft -> photo editor #1	PASS	2779
+maestro-ios-20-r1	Cancel -> quiet Home (sampled) #2	PASS	1551
+maestro-ios-50-r1	cold-launch-home-visible	PASS	2718
+maestro-ios-50-r1	cold-launch-no-loading-or-retry	PASS	6283
+maestro-ios-50-r1	Add Reminder -> Reminder title (Required) #1	PASS	892
+maestro-ios-50-r1	Cancel -> quiet Home (sampled) #1	PASS	1480
+maestro-ios-50-r1	Find open to verified result count #1	PASS	1165
+maestro-ios-50-r1	Benchmark item 001 -> 1 result #1	PASS	1772
+maestro-ios-50-r1	quiet-home-return (sampled) #1	PASS	1913
+maestro-ios-50-r1	Photos -> View photo 1 of Benchmark item 001 full screen #1	PASS	880
+maestro-ios-50-r1	Photo viewer first with no sampled error #1	PASS	2113
+maestro-ios-50-r1	Photo viewer next with no sampled error #1	PASS	1586
+maestro-ios-50-r1	Close photo -> View photo 1 of Benchmark item 001 full screen #1	PASS	1320
+maestro-ios-50-r1	quiet-home-return (sampled) #2	PASS	1537
+maestro-ios-50-r1	Add Memory -> Memory name (Required) #1	PASS	834
+maestro-ios-50-r1	Benchmark synthetic draft -> .*Benchmark synthetic draft.* #1	PASS	1990
+maestro-ios-50-r1	Cancel -> Search Memories #1	PASS	983
+maestro-ios-50-r1	Add Photo Memory -> draft alert #1	PASS	1289
+maestro-ios-50-r1	Cancel -> Search Memories #2	PASS	1125
+maestro-ios-50-r1	Add Memory -> Resume draft #1	PASS	1224
+maestro-ios-50-r1	Resume draft -> .*Benchmark synthetic draft.* #1	PASS	1123
+maestro-ios-50-r1	Cancel -> Search Memories #3	PASS	852
+maestro-ios-50-r1	Add Photo Memory -> Unfinished memory #1	PASS	1121
+maestro-ios-50-r1	Discard exact draft -> photo editor #1	PASS	4149
+maestro-ios-50-r1	Cancel -> quiet Home (sampled) #2	PASS	1447
