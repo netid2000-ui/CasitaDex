@@ -1,0 +1,10 @@
+STOREKIT: catalog, free, completed, owned, restore, refund PASS
+STOREKIT BRIDGE: actual JS received delayed approval and refund PASS
+STOREKIT: pending, no premature unlock, approval PASS
+STOREKIT: injected cancellation surfaced as error: unknown
+STOREKIT: injected error does not unlock PASS; sheet cancellation pending
+Test Case '-[PlusStoreSessionTests.PlusStoreSessionTests testLocalPurchaseLifecycle]' passed (1.023 seconds).
+Test Suite 'PlusStoreSessionTests' passed at 2026-11-29 22:15:34.244.
+Test Suite 'PlusStoreSessionTests.xctest' passed at 2026-11-29 22:15:34.244.
+Test Suite 'Selected tests' passed at 2026-11-29 22:15:34.245.
+** TEST EXECUTE SUCCEEDED **
