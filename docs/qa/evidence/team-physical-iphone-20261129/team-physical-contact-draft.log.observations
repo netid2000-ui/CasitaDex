@@ -1,0 +1,8 @@
+PHYSICAL_FIELD_PASS Memory name (Required)
+PHYSICAL_CD_DRAFT_RESTART_PASS; exact synthetic draft retained, no saved memory changed
+Test Case '-[CasitaDexAuditTests.PhysicalTeamFollowupTests testCasitaDexSyntheticDraftIfEmpty]' passed (30.469 seconds).
+PHYSICAL_FIELD_PASS guest-contact-email
+PHYSICAL_FIELD_PASS guest-contact-notes
+PHYSICAL_EC_CONTACT_RESTART_PREVIEW_PASS
+Test Case '-[CasitaDexAuditTests.PhysicalTeamFollowupTests testEventCommandSyntheticContact]' passed (42.508 seconds).
+** TEST SUCCEEDED **

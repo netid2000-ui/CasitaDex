@@ -1,0 +1,36 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceName": "iPhone",
+        "modelName": "iPhone 17 Pro Max",
+        "osBuildNumber": "24C5049f",
+        "osVersion": "27.3",
+        "platform": "iOS"
+      },
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "passedTests": 2,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "CasitaDexAudit \u00b7 Built with macOS 27.0.1",
+  "expectedFailures": 0,
+  "failedTests": 0,
+  "finishTime": 1796013087.057,
+  "passedTests": 2,
+  "result": "Passed",
+  "runtimeWarnings": [],
+  "skippedTests": 0,
+  "startTime": 1796013011.345,
+  "statistics": [],
+  "testFailures": [],
+  "title": "Test - CasitaDexAudit",
+  "topInsights": [],
+  "totalTestCount": 2
+}

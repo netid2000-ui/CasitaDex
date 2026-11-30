@@ -1,0 +1,5 @@
+PHYSICAL_CD_HOME_DATE_TIME_CANCEL_PASS
+Test Case '-[CasitaDexAuditTests.PhysicalTeamFollowupTests testCasitaDexReminderReadOnly]' passed (20.731 seconds).
+/Volumes/FA-Development/Designs-by-FA/QA-Evidence/team-physical-iphone-20261129/physical-harness/AuditTests/SearchLocationTests.swift:35: error: -[CasitaDexAuditTests.PhysicalTeamFollowupTests testEventCommandFreshGuestCreate] : XCTAssertEqual failed: ("Optional("QAiPhone Nov29 Event")") is not equal to ("Optional("QA iPhone Nov29 Event")") - Event name
+Test Case '-[CasitaDexAuditTests.PhysicalTeamFollowupTests testEventCommandFreshGuestCreate]' failed (7.752 seconds).
+** TEST EXECUTE FAILED **
