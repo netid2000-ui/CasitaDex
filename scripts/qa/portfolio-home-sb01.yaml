@@ -1,0 +1,34 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- stopApp
+- launchApp:
+    clearState: false
+- takeScreenshot: "home_prior"
+- assertVisible:
+    text: "Find a memory"
+- assertVisible:
+    text: "A little home for what you want to remember."
+- assertVisible:
+    text: "Search Memories"
+- assertVisible:
+    text: "Add Memory"
+- assertVisible:
+    text: "Add Photo Memory"
+- assertVisible:
+    text: "Add Reminder"
+- tapOn:
+    text: "Search Memories"
+- assertVisible:
+    text: "Find"
+- tapOn:
+    text: "Home"
+- assertVisible:
+    text: "Find a memory"
+- tapOn:
+    text: "Add Reminder"
+- assertVisible:
+    text: ".*Reminder title.*"
+- tapOn:
+    text: "Cancel"
+- assertVisible:
+    text: "Find a memory"

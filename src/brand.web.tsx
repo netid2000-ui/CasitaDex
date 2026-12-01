@@ -16,7 +16,7 @@ export function BrandLogo({ width = 160 }: { width?: number }) {
   const markHeight = markWidth * (366.3 / 495);
   const wordSize = Math.min(18, Math.max(12, width * 0.103));
   const wordColor = dark ? "#FFF9EC" : "#003F30";
-  return <View accessible accessibilityRole="image" accessibilityLabel="CasitaDex, Designs by F and A"
+  return <View accessible accessibilityRole="image" accessibilityLabel="CasitaDex, Designs by FA"
     style={{ width, minHeight: 52, flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 0 }}>
     <Image source={dark ? require("../assets/brand/logo-art-dark.png") : require("../assets/brand/logo-art-light.png")}
       accessible={false} resizeMode="contain" style={{ width: markWidth, height: markHeight, flexShrink: 0 }} />
@@ -24,7 +24,7 @@ export function BrandLogo({ width = 160 }: { width?: number }) {
       <Text allowFontScaling={false} numberOfLines={1}
         style={{ color: wordColor, fontSize: wordSize, fontWeight: "700", letterSpacing: -0.25 }}>CasitaDex</Text>
       <Text allowFontScaling={false} numberOfLines={1}
-        style={{ color: wordColor, fontSize: Math.min(9, Math.max(7, width * 0.051)), fontWeight: "700", letterSpacing: 0.2 }}>DESIGNS BY F&A</Text>
+        style={{ color: wordColor, fontSize: Math.min(9, Math.max(7, width * 0.051)), fontWeight: "700", letterSpacing: 0.2 }}>DESIGNS BY FA</Text>
     </View>
   </View>;
 }

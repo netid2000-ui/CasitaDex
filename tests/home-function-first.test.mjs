@@ -6,7 +6,7 @@ test('Home presents one prominent Find action without an orphaned duplicate',()=
  const home=read('../src/app/index.tsx');
  const figma=read('../src/figma-first/FigmaHome.tsx');
  assert.match(figma,/accessibilityLabel="Search Memories"/);
- assert.match(figma,/minHeight:50[^}]*borderWidth:1/);
+ assert.match(figma,/minHeight:50[^}]*borderWidth:2/);
  assert.doesNotMatch(home,/>Find a memory<\/Text>/);
  assert.match(home,/onFind=.*fresh:beginFreshFind\(\)/);
 });

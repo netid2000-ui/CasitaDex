@@ -1,0 +1,24 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- scrollUntilVisible:
+    element:
+      text: "Search Memories"
+    direction: DOWN
+- assertVisible: "Search Memories"
+- scrollUntilVisible:
+    element:
+      text: "Add Reminder"
+    direction: DOWN
+- assertVisible: "Add Reminder"
+- takeScreenshot: portfolio_accessibility_actions
+- tapOn: "Add Reminder"
+- assertVisible: ".*Reminder title.*"
+- tapOn: "Cancel"
+- scrollUntilVisible:
+    element:
+      text: "Find a memory"
+    direction: UP
+- assertVisible: "Find a memory"
