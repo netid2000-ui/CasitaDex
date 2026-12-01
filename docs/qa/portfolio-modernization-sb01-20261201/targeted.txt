@@ -1,0 +1,39 @@
+✔ Home remains command-only without recent memory feed (0.637708ms)
+✔ Reminder preview uses typed read-only projection and max two due items (0.199042ms)
+✔ Home commands render approved navigation glyph assets instead of letter placeholders (0.428833ms)
+✔ Figma-first Home never exposes an unfinished draft card or delete control (0.138584ms)
+✔ Home keeps reminder creation but has no reminder feed (0.089667ms)
+✔ Home presents one prominent Find action without an orphaned duplicate (0.495958ms)
+✔ Home never classifies loading snapshot as a draft (0.143292ms)
+(node:47451) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-portfolio-modernization-20261201/src/portfolio-brand.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-portfolio-modernization-20261201/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cold load is visible, later refocus is quiet, command uses fresh draft despite prior presentation (2.111041ms)
+✔ focus loss invalidates an outstanding command and confirmed discard never touches a changed draft (0.591917ms)
+✔ failed verification blocks each route and retry remains actionable; a fresh reminder read authorizes navigation (0.48725ms)
+✔ confirmed discard passes exact identity, then rereads before navigating (0.33875ms)
+✔ resume rechecks captured draft; dismiss releases lock; stale alert callbacks do nothing (0.37825ms)
+✔ a cached presentation survives refocus read failure but cannot authorize a command (0.3055ms)
+✔ navigation no-blur watchdog recovers a command lock and blur removes it (0.28525ms)
+✔ cached retry is explicit and single flight; Android positive button is Resume (0.331709ms)
+✔ Find double tap pushes only once and navigation recovery allows retry (0.278666ms)
+✔ interrupted explicit retry does not block fresh commands after refocus (0.427791ms)
+✔ vanished draft cannot be resumed or discarded from old alert (0.281833ms)
+✔ actual FigmaHome commands expose disabled/busy state and remain layout-stable (4.884416ms)
+(node:47452) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-portfolio-modernization-20261201/src/portfolio-brand.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-portfolio-modernization-20261201/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ portfolio identity and exact approved slogans (0.466084ms)
+✔ shared spacing meets minimum targets and contains no data or runtime identity (0.118042ms)
+✔ light Home text and focus contrast against actual semantic surfaces (0.107958ms)
+✔ dark Home text and focus contrast against actual semantic surfaces (0.039541ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.838083
