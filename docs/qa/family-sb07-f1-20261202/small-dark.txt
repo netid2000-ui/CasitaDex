@@ -1,0 +1,13 @@
+Running on iPhone 17e - iOS 27.0 - 0CF68821-4830-4F0A-9F11-6EC453916E5C
+ > Flow max
+Launch app "com.designsbyfa.casitadex.familyqa24"... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED
+Assert that "Search Memories" is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot first-viewport... COMPLETED
+Tap on "Search Memories"... COMPLETED
+Assert that "Find" is visible... COMPLETED
+Tap on "Home"... COMPLETED
+Assert that "Search Memories" is visible... COMPLETED
+Scrolling DOWN until "A little home for what you want to remember." is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot slogan-below-search... COMPLETED
