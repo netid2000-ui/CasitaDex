@@ -6,6 +6,7 @@ import {LocationPicker} from "./location-picker";
 import {LabelManagement} from "./label-management";
 import {useStatusAnnouncement} from "./use-status-announcement";
 import { reminderPickerDisplay } from "./reminder-picker-layout";
+import { reminderEditorAdaptiveLayout } from "./reminder-editor-adaptive-layout";
 import {ReminderValueControl} from "./reminder-value-control";
 import {MemoryEditorIcon} from "./memory-editor-controls";
 import {MemoryEditOptionalField,referenceHint} from "./memory-edit-optional-field";
@@ -130,6 +131,7 @@ export function EngReminders(){
  const {width,fontScale}=useWindowDimensions();
  const {large}=useData();
  const inlineDatePicker=reminderPickerDisplay("date",width,fontScale,large)==="inline";
+ const adaptiveLayout=reminderEditorAdaptiveLayout(width,fontScale,large);
  const {s,colors,dark}=useTheme(),params=useLocalSearchParams<{mode?:string;id?:string;memoryId?:string;origin?:string}>();
  const [items,setItems]=useState<StandaloneReminder[]>([]),[expandedReminder,setExpandedReminder]=useState<string|null>(null),[editing,setEditing]=useState<string|null>(params.mode==="new"?"new":null);
  const reminderBaseline=useRef<{title:string;notes:string;dueDate:string;dueTime:string;repeat:RepeatSchedule}|null>(null);
@@ -163,14 +165,14 @@ export function EngReminders(){
   save();
  }
  async function act(task:()=>Promise<unknown>,success:string){if(busy)return;setBusy(true);try{const result=await task();await refresh();setEditing(null);setStatus(typeof result==="string"?result:success);if(editing!==null)router.replace(savedReminderDestination(params.memoryId,params.origin));}catch(e){setStatus(message(e));}finally{setBusy(false);}}
- return <Page independent title="Reminders" hideHeading stickyActions={editing!==null?<View style={{maxWidth:720,width:"100%",alignSelf:"center"}}>  <View style={{flexDirection:"row",gap:10,alignItems:"center",justifyContent:"space-between"}}>
-   <View><Button compact editorial icon={<MemoryEditorIcon name="cancel"/>} variant="quiet" label="Cancel" onPress={leaveReminder}/></View>
-   <View><Button compact editorial primary icon={<MemoryEditorIcon name="save"/>} label="Save Reminder" displayLabel="Save" disabled={busy||!title.trim()} onPress={saveReminderWithDuplicateCheck}/></View>
+ return <Page independent title="Reminders" hideHeading stickyActions={editing!==null?<View style={{maxWidth:720,width:"100%",alignSelf:"center"}}>  <View style={{flexDirection:"row",gap:10,alignItems:"center",justifyContent:"space-between",flexWrap:adaptiveLayout.stackActions?"wrap":"nowrap"}}>
+   <View style={adaptiveLayout.stackActions?{maxWidth:"100%",flexShrink:1}:undefined}><Button compact editorial icon={<MemoryEditorIcon name="cancel"/>} variant="quiet" label="Cancel" onPress={leaveReminder}/></View>
+   <View style={adaptiveLayout.stackActions?{maxWidth:"100%",flexShrink:1}:undefined}><Button compact editorial primary icon={<MemoryEditorIcon name="save"/>} label="Save Reminder" displayLabel="Save" disabled={busy||!title.trim()} onPress={saveReminderWithDuplicateCheck}/></View>
   </View></View>:undefined}>
  {params.memoryId?<Button compact label="‹ Return to Memory Details" onPress={returnToLinkedMemory}/>:null}
  {editing===null?<><Copy>Reminders are saved locally. Device alerts need permission and a future due time; delivery can vary with device settings. If daylight saving skips a scheduled local time, the alert moves forward by the gap. A repeated time uses the earlier occurrence.</Copy><Button label="Enable device reminder alerts" onPress={()=>void act(()=>requestStandaloneReminderAlerts(),"Device alerts checked.")}/></>:null}
  {editing!==null?<View style={{gap:12}}>
-  <Copy kind="title">{editing==="new"?"Add Reminder":"Edit Reminder"}</Copy>
+  <Copy kind="title" accessibilityRole="header" style={adaptiveLayout.headingFontSize===undefined?undefined:{fontSize:adaptiveLayout.headingFontSize,lineHeight:adaptiveLayout.headingLineHeight}}>{editing==="new"?"Add Reminder":"Edit Reminder"}</Copy>
   <View><Field editorial iosTextView={plusFeatureEnforcementEnabled} nativeEditing={plusFeatureEnforcementEnabled} label="Reminder title (Required)" value={title} onChangeText={setTitle} maxLength={200}/></View>
   <View style={{gap:16}}>
 
