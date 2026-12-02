@@ -35,7 +35,7 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
    >
     {!layout.compactDecorations?<Text accessible={false} style={{color:colors.focus,fontSize:20*scale}}>⌕</Text>:null}
     <Text style={{flex:1,flexShrink:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text>
-    <Text accessible={false} allowFontScaling={!layout.compactDecorations} style={{color:colors.focus,fontSize:22*scale,fontWeight:"600"}}>›</Text>
+    {!layout.compactDecorations?<Text accessible={false} allowFontScaling={!layout.compactDecorations} style={{color:colors.focus,fontSize:22*scale,fontWeight:"600"}}>›</Text>:null}
    </Pressable>
 
    {layout.sloganBelowSearch?slogan:null}
