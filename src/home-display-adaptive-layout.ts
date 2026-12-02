@@ -6,6 +6,8 @@
  * OS accessibility scaling, and established visual hierarchy.
  */
 
+export const HOME_SLOGAN_BELOW_SEARCH_SCALE = 1.5;
+
 export interface HomeLayoutDecision {
   titleFontSize: number;
   titleLineHeight: number;
@@ -13,6 +15,7 @@ export interface HomeLayoutDecision {
   actionLineHeight: number;
   supportScale: number;
   compactDecorations: boolean;
+  sloganBelowSearch: boolean;
 }
 
 /**
@@ -46,5 +49,6 @@ export function homeDisplayAdaptiveLayout(
     actionLineHeight: 27 * supportScale,
     supportScale,
     compactDecorations: systemScale >= 1.8,
+    sloganBelowSearch: systemScale >= HOME_SLOGAN_BELOW_SEARCH_SCALE,
   };
 }

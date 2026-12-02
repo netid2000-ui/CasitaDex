@@ -118,10 +118,14 @@ test('actual FigmaHome commands expose disabled/busy state and remain layout-sta
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
  const exports={},react={createElement:(type,props,...children)=>({type,props:{...props,children}})};
  const colors={paper:'paper',white:'white',ink:'ink',muted:'muted',focus:'focus',accent:'accent',separator:'separator'};
- const modules={react,'react-native':{Image:'Image',Pressable:'Pressable',Text:'Text',View:'View',useWindowDimensions:()=>({fontScale:1})},'../home-display-adaptive-layout':{homeDisplayAdaptiveLayout},'../ui':{useTheme:()=>({colors}),Copy:'Copy'},'../state':{useData:()=>({large:false})},'../theme':{editorialFonts:{heading:'heading',body:'body'}},'../portfolio-brand':{portfolioBrand,portfolioSpacing}};
+ let fontScale=1;
+ const modules={react,'react-native':{Image:'Image',Pressable:'Pressable',Text:'Text',View:'View',useWindowDimensions:()=>({fontScale})},'../home-display-adaptive-layout':{homeDisplayAdaptiveLayout},'../ui':{useTheme:()=>({colors}),Copy:'Copy'},'../state':{useData:()=>({large:false})},'../theme':{editorialFonts:{heading:'heading',body:'body'}},'../portfolio-brand':{portfolioBrand,portfolioSpacing}};
  vm.runInNewContext(js,{exports,require:key=>key.includes('home-botanical.png')?1:modules[key]});
  const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];
  function controls(busy){return nodes(exports.FigmaHome({actionBusy:busy,draftPending:false,onAction(){},onFind(){},onSettings(){}})).filter(n=>n.type==='Pressable').map(n=>({label:n.props.accessibilityLabel,disabled:n.props.disabled,state:n.props.accessibilityState,style:typeof n.props.style==='function'?n.props.style({pressed:false}):n.props.style}));}
+ const textOrder=()=>nodes(exports.FigmaHome({actionBusy:false,draftPending:false,onAction(){},onFind(){},onSettings(){}})).flatMap(n=>n.type==='Text'?n.props.children.filter(x=>typeof x==='string'):[]);
+ const normal=textOrder(); assert.equal(normal.filter(x=>x===portfolioBrand.casitaDex.slogan).length,1); assert.ok(normal.indexOf(portfolioBrand.casitaDex.slogan)<normal.indexOf('Find a memory')); assert.ok(normal.indexOf('Find a memory')<normal.indexOf('Search Memories'));
+ fontScale=3.12; const max=textOrder(); assert.equal(max.filter(x=>x===portfolioBrand.casitaDex.slogan).length,1); assert.ok(max.indexOf('Find a memory')<max.indexOf('Search Memories')); assert.ok(max.indexOf('Search Memories')<max.indexOf(portfolioBrand.casitaDex.slogan)); fontScale=1;
  const idle=controls(false),busy=controls(true);assert.equal(idle.length,4);assert.equal(busy.length,4);
  for(let i=0;i<busy.length;i++){assert.equal(busy[i].label,idle[i].label);assert.equal(busy[i].disabled,true);assert.equal(busy[i].state.disabled,true);assert.equal(busy[i].style.opacity,0.55);assert.equal(idle[i].disabled,false);assert.equal(idle[i].style.opacity,1);assert.equal(busy[i].style.minHeight,idle[i].style.minHeight);if(i>0)assert.equal(busy[i].state.busy,true);}
 });

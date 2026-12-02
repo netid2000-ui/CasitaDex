@@ -16,10 +16,12 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
  const scale=layout.supportScale;
  const actions=[{kind:"memory",label:"Add Memory",icon:"＋"},{kind:"photo",label:"Add Photo Memory",icon:"▧"},{kind:"reminder",label:"Add Reminder",icon:"▣"}] as const;
 
+ const slogan=<Text style={{fontFamily:editorialFonts.body,fontSize:14*scale,lineHeight:20*scale,color:colors.muted}}>{portfolioBrand.casitaDex.slogan}</Text>;
+
  return (
   <View style={{flexGrow:1,backgroundColor:colors.paper,paddingHorizontal:portfolioSpacing.screen,paddingBottom:24,gap:portfolioSpacing.section}}>
    <View style={{gap:6}}>
-    <Text style={{fontFamily:editorialFonts.body,fontSize:14*scale,lineHeight:20*scale,color:colors.muted}}>{portfolioBrand.casitaDex.slogan}</Text>
+    {!layout.sloganBelowSearch?slogan:null}
     <Text accessibilityRole="header" style={{fontFamily:editorialFonts.heading,fontSize:layout.titleFontSize,lineHeight:layout.titleLineHeight,color:colors.ink}}>Find a memory</Text>
    </View>
 
@@ -35,6 +37,8 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
     <Text style={{flex:1,flexShrink:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text>
     <Text accessible={false} allowFontScaling={!layout.compactDecorations} style={{color:colors.focus,fontSize:22*scale,fontWeight:"600"}}>›</Text>
    </Pressable>
+
+   {layout.sloganBelowSearch?slogan:null}
 
    {showFirstMemoryPrompt?(
     <View style={{gap:4,paddingVertical:4}}>
