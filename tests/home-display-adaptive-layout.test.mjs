@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {homeDisplayAdaptiveLayout as layout} from '../src/home-display-adaptive-layout.ts';
 test('normal and app-only large retain approved metrics',()=>{
- assert.deepEqual(layout(1,false),{titleFontSize:48,titleLineHeight:54,actionFontSize:21,actionLineHeight:27,supportScale:1});
+ assert.deepEqual(layout(1,false),{titleFontSize:48,titleLineHeight:54,actionFontSize:21,actionLineHeight:27,supportScale:1,compactDecorations:false});
  const v=layout(1,true); assert.equal(v.titleFontSize,48*1.6); assert.equal(v.actionFontSize,21*1.6); assert.equal(v.supportScale,1.6);
 });
 test('editorial heading grows monotonically; native controls retain OS scaling and manual scaling is not compounded',()=>{
@@ -17,4 +17,6 @@ test('editorial heading grows monotonically; native controls retain OS scaling a
  }
  assert.ok(layout(3.12,false).titleFontSize<48);
  assert.equal(layout(3.12,true).supportScale,1);
+ assert.equal(layout(1.79,false).compactDecorations,false);
+ assert.equal(layout(1.8,false).compactDecorations,true);
 });

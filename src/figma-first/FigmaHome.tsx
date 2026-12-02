@@ -31,9 +31,9 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
     onPress={onFind}
     style={({pressed})=>({minHeight:50,paddingHorizontal:16,paddingVertical:12,flexDirection:"row",alignItems:"center",gap:12,borderWidth:2,borderColor:colors.focus,borderRadius:portfolioSpacing.controlRadius,opacity:actionBusy?0.55:1,backgroundColor:pressed?colors.accent:colors.white})}
    >
-    <Text accessible={false} style={{color:colors.focus,fontSize:20*scale}}>⌕</Text>
+    {!layout.compactDecorations?<Text accessible={false} style={{color:colors.focus,fontSize:20*scale}}>⌕</Text>:null}
     <Text style={{flex:1,flexShrink:1,color:colors.ink,fontSize:18*scale,fontWeight:"600",fontFamily:editorialFonts.body}}>Search Memories</Text>
-    <Text accessible={false} style={{color:colors.focus,fontSize:22*scale,fontWeight:"600"}}>›</Text>
+    <Text accessible={false} allowFontScaling={!layout.compactDecorations} style={{color:colors.focus,fontSize:22*scale,fontWeight:"600"}}>›</Text>
    </Pressable>
 
    {showFirstMemoryPrompt?(
@@ -54,9 +54,9 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
       onPress={()=>onAction(a.kind)}
       style={({pressed})=>({minHeight:52,paddingHorizontal:16,paddingVertical:12,borderWidth:1,borderColor:colors.separator,borderRadius:portfolioSpacing.controlRadius,backgroundColor:pressed?colors.accent:colors.white,opacity:actionBusy?0.55:1,flexDirection:"row",alignItems:"center",gap:12})}
      >
-      <Text accessible={false} style={{fontSize:19*scale,color:colors.ink}}>{a.icon}</Text>
+      {!layout.compactDecorations?<Text accessible={false} style={{fontSize:19*scale,color:colors.ink}}>{a.icon}</Text>:null}
       <Text style={{flex:1,flexShrink:1,fontFamily:editorialFonts.heading,fontSize:layout.actionFontSize,lineHeight:layout.actionLineHeight,color:colors.ink}}>{a.label}</Text>
-      <Text accessible={false} style={{fontSize:22*scale,color:colors.muted,paddingLeft:4}}>›</Text>
+      <Text accessible={false} allowFontScaling={!layout.compactDecorations} style={{fontSize:22*scale,color:colors.muted,paddingLeft:4}}>›</Text>
      </Pressable>
     ))}
    </View>

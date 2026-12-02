@@ -12,6 +12,7 @@ export interface HomeLayoutDecision {
   actionFontSize: number;
   actionLineHeight: number;
   supportScale: number;
+  compactDecorations: boolean;
 }
 
 /**
@@ -33,7 +34,7 @@ export function homeDisplayAdaptiveLayout(
 
   // Only the oversized editorial display is compacted at high OS scales.
   // Its effective size grows monotonically, retaining native Text font scaling.
-  // Labels are real controls and retain full OS scaling, without double enlargement.
+  // Labels stay independently scalable and use the full width at extreme sizes.
   const displayEffectiveScale = systemScale <= 1.35
     ? systemScale
     : 1.35 + (systemScale - 1.35) * 0.25;
@@ -44,5 +45,6 @@ export function homeDisplayAdaptiveLayout(
     actionFontSize: 21 * supportScale,
     actionLineHeight: 27 * supportScale,
     supportScale,
+    compactDecorations: systemScale >= 1.8,
   };
 }
