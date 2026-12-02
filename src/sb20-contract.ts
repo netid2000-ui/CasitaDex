@@ -6,7 +6,7 @@ export type Lifecycle = "active" | "archived" | "recently_deleted";
 export interface MemoryV2 {
   id:string; title:string; answer:string; spaceId:string|null;
   categoryIds:string[]; legacyContext:Context|null; location:string; notes:string;
-  confidence:Confidence; source:string; verifiedAt?:string; due?:string;
+  confidence:Confidence; source:string; verifiedAt?:string; locationVerifiedAt?:string; due?:string;
   history:HistoryEntry[]; lifecycle:Lifecycle; deletedAt?:string;
   mediaIds:string[]; demo?:boolean;
   createdAt?:string; updatedAt?:string; archivedAt?:string; deletedInstant?:string;
@@ -82,7 +82,7 @@ export function validateV2(input:unknown, verifiedMediaIds:readonly string[]=[],
   const memories=(d.memories as unknown[]).map(item=>{
     const m=record(item);
     known(m,["id","title","answer","spaceId","categoryIds","legacyContext","location","notes",
-      "confidence","source","verifiedAt","due","history","lifecycle","deletedAt","mediaIds","demo",
+      "confidence","source","verifiedAt","locationVerifiedAt","due","history","lifecycle","deletedAt","mediaIds","demo",
       "createdAt","updatedAt","archivedAt","deletedInstant","events"],"memory");
     if(typeof m.id!=="string"||typeof m.title!=="string"||!m.title.trim()||
       m.title.length>200||typeof m.answer!=="string"||m.answer.length>1000||
@@ -96,6 +96,7 @@ export function validateV2(input:unknown, verifiedMediaIds:readonly string[]=[],
     unique(m.categoryIds,"category membership");unique(m.mediaIds,"media membership");
     if(m.confidence==="Verified"&&(!m.source.trim()||!isDate(m.verifiedAt)))fail("verified evidence missing");
     if(m.verifiedAt!==undefined&&!isDate(m.verifiedAt))fail("invalid verification date");
+    if(m.locationVerifiedAt!==undefined&&(!m.location.trim()||typeof m.locationVerifiedAt!=="string"||!Number.isFinite(Date.parse(m.locationVerifiedAt))||new Date(m.locationVerifiedAt).toISOString()!==m.locationVerifiedAt))fail("invalid location verification");
     if(m.due!==undefined&&!isDate(m.due))fail("invalid reminder date");
     if(m.lifecycle==="recently_deleted"?!isDate(m.deletedAt):m.deletedAt!==undefined)
       fail("invalid deletion state");

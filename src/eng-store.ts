@@ -347,10 +347,11 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       const old=s.data.memories[index];
       if(JSON.stringify(old.mediaIds)!==JSON.stringify(memory.mediaIds)||old.lifecycle!==memory.lifecycle||old.deletedAt!==memory.deletedAt)
         throw Error("Use the lifecycle and media operations");
-      if(memory.confidence!==old.confidence||memory.verifiedAt!==old.verifiedAt)throw Error("Use Review to confirm verification evidence or change status");
+      if(memory.confidence!==old.confidence||memory.verifiedAt!==old.verifiedAt||memory.locationVerifiedAt!==old.locationVerifiedAt)throw Error("Use Review to confirm verification evidence or change status");
       if(JSON.stringify(memory.events)!==JSON.stringify(old.events)||memory.createdAt!==old.createdAt||memory.updatedAt!==old.updatedAt||
         memory.archivedAt!==old.archivedAt||memory.deletedInstant!==old.deletedInstant||JSON.stringify(memory.history)!==JSON.stringify(old.history))throw Error("Use the history or review actions; existing events are preserved");
       const next=clone(memory);
+      if(old.spaceId!==next.spaceId||old.location!==next.location)delete next.locationVerifiedAt;
       if(old.answer.trim()!==next.answer.trim()){
         next.confidence="Needs checking";delete next.verifiedAt;event(next,"answer_edited");
       }
@@ -360,6 +361,12 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(old.due!==next.due)event(next,old.due?"reminder_rescheduled":"reminder_scheduled",next.due?{due:next.due}:{note:"Reminder removed"});
       if(old.spaceId!==next.spaceId||JSON.stringify(old.categoryIds)!==JSON.stringify(next.categoryIds))event(next,"labels_changed");
       next.updatedAt=now().toISOString();s.data.memories[index]=next;
+    })),
+    verifyLocation:(memoryId:string,revision:number)=>serial(()=>mutate(s=>{
+      if(s.revision!==revision)throw Error("Memory changed; check the saved location again");
+      const m=s.data.memories.find(m=>m.id===memoryId);
+      if(!m||m.lifecycle!=="active"||!m.location.trim())throw Error("An active memory with a saved location is required");
+      m.locationVerifiedAt=now().toISOString(); // Explicit location check only; never edit the location, answer, history or timestamps.
     })),
     reviewMemory:(memoryId:string,review:{confidence:MemoryV2["confidence"];source:string},revision:number)=>serial(()=>mutate(s=>{
       if(s.revision!==revision)throw Error("Memory changed; review it again before confirming");
@@ -458,7 +465,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(list.some(x=>x.id!==labelId&&(kind!=="location"||("spaceId" in x&&"spaceId" in label&&x.spaceId===label.spaceId))&&locationKey(x.name)===locationKey(name)))throw Error("That name already exists");
       if(kind==="location"){
         const location=label as import("./sb20-contract.ts").LocationLabel;
-        for(const m of s.data.memories)if(sameLocation(m,location)){m.location=name.trim();event(m,"labels_changed");}
+        for(const m of s.data.memories)if(sameLocation(m,location)){m.location=name.trim();delete m.locationVerifiedAt;event(m,"labels_changed");}
         if(s.draft&&sameLocation(s.draft,location)){s.draft.location=name.trim();s.draft.checkpoint++;}
       }
       label.name=name.trim();
@@ -468,12 +475,12 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       const list=kind==="space"?s.data.spaces:kind==="category"?s.data.categories:(s.data.locations??=[]);if(!list.some(x=>x.id===labelId))throw Error("Label unavailable");
       if(kind==="location"){
         const location=s.data.locations!.find(l=>l.id===labelId)!;
-        for(const m of s.data.memories)if(sameLocation(m,location)){m.location="";event(m,"labels_changed");}
+        for(const m of s.data.memories)if(sameLocation(m,location)){m.location="";delete m.locationVerifiedAt;event(m,"labels_changed");}
         if(s.draft&&sameLocation(s.draft,location)){s.draft.location="";s.draft.checkpoint++;}
         s.data.locations=s.data.locations!.filter(l=>l.id!==labelId);return;
       }
       if(kind==="space"){s.data.spaces=s.data.spaces.filter(x=>x.id!==labelId);unassignSpaceLocations(s.data,labelId);}else s.data.categories=s.data.categories.filter(x=>x.id!==labelId);
-      for(const m of s.data.memories){if(kind==="space"&&m.spaceId===labelId){m.spaceId=null;event(m,"labels_changed");}if(kind==="category"&&m.categoryIds.includes(labelId)){m.categoryIds=m.categoryIds.filter(x=>x!==labelId);event(m,"labels_changed");}}
+      for(const m of s.data.memories){if(kind==="space"&&m.spaceId===labelId){m.spaceId=null;delete m.locationVerifiedAt;event(m,"labels_changed");}if(kind==="category"&&m.categoryIds.includes(labelId)){m.categoryIds=m.categoryIds.filter(x=>x!==labelId);event(m,"labels_changed");}}
       if(s.draft){if(kind==="space"&&s.draft.spaceId===labelId)s.draft.spaceId=null;if(kind==="category")s.draft.categoryIds=s.draft.categoryIds.filter(x=>x!==labelId);s.draft.checkpoint++;}
     })),
     restoreToken:()=>serial(async()=>{await init();return tokenFor(await rawPrimary());}),
