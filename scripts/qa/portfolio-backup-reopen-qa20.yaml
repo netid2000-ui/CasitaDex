@@ -1,0 +1,13 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- scrollUntilVisible:
+    element: "Choose backup to review"
+    direction: UP
+    centerElement: true
+- tapOn: "Choose backup to review"
+- extendedWaitUntil:
+    visible: "Browse"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: qa20-reopened-picker

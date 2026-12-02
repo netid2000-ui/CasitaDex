@@ -1,0 +1,8 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- tapOn:
+    point: "50%,78%"
+- extendedWaitUntil:
+    visible: "Browse"
+    timeout: 20000
+- takeScreenshot: qa20-actual-picker

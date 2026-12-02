@@ -1,0 +1,38 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- swipe:
+    start: "50%,77%"
+    end: "50%,36%"
+    duration: 450
+- takeScreenshot: known-synthetic-grid
+- tapOn:
+    point: "18%,67%"
+- extendedWaitUntil:
+    visible: "Backup checked. Your current data has not been changed."
+    timeout: 45000
+- scrollUntilVisible:
+    element: "Continue to restore"
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: "Confirm replace with reviewed backup"
+- tapOn: "Continue to restore"
+- scrollUntilVisible:
+    element: "Review restore"
+    direction: UP
+    centerElement: true
+- assertVisible: "Review restore"
+- scrollUntilVisible:
+    element: "Confirm replace with reviewed backup"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Confirm replace with reviewed backup"
+- takeScreenshot: intentional-restore-review
+- scrollUntilVisible:
+    element: "Cancel restore"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Cancel restore"
+- extendedWaitUntil:
+    visible: "Restore canceled. Your collection and draft are kept."
+    timeout: 15000
+- assertNotVisible: "Confirm replace with reviewed backup"

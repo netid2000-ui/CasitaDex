@@ -1,0 +1,23 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- launchApp:
+    clearState: false
+- tapOn: "Home"
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: "Backup & restore"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Backup & restore"
+- scrollUntilVisible:
+    element: "Choose backup to review"
+    direction: DOWN
+    centerElement: true
+- swipe:
+    start: "50%,70%"
+    end: "50%,45%"
+    duration: 300
+- tapOn: "Choose backup to review"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: native-picker

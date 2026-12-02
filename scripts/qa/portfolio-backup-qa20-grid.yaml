@@ -1,0 +1,9 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+- waitForAnimationToEnd:
+    timeout: 5000
+- swipe:
+    start: "50%,77%"
+    end: "50%,36%"
+    duration: 450
+- takeScreenshot: qa20-file-grid

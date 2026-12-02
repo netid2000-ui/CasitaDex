@@ -1,0 +1,18 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow portfolio-backup-continue-cancel-sb03
+Swipe from (50%,77%) to (50%,36%) in 450 ms... COMPLETED
+Take screenshot known-synthetic-grid... COMPLETED
+Tap on point (18%,67%)... COMPLETED
+Assert that "Backup checked. Your current data has not been changed." is visible... COMPLETED
+Scrolling DOWN until "Continue to restore" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "Confirm replace with reviewed backup" is not visible... COMPLETED
+Tap on "Continue to restore"... COMPLETED
+Scrolling UP until "Review restore" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "Review restore" is visible... COMPLETED
+Scrolling DOWN until "Confirm replace with reviewed backup" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "Confirm replace with reviewed backup" is visible... COMPLETED
+Take screenshot intentional-restore-review... COMPLETED
+Scrolling DOWN until "Cancel restore" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Cancel restore"... COMPLETED
+Assert that "Restore canceled. Your collection and draft are kept." is visible... COMPLETED
+Assert that "Confirm replace with reviewed backup" is not visible... COMPLETED

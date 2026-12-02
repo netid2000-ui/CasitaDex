@@ -1,0 +1,17 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow portfolio-backup-receipt-sb03
+Tap on point (18%,67%)... COMPLETED
+Assert that "Backup checked. Your current data has not been changed." is visible... COMPLETED
+Scrolling DOWN until "Backup check complete" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "File checked. Your current data has not been changed." is visible... COMPLETED
+Assert that "Memories found: 20" is visible... COMPLETED
+Assert that "Saved photos: 32" is visible... COMPLETED
+Take screenshot receipt-counts... COMPLETED
+Scrolling DOWN until "Done checking" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "Continue to restore" is visible... COMPLETED
+Assert that "Confirm replace with reviewed backup" is not visible... COMPLETED
+Take screenshot receipt-choices... COMPLETED
+Tap on "Done checking"... COMPLETED
+Assert that "Backup check complete. Current collection and draft kept." is visible... COMPLETED
+Assert that "Confirm replace with reviewed backup" is not visible... COMPLETED
+Take screenshot receipt-done... COMPLETED

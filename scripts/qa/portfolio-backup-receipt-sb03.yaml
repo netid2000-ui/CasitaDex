@@ -1,0 +1,31 @@
+appId: com.designsbyfa.casitadex.platformqa
+---
+# Exact synthetic CDXE icon verified in Files on this simulator.
+- tapOn:
+    point: "18%,67%"
+- extendedWaitUntil:
+    visible: "Backup checked. Your current data has not been changed."
+    timeout: 45000
+- scrollUntilVisible:
+    element: "Backup check complete"
+    direction: DOWN
+    centerElement: true
+    timeout: 20000
+- assertVisible: "File checked. Your current data has not been changed."
+- assertVisible: "Memories found: 20"
+- assertVisible: "Saved photos: 32"
+- takeScreenshot: receipt-counts
+- scrollUntilVisible:
+    element: "Done checking"
+    direction: DOWN
+    centerElement: true
+    timeout: 20000
+- assertVisible: "Continue to restore"
+- assertNotVisible: "Confirm replace with reviewed backup"
+- takeScreenshot: receipt-choices
+- tapOn: "Done checking"
+- extendedWaitUntil:
+    visible: "Backup check complete. Current collection and draft kept."
+    timeout: 15000
+- assertNotVisible: "Confirm replace with reviewed backup"
+- takeScreenshot: receipt-done
