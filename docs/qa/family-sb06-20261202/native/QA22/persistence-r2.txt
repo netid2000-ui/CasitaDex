@@ -1,0 +1,14 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow persistence-r2
+Stop com.designsbyfa.casitadex.familyqa22... COMPLETED
+Launch app "com.designsbyfa.casitadex.familyqa22"... COMPLETED
+Tap on "Reminders"... COMPLETED
+Assert that "Edit FA QA filter" is visible... COMPLETED
+Take screenshot synthetic-reminder-retained... COMPLETED
+Tap on "Edit FA QA filter"... COMPLETED
+Assert that ".*Reminder title.*" is visible... COMPLETED
+Take screenshot synthetic-reminder-reopened... COMPLETED
+Tap on "Cancel"... COMPLETED
+Assert that "Edit FA QA filter" is visible... COMPLETED
+Tap on "Home"... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED

@@ -1,0 +1,32 @@
+appId: com.designsbyfa.casitadex.familyqa23
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- scrollUntilVisible:
+    element: "Search Memories"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Add Reminder"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 80
+- takeScreenshot: combined-home-action
+- tapOn: "Add Reminder"
+- scrollUntilVisible:
+    element: "Reminder title (Required)"
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 80
+- takeScreenshot: combined-title-field
+- tapOn:
+    point: "50%,64%"
+- inputText: "QA23 combined scale"
+- hideKeyboard
+- takeScreenshot: combined-title-entered
+- tapOn: "Save Reminder"
+- scrollUntilVisible:
+    element: "Find a memory"
+    direction: UP
+    visibilityPercentage: 80
+- assertVisible: "Find a memory"

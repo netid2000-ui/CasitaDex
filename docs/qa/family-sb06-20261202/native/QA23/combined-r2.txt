@@ -1,0 +1,23 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow combined-field-r2
+Launch app "com.designsbyfa.casitadex.familyqa23"... COMPLETED
+Scrolling DOWN until "Search Memories" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Scrolling DOWN until "Add Reminder" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot combined-home-action... COMPLETED
+Tap on "Add Reminder"... COMPLETED
+Scrolling DOWN until "Reminder title (Required)" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot combined-title-field... COMPLETED
+Tap on point (50%,64%)... COMPLETED
+Input text QA23 combined scale... COMPLETED
+Hide Keyboard... FAILED
+
+Couldn't hide the keyboard. This can happen if the app uses a custom input or doesn't expose a standard dismiss action.
+
+Instead of hideKeyboard, try tapping on non-interactive element to hide keyboard. Example:
+
+- tapOn:
+    text: 'Static Text on your screen'
+
+==== Debug output (logs & screenshots) ====
+
+/Volumes/FA-Development/Designs-by-FA/QA-Evidence/CasitaDex/Family-SB06-20261202/QA23/combined-r2/2026-12-01_213811

@@ -1,0 +1,25 @@
+✔ Home renders the weekday and local date without a time (19.961791ms)
+✔ date remains above borderless Settings, preserving right-hand wordmark and four tabs (0.104292ms)
+✔ all primary tabs share Home header and Photos has no opaque ornament (0.289667ms)
+(node:80858) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/src/home-display-adaptive-layout.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ normal and app-only large retain approved metrics (0.45625ms)
+✔ editorial heading grows monotonically; native controls retain OS scaling and manual scaling is not compounded (0.086125ms)
+✔ Home presents one prominent Find action without an orphaned duplicate (2.523333ms)
+✔ Home never classifies loading snapshot as a draft (0.241875ms)
+(node:80860) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/src/reminder-editor-adaptive-layout.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ normal mode retains existing heading defaults and actions (0.451917ms)
+✔ accessibility scale and app large text activate compact base heading without suppressing OS scaling (0.065333ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.966291

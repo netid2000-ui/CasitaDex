@@ -1,0 +1,24 @@
+appId: com.designsbyfa.casitadex.familyqa23
+---
+- stopApp
+- launchApp:
+    clearState: false
+- tapOn: "Home"
+- tapOn: "Settings"
+- tapOn: "Accessibility"
+- scrollUntilVisible:
+    element: "Large text"
+    direction: DOWN
+- takeScreenshot: large-pref-before-restore
+- tapOn: "Large text"
+- takeScreenshot: large-pref-restored
+- tapOn: "Reminders"
+- assertVisible: "Edit QA23 combined scale"
+- takeScreenshot: retained-after-denying-notifications
+- tapOn: "Edit QA23 combined scale"
+- assertVisible: ".*Reminder title.*"
+- takeScreenshot: retained-editor
+- tapOn: "Cancel"
+- assertVisible: "Edit QA23 combined scale"
+- tapOn: "Home"
+- assertVisible: "Find a memory"

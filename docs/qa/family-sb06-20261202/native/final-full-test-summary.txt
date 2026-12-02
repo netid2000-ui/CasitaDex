@@ -1,0 +1,12 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the supported parsed binary archive types use existing-full recovery policy (0.257333ms)
+✔ validated full v3 backup restores 35 existing memories while offline, without granting new capacity (34.842042ms)
+✔ validated full v4 backup restores 35 existing memories while offline, without granting new capacity (31.987625ms)
+ℹ tests 640
+ℹ suites 0
+ℹ pass 639
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2247.733833

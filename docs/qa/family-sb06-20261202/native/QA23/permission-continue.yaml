@@ -1,0 +1,10 @@
+appId: com.designsbyfa.casitadex.familyqa23
+---
+- tapOn:
+    text: ".*Don.t Allow.*"
+- scrollUntilVisible:
+    element: "Find a memory"
+    direction: UP
+    visibilityPercentage: 80
+- assertVisible: "Find a memory"
+- takeScreenshot: combined-return-home

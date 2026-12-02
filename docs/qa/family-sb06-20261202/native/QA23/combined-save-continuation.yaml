@@ -1,0 +1,11 @@
+appId: com.designsbyfa.casitadex.familyqa23
+---
+- assertVisible: "Save Reminder"
+- takeScreenshot: before-save-with-keyboard
+- tapOn: "Save Reminder"
+- scrollUntilVisible:
+    element: "Find a memory"
+    direction: UP
+    visibilityPercentage: 80
+- assertVisible: "Find a memory"
+- takeScreenshot: combined-return-home

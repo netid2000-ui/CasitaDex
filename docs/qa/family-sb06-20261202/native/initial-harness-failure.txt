@@ -1,0 +1,20 @@
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2325.450666
+
+✖ failing tests:
+
+test at tests/home-option-c-screen.test.mjs:115:1
+✖ actual FigmaHome commands expose disabled/busy state and remain layout-stable (9.433875ms)
+  TypeError [Error]: (0 , react_native_1.useWindowDimensions) is not a function
+      at Object.FigmaHome (evalmachine.<anonymous>:16:66)
+      at controls (file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/tests/home-option-c-screen.test.mjs:123:47)
+      at TestContext.<anonymous> (file:///Volumes/FA-Development/Designs-by-FA/Development/CasitaDex/CD-family-sb06-20261202/tests/home-option-c-screen.test.mjs:124:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

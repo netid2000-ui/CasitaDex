@@ -1,0 +1,21 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow restore-pref-persistence
+Stop com.designsbyfa.casitadex.familyqa23... COMPLETED
+Launch app "com.designsbyfa.casitadex.familyqa23"... COMPLETED
+Tap on "Home"... COMPLETED
+Tap on "Settings"... COMPLETED
+Tap on "Accessibility"... COMPLETED
+Scrolling DOWN until "Large text" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot large-pref-before-restore... COMPLETED
+Tap on "Large text"... COMPLETED
+Take screenshot large-pref-restored... COMPLETED
+Tap on "Reminders"... COMPLETED
+Assert that "Edit QA23 combined scale" is visible... COMPLETED
+Take screenshot retained-after-denying-notifications... COMPLETED
+Tap on "Edit QA23 combined scale"... COMPLETED
+Assert that ".*Reminder title.*" is visible... COMPLETED
+Take screenshot retained-editor... COMPLETED
+Tap on "Cancel"... COMPLETED
+Assert that "Edit QA23 combined scale" is visible... COMPLETED
+Tap on "Home"... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED
