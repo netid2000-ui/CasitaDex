@@ -1,0 +1,16 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow dark-r2
+Launch app "com.designsbyfa.casitadex.familyqa25"... COMPLETED
+Scrolling DOWN until "Add Reminder" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Add Reminder"... COMPLETED
+Swipe from (50%,85%) to (50%,43%) in 650 ms... COMPLETED
+Wait for animation to end... COMPLETED
+Swipe from (50%,46%) to (50%,68%) in 1200 ms... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot field-adjusted... COMPLETED
+Tap on point (50%,43%)... COMPLETED
+Input text QA25 Save dark... COMPLETED
+Take screenshot entered-title... COMPLETED
+Tap on "Save Reminder"... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED
+Take screenshot returned-home... COMPLETED

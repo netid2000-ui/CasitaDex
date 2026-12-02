@@ -1,0 +1,38 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow filled
+Launch app "com.designsbyfa.casitadex.familyqa25"... COMPLETED
+Scrolling DOWN until "Search Memories" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Scrolling DOWN until "Add Reminder" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Add Reminder"... COMPLETED
+Scrolling DOWN until "Reminder title (Required)" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering enabled... COMPLETED
+Take screenshot field-before... COMPLETED
+Tap on point (50%,64%)... COMPLETED
+Input text ${TITLE}... COMPLETED
+Take screenshot filled-before-save... COMPLETED
+Tap on "Save Reminder"... COMPLETED
+Run flow when "Don't Allow" is visible...
+Run flow when "Don't Allow" is visible... SKIPPED
+Scrolling UP until "Find a memory" is visible with speed 40, visibility percentage 80%, timeout 20000 ms, with centering disabled... FAILED
+
+No visible element found: "Find a memory"
+
+Could not find a visible element matching selector: "Find a memory"
+Tip: Try adjusting the following settings to improve detection:
+- `timeout`: current = 20000ms → Increase if you need more time to find the element
+- `speed`: current = 40 (0-100 scale) → Increase for faster scrolling if element is far away
+- `waitToSettleTimeoutMs`: current = Not defined → Set this value (e.g., 500ms) if your UI updates frequently between scrolls
+- `visibilityPercentage`: current = 80% → Lower this value if you want to detect partially visible elements
+- `centerElement`: current = false → Enable if you want the element to be centered after finding it
+
+
+==== Debug output (logs & screenshots) ====
+
+/Volumes/FA-Development/Designs-by-FA/QA-Evidence/CasitaDex/Family-SB07-D4-D5-A-20261202/QA25/filled-save-20261202/light/.maestro/tests/2026-12-02_002758
+╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                │
+│   Debug tests faster by easy access to test recordings, maestro logs, screenshots, and more.   │
+│                                                                                                │
+│   Run your flows on Maestro Cloud:                                                             │
+│   maestro cloud app_file flows_folder/                                                         │
+│                                                                                                │
+╰────────────────────────────────────────────────────────────────────────────────────────────────╯
