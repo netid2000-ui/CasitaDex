@@ -1,3 +1,4 @@
+import {AppBuildIdentityFooter} from "../components/AppBuildIdentityFooter";
 import React,{useState} from "react";
 import {Pressable,Text,View} from "react-native";
 import {useTheme} from "../ui";
@@ -17,5 +18,5 @@ export function FigmaSettings({onOpen}:FigmaSettingsProps){
  return <View style={{backgroundColor:colors.paper,paddingHorizontal:18,paddingBottom:24,gap:16}}>{groups.map(g=><View key={g.title}>
  <Pressable accessibilityRole="button" accessibilityLabel={g.title} accessibilityState={{expanded:!collapsed.includes(g.title)}} onPress={()=>setCollapsed(v=>v.includes(g.title)?v.filter(x=>x!==g.title):[...v,g.title])} style={{minHeight:44,flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}><Text style={{fontFamily:editorialFonts.heading,fontSize:21*scale,color:colors.ink}}>{g.title}</Text><Text style={{color:colors.ink}}>{collapsed.includes(g.title)?"⌄":"⌃"}</Text></Pressable>
  {!collapsed.includes(g.title)?g.items.map(item=><Pressable key={item.id} accessibilityRole="button" accessibilityLabel={item.title} accessibilityHint={item.description} onPress={()=>onOpen(item.id)} style={{minHeight:59,paddingVertical:8,borderTopWidth:1,borderColor:colors.separator,flexDirection:"row",alignItems:"center",gap:10}}><ApprovedIcon name={item.id as ApprovedIconName}/><View style={{flex:1,gap:3}}><Text style={{fontFamily:editorialFonts.body,fontSize:14*scale,color:colors.ink}}>{item.title}</Text><Text style={{fontFamily:editorialFonts.body,fontSize:12*scale,color:colors.muted}}>{item.description}</Text></View><Text style={{fontSize:19,color:colors.ink}}>›</Text></Pressable>):null}
- </View>)}</View>;
+ </View>)}<AppBuildIdentityFooter foregroundColor={colors.muted} fontSize={14*scale}/></View>;
 }
