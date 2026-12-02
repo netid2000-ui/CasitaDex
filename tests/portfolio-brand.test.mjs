@@ -5,8 +5,8 @@ import {lightColors,darkColors} from '../src/theme.ts';
 test('portfolio identity and exact approved slogans',()=>{
  assert.equal(portfolioBrand.publisher,'Designs by FA');
  assert.deepEqual(portfolioBrand.casitaDex,{name:'CasitaDex',slogan:'A little home for what you want to remember.'});
- assert.deepEqual(portfolioBrand.eventCommand,{name:'Event Command',slogan:'A little home for your special occasions.'});
- assert.deepEqual(portfolioBrand.holidayCalendar,{name:'Holiday Calendar',slogan:'A little home for your favorite days.'});
+ assert.deepEqual(portfolioBrand.eventCommand,{name:'Occasion Desk',slogan:'A little home for your special occasions.'});
+ assert.deepEqual(portfolioBrand.holidayCalendar,{name:'Yearleaf',slogan:'A little home for your favorite days.'});
 });
 test('shared spacing meets minimum targets and contains no data or runtime identity',()=>{
  assert.ok(portfolioSpacing.minTarget>=44);

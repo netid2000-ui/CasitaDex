@@ -6,11 +6,11 @@ export const portfolioBrand = {
     slogan: "A little home for what you want to remember.",
   },
   eventCommand: {
-    name: "Event Command",
+    name: "Occasion Desk",
     slogan: "A little home for your special occasions.",
   },
   holidayCalendar: {
-    name: "Holiday Calendar",
+    name: "Yearleaf",
     slogan: "A little home for your favorite days.",
   },
 } as const;
