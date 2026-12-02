@@ -1,0 +1,19 @@
+appId: com.designsbyfa.casitadex.familyqa24
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- assertVisible: "A little home for what you want to remember."
+- assertVisible: "Find a memory"
+- waitForAnimationToEnd
+- takeScreenshot: app-large-only-home
+- tapOn: "Settings"
+- tapOn: "Accessibility"
+- scrollUntilVisible:
+    element: "Large text"
+    direction: DOWN
+- takeScreenshot: app-large-on
+- tapOn: "Large text"
+- takeScreenshot: app-large-restored
+- tapOn: "Home"
+- assertVisible: "Find a memory"

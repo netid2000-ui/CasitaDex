@@ -1,0 +1,12 @@
+appId: com.designsbyfa.casitadex.familyqa24
+---
+- launchApp:
+    clearState: false
+- tapOn: "Home"
+- tapOn: "Settings"
+- tapOn: "Accessibility"
+- assertVisible: "Large text"
+- takeScreenshot: preference-before
+- tapOn: "Large text"
+- takeScreenshot: preference-after
+- tapOn: "Home"

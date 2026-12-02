@@ -1,0 +1,15 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow app-large-only
+Launch app "com.designsbyfa.casitadex.familyqa24"... COMPLETED
+Assert that "A little home for what you want to remember." is visible... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot app-large-only-home... COMPLETED
+Tap on "Settings"... COMPLETED
+Tap on "Accessibility"... COMPLETED
+Scrolling DOWN until "Large text" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot app-large-on... COMPLETED
+Tap on "Large text"... COMPLETED
+Take screenshot app-large-restored... COMPLETED
+Tap on "Home"... COMPLETED
+Assert that "Find a memory" is visible... COMPLETED

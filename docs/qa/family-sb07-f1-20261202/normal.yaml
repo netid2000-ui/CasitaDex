@@ -1,0 +1,17 @@
+appId: com.designsbyfa.casitadex.familyqa24
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- assertVisible: "A little home for what you want to remember."
+- assertVisible: "Find a memory"
+- assertVisible: "Search Memories"
+- assertVisible: "Add Memory"
+- assertVisible: "Add Photo Memory"
+- assertVisible: "Add Reminder"
+- waitForAnimationToEnd
+- takeScreenshot: settled-home
+- tapOn: "Search Memories"
+- assertVisible: "Find"
+- tapOn: "Home"
+- assertVisible: "Find a memory"

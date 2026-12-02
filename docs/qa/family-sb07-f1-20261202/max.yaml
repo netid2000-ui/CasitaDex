@@ -1,0 +1,18 @@
+appId: com.designsbyfa.casitadex.familyqa24
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- assertVisible: "Find a memory"
+- assertVisible: "Search Memories"
+- waitForAnimationToEnd
+- takeScreenshot: first-viewport
+- tapOn: "Search Memories"
+- assertVisible: "Find"
+- tapOn: "Home"
+- assertVisible: "Search Memories"
+- scrollUntilVisible:
+    element: "A little home for what you want to remember."
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: slogan-below-search

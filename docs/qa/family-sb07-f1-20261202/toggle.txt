@@ -1,0 +1,11 @@
+Running on iPhone 18 Pro - iOS 27.0 - B7308CC8-3494-42A9-9099-FF82FC9DEAD6
+ > Flow large-toggle
+Launch app "com.designsbyfa.casitadex.familyqa24"... COMPLETED
+Tap on "Home"... COMPLETED
+Tap on "Settings"... COMPLETED
+Tap on "Accessibility"... COMPLETED
+Assert that "Large text" is visible... COMPLETED
+Take screenshot preference-before... COMPLETED
+Tap on "Large text"... COMPLETED
+Take screenshot preference-after... COMPLETED
+Tap on "Home"... COMPLETED
