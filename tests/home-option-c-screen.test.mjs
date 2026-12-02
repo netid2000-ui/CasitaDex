@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import {readFileSync} from 'node:fs';
 import {portfolioBrand,portfolioSpacing} from '../src/portfolio-brand.ts';
+import {homeDisplayAdaptiveLayout} from '../src/home-display-adaptive-layout.ts';
 import {createHomeRefreshGate,sameHomeDraft} from '../src/home-refresh-gate.ts';
 const source=readFileSync(new URL('../src/app/index.tsx',import.meta.url),'utf8');
 const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
@@ -117,7 +118,7 @@ test('actual FigmaHome commands expose disabled/busy state and remain layout-sta
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,esModuleInterop:true}}).outputText;
  const exports={},react={createElement:(type,props,...children)=>({type,props:{...props,children}})};
  const colors={paper:'paper',white:'white',ink:'ink',muted:'muted',focus:'focus',accent:'accent',separator:'separator'};
- const modules={react,'react-native':{Image:'Image',Pressable:'Pressable',Text:'Text',View:'View'},'../ui':{useTheme:()=>({colors}),Copy:'Copy'},'../state':{useData:()=>({large:false})},'../theme':{editorialFonts:{heading:'heading',body:'body'}},'../portfolio-brand':{portfolioBrand,portfolioSpacing}};
+ const modules={react,'react-native':{Image:'Image',Pressable:'Pressable',Text:'Text',View:'View',useWindowDimensions:()=>({fontScale:1})},'../home-display-adaptive-layout':{homeDisplayAdaptiveLayout},'../ui':{useTheme:()=>({colors}),Copy:'Copy'},'../state':{useData:()=>({large:false})},'../theme':{editorialFonts:{heading:'heading',body:'body'}},'../portfolio-brand':{portfolioBrand,portfolioSpacing}};
  vm.runInNewContext(js,{exports,require:key=>key.includes('home-botanical.png')?1:modules[key]});
  const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[n,...nodes(n.props?.children)];
  function controls(busy){return nodes(exports.FigmaHome({actionBusy:busy,draftPending:false,onAction(){},onFind(){},onSettings(){}})).filter(n=>n.type==='Pressable').map(n=>({label:n.props.accessibilityLabel,disabled:n.props.disabled,state:n.props.accessibilityState,style:typeof n.props.style==='function'?n.props.style({pressed:false}):n.props.style}));}

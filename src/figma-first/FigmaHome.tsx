@@ -1,23 +1,26 @@
 import React from "react";
-import {Image,Pressable,Text,View} from "react-native";
+import {Image,Pressable,Text,View,useWindowDimensions} from "react-native";
 import type {HomeActionKind} from "./HomeActionCard";
 import {useTheme,Copy} from "../ui";
 import {useData} from "../state";
 import {editorialFonts} from "../theme";
 import {portfolioBrand,portfolioSpacing} from "../portfolio-brand";
+import {homeDisplayAdaptiveLayout} from "../home-display-adaptive-layout";
 
 export type FigmaHomeProps={showFirstMemoryPrompt?:boolean;draftPending:boolean;actionBusy?:boolean;onAction:(kind:HomeActionKind)=>void;onSettings:()=>void;onFind:()=>void};
 
 export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=false}:FigmaHomeProps){
  const {colors}=useTheme(),{large}=useData();
- const scale=large?1.6:1;
+ const {fontScale}=useWindowDimensions();
+ const layout=homeDisplayAdaptiveLayout(fontScale,large);
+ const scale=layout.supportScale;
  const actions=[{kind:"memory",label:"Add Memory",icon:"＋"},{kind:"photo",label:"Add Photo Memory",icon:"▧"},{kind:"reminder",label:"Add Reminder",icon:"▣"}] as const;
 
  return (
   <View style={{flexGrow:1,backgroundColor:colors.paper,paddingHorizontal:portfolioSpacing.screen,paddingBottom:24,gap:portfolioSpacing.section}}>
    <View style={{gap:6}}>
     <Text style={{fontFamily:editorialFonts.body,fontSize:14*scale,lineHeight:20*scale,color:colors.muted}}>{portfolioBrand.casitaDex.slogan}</Text>
-    <Text accessibilityRole="header" style={{fontFamily:editorialFonts.heading,fontSize:48*scale,lineHeight:54*scale,color:colors.ink}}>Find a memory</Text>
+    <Text accessibilityRole="header" style={{fontFamily:editorialFonts.heading,fontSize:layout.titleFontSize,lineHeight:layout.titleLineHeight,color:colors.ink}}>Find a memory</Text>
    </View>
 
    <Pressable
@@ -52,7 +55,7 @@ export function FigmaHome({onAction,onFind,showFirstMemoryPrompt,actionBusy=fals
       style={({pressed})=>({minHeight:52,paddingHorizontal:16,paddingVertical:12,borderWidth:1,borderColor:colors.separator,borderRadius:portfolioSpacing.controlRadius,backgroundColor:pressed?colors.accent:colors.white,opacity:actionBusy?0.55:1,flexDirection:"row",alignItems:"center",gap:12})}
      >
       <Text accessible={false} style={{fontSize:19*scale,color:colors.ink}}>{a.icon}</Text>
-      <Text style={{flex:1,flexShrink:1,fontFamily:editorialFonts.heading,fontSize:21*scale,lineHeight:27*scale,color:colors.ink}}>{a.label}</Text>
+      <Text style={{flex:1,flexShrink:1,fontFamily:editorialFonts.heading,fontSize:layout.actionFontSize,lineHeight:layout.actionLineHeight,color:colors.ink}}>{a.label}</Text>
       <Text accessible={false} style={{fontSize:22*scale,color:colors.muted,paddingLeft:4}}>›</Text>
      </Pressable>
     ))}
