@@ -69,6 +69,7 @@ function MemoryLink({memory,data}:{memory:MemoryV2;data?:EngSnapshot["data"]}){
 }
 
 let findCache={query:"",filter:defaultFilter(),page:0,y:0,expanded:false};
+let sessionSearch: {query:string;filter:FindFilter}|null=null;
 export function EngHome(){
  const e=useEng(),{s}=useTheme(),[confirmDelete,setConfirmDelete]=useState(false);
  const home=e.snapshot?homeMemories(e.snapshot.data,day()):null;
@@ -235,6 +236,12 @@ export function EngMemories(){
  const index=useMemo(()=>e.snapshot?searchIndex(e.snapshot.data):[],[e.snapshot]);
  const records=useMemo(()=>findMemories(index,query,f,day()),[index,query,f]);
  useEffect(()=>{findCache={...findCache,query,filter:f,page,expanded:filters};},[query,f,page,filters]);
+ const [pinned,setPinned]=useState(sessionSearch);
+ function pinSearch(){const saved={query,filter:{...f,categories:[...f.categories]}};sessionSearch=saved;setPinned(saved);}
+ function applySearch(){if(!pinned||!e.snapshot)return;const data=e.snapshot.data;const filter=pinned.filter;
+  if((filter.space!==null&&filter.space!=="all"&&!data.spaces.some(x=>x.id===filter.space))||filter.categories.some(id=>!data.categories.some(x=>x.id===id))){Alert.alert("Saved filter is unavailable","A space or category changed. Pin the current search again.");return;}
+  setQuery(pinned.query);setF({...filter,categories:[...filter.categories]});setPage(0);setSelected([]);setSelecting(false);
+ }
  function filter(patch:Partial<FindFilter>){setF(old=>({...old,...patch}));setPage(0);setSelected([]);}
  function bulk(state:MemoryV2["lifecycle"]){const ids=[...selected],revision=e.snapshot!.revision;Alert.alert(`Change ${ids.length} selected memories?`,`Move to ${state==="active"?"Active":state==="archived"?"Archive":"Recently Deleted"}. Photos stay attached. Previous full save remains recoverable.`,[{text:"Cancel",style:"cancel"},{text:"Confirm",onPress:()=>void e.run(async store=>{await store.bulkLifecycle(ids,state,revision);setSelected([]);setSelecting(false);})}]);}
  const hasFilters=f.space!=="all"||f.categories.length>0||f.uncategorized||f.confidence!=="all"||f.reminder!=="all"||f.attachment!=="all";
@@ -244,6 +251,9 @@ export function EngMemories(){
  <Button compact variant="quiet" label="‹ Back to Home" onPress={()=>router.navigate("/")} />
  
  <Field label="Search your memories" value={query} onChangeText={q=>{setQuery(q);setPage(0);}} />
+ <Copy kind="small">Pinned search · available until the app closes.</Copy>
+ <View style={s.row}><Button compact label={pinned?"Replace pinned search":"Pin current search"} disabled={!e.snapshot||selecting} onPress={pinSearch} />
+ {pinned?<><Button compact label="Apply pinned search" disabled={!e.snapshot||selecting} onPress={applySearch} /><Button compact variant="quiet" label="Remove pinned search" onPress={()=>{sessionSearch=null;setPinned(null);}} /></>:null}</View>
  <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{flexDirection:"row",gap:8,paddingBottom:4}}>{(["active","archived","recently_deleted"] as const).map(value=><Button compact key={value} label={value==="active"?"Active":value==="archived"?"Archived":"Recently Deleted"} selected={f.lifecycle===value} onPress={()=>filter({lifecycle:value,reminder:"all"})} />)}</ScrollView>
  <View style={{gap:6}}><Copy kind="small" style={{fontWeight:"600"}}>Space</Copy><ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{flexDirection:"row",gap:8,paddingBottom:4}}><Button compact label="All spaces" selected={f.space==="all"} onPress={()=>filter({space:"all"})} /><Button compact label="Unassigned" selected={f.space===null} onPress={()=>filter({space:null})} />{e.snapshot?.data.spaces.map(x=><Button compact key={x.id} label={x.name} selected={f.space===x.id} onPress={()=>filter({space:x.id})} />)}</ScrollView></View>
  <View style={{gap:6}}><Copy kind="small" style={{fontWeight:"600"}}>Categories (any selected)</Copy><ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{flexDirection:"row",gap:8,paddingBottom:4}}><Button compact label="All categories" selected={!f.categories.length&&!f.uncategorized} onPress={()=>filter({categories:[],uncategorized:false})} /><Button compact label="Uncategorized" selected={f.uncategorized} onPress={()=>filter({categories:[],uncategorized:true})} />{e.snapshot?.data.categories.map(x=><Button compact key={x.id} label={x.name} selected={f.categories.includes(x.id)} onPress={()=>filter({uncategorized:false,categories:f.categories.includes(x.id)?f.categories.filter(id=>id!==x.id):[...f.categories,x.id]})} />)}</ScrollView></View>
