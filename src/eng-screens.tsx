@@ -278,7 +278,7 @@ export function EngAdd(){
   const ownership=useSyncExternalStore(plusEntitlements.subscribe,plusEntitlements.getSnapshot,plusEntitlements.getSnapshot);
   const params=useLocalSearchParams<{mode?:string;origin?:string}>();const addReturn=params.origin==="photos"?"/photos":"/";const photoFirst=params.mode==="photo";
   const e=useEng(),{s,colors}=useTheme();const {setStatus}=e;const [form,setForm]=useState<EngDraft|null>(null),[mode,setMode]=useState<"loading"|"edit">("loading");
-  const [duplicate,setDuplicate]=useState(false);
+  const [duplicate,setDuplicate]=useState<EngDraft|null>(null);
   
   const [discard,setDiscard]=useState(false);
   const [showDraftActions,setShowDraftActions]=useState(false);
@@ -293,14 +293,14 @@ export function EngAdd(){
   useEffect(()=>{
     if(e.snapshot&&!initialized.current){initialized.current=true;current.current=e.snapshot.draft;setForm(e.snapshot.draft);setMode("edit");}
   },[e.snapshot]);
-  useFocusEffect(useCallback(()=>{let active=true;void getEngStore().then(store=>store.load()).then(snapshot=>{if(!active||!initialized.current||!snapshot.draft||!current.current||snapshot.draft.id!==current.current.id)return;if(snapshot.draft.checkpoint>current.current.checkpoint){current.current=snapshot.draft;setForm(snapshot.draft);}}).catch(()=>{});return()=>{active=false;};},[]));
+  useFocusEffect(useCallback(()=>{let active=true;void getEngStore().then(store=>store.load()).then(snapshot=>{if(!active||!initialized.current||!snapshot.draft||!current.current||snapshot.draft.id!==current.current.id)return;if(snapshot.draft.checkpoint>current.current.checkpoint){setDuplicate(null);current.current=snapshot.draft;setForm(snapshot.draft);}}).catch(()=>{});return()=>{active=false;};},[]));
   useEffect(()=>{
     alive.current=true;
     const listener=AppState.addEventListener("change",state=>{if(state!=="active")void flush().catch(e=>{if(alive.current)eSet(message(e));});});
     function eSet(text:string){setStatus(text);}
     return()=>{alive.current=false;listener.remove();void flush().catch(()=>undefined);};
   },[flush,setStatus]);
-  function update(d:EngDraft){current.current=d;setForm(d);}
+  function update(d:EngDraft){setDuplicate(null);current.current=d;setForm(d);}
   function change(patch:Partial<Pick<EngDraft,"title"|"answer"|"location"|"spaceId"|"categoryIds"|"notes"|"source"|"due">>){
     if(blocked.current||done.current||mode!=="edit")return;
     const old=current.current??newEngDraft(),next={...old,...patch,checkpoint:old.checkpoint+1};update(next);
@@ -320,14 +320,25 @@ export function EngAdd(){
       const next=await store.addPhoto(current.current!.id,bytes);update(next.draft!);setStatus("Photo saved with your draft.");
     });
   }
-  async function save(confirmed=false){
+  async function save(reviewed?:EngDraft){
     const draft=current.current;
-    if(!confirmed&&draft?.title.trim()&&e.snapshot&&duplicateCandidates(draft,e.snapshot).length>0){
-      setDuplicate(true);setStatus("A similar saved memory or matching photo exists. Review it before saving another.");return;
+    if(reviewed && reviewed!==draft){setDuplicate(null);setStatus("Draft changed. Review it and tap Save again.");return;}
+    if(!reviewed&&draft?.title.trim()&&e.snapshot&&duplicateCandidates(draft,e.snapshot).length>0){
+      setDuplicate(draft);setStatus("A similar saved memory or matching photo exists. Review it before saving another.");return;
     }
+    const reviewedIds=reviewed&&e.snapshot?duplicateCandidates(reviewed,e.snapshot).map(m=>m.id).sort():[];
     await action(async store=>{
+      if(reviewed){
+        const latest=await store.load();
+        const ids=duplicateCandidates(reviewed,latest).map(m=>m.id).sort();
+        if(!latest.draft||latest.draft.id!==reviewed.id||latest.draft.checkpoint!==reviewed.checkpoint||
+           !reviewedIds.length||ids.length!==reviewedIds.length||ids.some((id,i)=>id!==reviewedIds[i])){
+          setDuplicate(null);setStatus("Draft or matches changed. Review them and tap Save again.");return;
+        }
+      }
       const value=current.current;if(!value)throw Error("Add a memory name and either a description or a photo");
-      await store.saveDraft(value.attempt,value.memoryId);done.current=true;
+      if(value!==draft){setDuplicate(null);setStatus("Draft changed. Review it and tap Save again.");return;}
+      await store.saveDraft(value.attempt,value.memoryId,{checkpoint:value.checkpoint,ids:reviewedIds});done.current=true;
       router.replace(addReturn);
     },true);
   }
@@ -373,8 +384,8 @@ export function EngAdd(){
 
     </>:null}
     {duplicate?<View style={s.panel}><Copy>Possible duplicate. Your draft is safe. Review the existing memory or save anyway.</Copy>{(form&&e.snapshot?duplicateCandidates(form,e.snapshot):[]).map(m=><View key={m.id}><Copy>Existing {m.lifecycle==="recently_deleted"?"Recently Deleted":m.lifecycle} memory</Copy><MemoryLink memory={m} /></View>)}
-      <Button primary label="Return to editing" onPress={()=>setDuplicate(false)} />
-      <Button label="Save as separate memory" disabled={disabled} onPress={()=>void save(true)} />
+      <Button primary label="Return to editing" onPress={()=>setDuplicate(null)} />
+      <Button label="Save as separate memory" disabled={disabled} onPress={()=>void save(duplicate)} />
     </View>:null}
     {discard?<View style={s.panel}><Copy>Discard this unfinished memory and its photos? Saved memories will stay as they are.</Copy>
       <Button label="Keep draft" disabled={disabled} onPress={()=>setDiscard(false)} />

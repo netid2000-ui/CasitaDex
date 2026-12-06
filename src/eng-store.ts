@@ -1,3 +1,4 @@
+import { duplicateCandidates } from "./eng-duplicates.ts";
 import type {BootstrapStep} from "./sqlite-bootstrap.ts";
 import {countedMemories,type ArchiveRecoveryKind} from "./plus-memory-limit.ts";
 import {initialRecoveredIds,retainedRecoveredIds,withinRecoveredAllowance} from "./recovered-memory-allowance.ts";
@@ -319,7 +320,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(!s.draft||s.draft.id!==draftId)throw Error("Draft changed");
       s.draft.photos=s.draft.photos.filter(p=>p.id!==photoId);s.draft.checkpoint++;
     })),
-    saveDraft:(attempt:string,memoryId:string)=>serial(async()=>{
+    saveDraft:(attempt:string,memoryId:string,review?:{checkpoint:number;ids:string[]})=>serial(async()=>{
       id(attempt);id(memoryId);
       const before=await loaded();
       if(Object.hasOwn(before.attempts,attempt)){
@@ -329,6 +330,11 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       }
       const d=before.draft;
       if(!d||d.attempt!==attempt||d.memoryId!==memoryId)throw Error("Draft changed; reload before saving");
+      if(review){
+        const ids=duplicateCandidates(d,before).map(m=>m.id).sort();
+        if(d.checkpoint!==review.checkpoint||ids.length!==review.ids.length||ids.some((v,i)=>v!==review.ids[i]))
+          throw Error("Draft or matches changed. Review them and tap Save again.");
+      }
       if(!d.title.trim()||(!d.answer.trim()&&!d.photos.length))throw Error("Add a name and either an answer or a photo");
       if(d.due&&!validDay(d.due))throw Error("Use a complete reminder date (YYYY-MM-DD), or clear it. Your draft is kept.");
       await options.requireMemoryCapacity?.(countedMemories(before.data.memories));
