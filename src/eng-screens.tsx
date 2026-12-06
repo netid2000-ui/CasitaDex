@@ -314,10 +314,15 @@ export function EngAdd(){
     finally{blocked.current=false;if(alive.current)setWorking(false);}
   }
   async function photo(camera:boolean|"files"){
-    if(!current.current){const fresh=newEngDraft();fresh.checkpoint++;update(fresh);}
+    const starting=current.current;
     await action(async store=>{
-      const bytes=await chooseEngPhoto(camera);if(!bytes){setStatus("Photo selection canceled. Your draft is kept.");return;}
-      const next=await store.addPhoto(current.current!.id,bytes);update(next.draft!);setStatus("Photo saved with your draft.");
+      const bytes=await chooseEngPhoto(camera);
+      if(!alive.current||done.current)return;
+      if(!bytes){setStatus(starting?"Photo selection canceled. Your draft is kept.":"Photo selection canceled.");return;}
+      if(current.current!==starting){setStatus("Draft changed. Choose the photo again.");return;}
+      const draft=starting??newEngDraft();
+      const next=await store.addPhoto(draft.id,bytes,starting?undefined:draft,draft.checkpoint);
+      if(alive.current){update(next.draft!);setStatus("Photo saved with your draft.");}
     });
   }
   async function save(reviewed?:EngDraft){

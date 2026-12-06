@@ -301,12 +301,16 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       if(!s.draft||s.draft.id!==draftId||s.draft.checkpoint!==checkpoint)throw Error("Draft changed; review before discarding");
       s.draft=null;
     })),
-    addPhoto:(draftId:string,bytes:Uint8Array)=>serial(async()=>{
-      const before=await loaded(),d=before.draft;
+    addPhoto:(draftId:string,bytes:Uint8Array,initial?:EngDraft,expectedCheckpoint?:number)=>serial(async()=>{
+      const before=await loaded();
+      if(initial && (before.draft || initial.photos.length || Object.hasOwn(before.attempts,initial.attempt)))
+        throw Error("Draft changed. Reopen it before adding a photo.");
+      const d=initial?validateEngDraft(initial,before.data):before.draft;
       if(!d||d.id!==draftId)throw Error("Save a draft checkpoint before adding a photo");
+      if(expectedCheckpoint!==undefined && d.checkpoint!==expectedCheckpoint)throw Error("Draft changed. Choose the photo again.");
       if(d.photos.length>=5)throw Error("Five photos already added. Remove one before adding another.");
       const entry=await stagePhoto(d.memoryId,bytes);
-      const next=clone(before);next.draft!.photos.push(entry);next.draft!.checkpoint++;
+      const next=clone(before);next.draft={...d,photos:[...d.photos,entry],checkpoint:d.checkpoint+1};
       return commit(before,next,false,[entry.id]);
     }),
     replacePhoto:(draftId:string,photoId:string,bytes:Uint8Array)=>serial(async()=>{
