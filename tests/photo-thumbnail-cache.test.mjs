@@ -1,3 +1,4 @@
+import * as photo from '../src/foundation/photo.ts';
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -9,7 +10,7 @@ function harness(space=100_000_000){
  const path=(...parts)=>parts.map(p=>typeof p==="string"?p:p.uri).join("/");
  class File {constructor(...p){this.uri=path(...p);}get exists(){return records.has(this.uri);}get size(){return records.get(this.uri)?.size??0;}get modificationTime(){return records.get(this.uri)?.time??0;}async copy(to){await new Promise(resolve=>setImmediate(resolve));assert.ok(records.has(this.uri),"Source retained until async copy finishes");records.set(to.uri,{...records.get(this.uri)});}delete(){records.delete(this.uri);}}
  class Directory {constructor(...p){this.uri=path(...p);}get exists(){return true;}create(){}list(){return [...records.keys()].filter(p=>p.startsWith(this.uri+"/")).map(p=>new File(p));}}
- const mocks={"expo-file-system":{Directory,File,Paths:{cache:"cache"}},"react-native":{Image:{getSize:(_uri,ok)=>ok(4000,6000)}},"expo-image-manipulator":{SaveFormat:{JPEG:"jpeg"},manipulateAsync:async(uri,a)=>{generated++;actions.push(a);const name="temporary/"+generated+".jpg";records.set(name,{size:30_000,time:Date.now()});return {uri:name};}},"expo-crypto":{CryptoDigestAlgorithm:{SHA256:"sha256"},digestStringAsync:async(_,uri)=>createHash("sha256").update(uri).digest("hex")},"./storage-space.native":{usableNativeSpace:async()=>space}};
+ const mocks={'./foundation/photo':photo,"expo-file-system":{Directory,File,Paths:{cache:"cache"}},"react-native":{Image:{getSize:(_uri,ok)=>ok(4000,6000)}},"expo-image-manipulator":{SaveFormat:{JPEG:"jpeg"},manipulateAsync:async(uri,a)=>{generated++;actions.push(a);const name="temporary/"+generated+".jpg";records.set(name,{size:30_000,time:Date.now()});return {uri:name};}},"expo-crypto":{CryptoDigestAlgorithm:{SHA256:"sha256"},digestStringAsync:async(_,uri)=>createHash("sha256").update(uri).digest("hex")},"./storage-space.native":{usableNativeSpace:async()=>space}};
  const source=fs.readFileSync(new URL("../src/photo-thumbnail.native.ts",import.meta.url),"utf8");
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  const module={exports:{}};vm.runInNewContext(js,{module,exports:module.exports,require:name=>mocks[name],Map,Promise,Error});

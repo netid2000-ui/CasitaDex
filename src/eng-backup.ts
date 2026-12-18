@@ -1,3 +1,4 @@
+import {decodeRecord} from './foundation/backup.ts';
 import { allEngMedia, legacyEngSnapshot, validateEngSnapshot } from "./eng-store.ts";
 import { verifyMediaBytes } from "./media-integrity.ts";
 import type { EngSnapshot } from "./eng-types.ts";
@@ -54,6 +55,6 @@ export async function decodeEngBackup(raw:Uint8Array,hash:(bytes:Uint8Array)=>Pr
   }
   // A future binary version must never fall through to legacy import.
   if(raw[0]!==123&&raw[0]!==32&&raw[0]!==10&&raw[0]!==13)throw Error("Unsupported full backup format");
-  if(raw.length<=textBackupLimit){const text=readTextBackup(JSON.parse(decoder.decode(raw)));if(text)return text;}
+  if(raw.length<=textBackupLimit){const text=readTextBackup(decodeRecord(raw,raw.length,textBackupLimit));if(text)return text;}
   return {snapshot:legacyEngSnapshot(decoder.decode(raw)),source:"Legacy v1 text; no photos, unfinished draft, categories or deleted states",read:async(_path:string):Promise<Uint8Array>=>{throw Error("Text backup has no photos");}};
 }

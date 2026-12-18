@@ -1,3 +1,4 @@
+import {belongsTo} from './foundation/alerts.ts';
 import { Platform } from "react-native";
 import { setNotificationHandler } from "expo-notifications/build/NotificationsHandler";
 import { setNotificationChannelAsync } from "expo-notifications/build/setNotificationChannelAsync";
@@ -21,7 +22,7 @@ setNotificationHandler({
 const privateBody="Open CasitaDex to view your reminder.";
 function bodyFor(alert:{title:string},showTitles:boolean){return showTitles?alert.title:privateBody;}
 export async function readTitleBearingReminderCount():Promise<number|null>{
- try{return (await getAllScheduledNotificationsAsync()).filter(r=>r.content.data?.casitaDexType===OWNER&&r.content.body!==privateBody).length;}
+ try{return (await getAllScheduledNotificationsAsync()).filter(r=>belongsTo(r.content.data,{casitaDexType:OWNER})&&r.content.body!==privateBody).length;}
  catch{return null;}
 }
 export type ReminderAlertCoverage={eligible:number;armed:number;through:Record<string,number>;available:boolean};
@@ -33,7 +34,7 @@ export async function readReminderAlertCoverage(rows:readonly ReminderForAlert[]
  const eligible=rows.filter(r=>planReminderAlerts([r],Date.now(),1,1).length>0).length;
  try{
   if(!(await getPermissionsAsync()).granted)return {eligible,armed:0,through:{},available:true};
-  const owned=(await getAllScheduledNotificationsAsync()).filter(r=>r.content.data?.casitaDexType===OWNER);
+  const owned=(await getAllScheduledNotificationsAsync()).filter(r=>belongsTo(r.content.data,{casitaDexType:OWNER}));
   const through:Record<string,number>={};
   for(const alert of planReminderAlerts(rows))if(owned.some(r=>matches(r,alert,showTitles)))through[alert.id]=Math.max(through[alert.id]??0,alert.timestamp);
   return {eligible,armed:Object.keys(through).length,through,available:true};
@@ -53,7 +54,7 @@ async function run(rows:readonly ReminderForAlert[],askPermission:boolean,showTi
   }
   const desired=planReminderAlerts(rows);
   const all=await getAllScheduledNotificationsAsync();
-  const owned=all.filter(r=>r.content.data?.casitaDexType===OWNER);
+  const owned=all.filter(r=>belongsTo(r.content.data,{casitaDexType:OWNER}));
   const retained=new Set<string>();
   // Cancel stale title-bearing alerts, obsolete occurrences and duplicates first.
   // This also avoids exceeding the pending cap while replacing existing requests.

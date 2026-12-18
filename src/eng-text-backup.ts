@@ -1,3 +1,4 @@
+import {encodeRecord} from './foundation/backup.ts';
 import type { EngSnapshot } from './eng-types.ts';
 import { validateEngSnapshot } from './eng-store.ts';
 export const textBackupLimit=6_000_000;
@@ -9,7 +10,7 @@ export function createTextBackup(input:EngSnapshot){
  const snapshot=validateEngSnapshot(input),preview=textBackupPreview(snapshot);
  snapshot.data.memories=snapshot.data.memories.filter(m=>m.answer.trim()).map(m=>({...m,mediaIds:[]}));snapshot.data.media.media=[];if(snapshot.draft)snapshot.draft.photos=[];
  const result={kind:'CasitaDex text backup',textVersion:1,omissions:preview,snapshot:validateEngSnapshot(snapshot)};
- const text=JSON.stringify(result,null,2);if(new TextEncoder().encode(text).length>textBackupLimit)throw Error('Text backup exceeds its supported size. Use a full backup.');return text;
+ return encodeRecord(result,textBackupLimit,'Text backup exceeds its supported size. Use a full backup.',true).text;
 }
 export function readTextBackup(input:unknown){
  const x=input as any;if(!x||typeof x!=='object'||x.kind!=='CasitaDex text backup')return null;
