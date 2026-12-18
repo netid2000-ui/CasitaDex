@@ -1,7 +1,7 @@
 {
   "app": "CasitaDex",
-  "base": "593b3d5880a5f8d2ba874155fb309b3611c46abb",
-  "code": "CD-09-ad827a38732f",
+  "base": "ae074fecdb14b4cc79267bcbbd6c3c28443bde50",
+  "code": "CD-10-658483c3092f",
   "parts": [
     {
       "id": "FA-RN-001",
@@ -106,7 +106,7 @@
       ],
       "requires": {
         "FA-RN-001": "0.1.1",
-        "FA-RN-016": "0.9.0"
+        "FA-RN-016": "0.10.0"
       }
     },
     {
@@ -201,14 +201,26 @@
     {
       "id": "FA-RN-016",
       "name": "Parts inspector",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "platform": "Shared",
       "path": "src/foundation/ModuleDetails.tsx",
-      "sha256": "9a570f45c8f7f41d6275c78608a1abdc807c91e9a5b8af34ba81bb95efd2a5d8",
+      "sha256": "d63cb1607bb3efd9c3d22d5946b79b6b19bfbf28013f8a53d60a53adcc731ffe",
       "external": [
         "react",
         "react-native"
       ],
+      "requires": {
+        "FA-RN-021": "0.10.0"
+      }
+    },
+    {
+      "id": "FA-RN-021",
+      "name": "Dependency check",
+      "version": "0.10.0",
+      "platform": "Shared",
+      "path": "src/foundation/dependency.ts",
+      "sha256": "c9552d3adf1e1e05cf7c8aa5782a24be4c3eb02d30ac17f7984f3d8ab60dd248",
+      "external": [],
       "requires": {}
     }
   ]

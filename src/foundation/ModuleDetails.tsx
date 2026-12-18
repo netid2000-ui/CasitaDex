@@ -1,3 +1,4 @@
+import {dependencyStatus} from './dependency';
 import React, {useState} from 'react';
 import {Modal, Pressable, ScrollView, Text, TextInput, View, useColorScheme} from 'react-native';
 import {assembly} from './assembly';
@@ -27,6 +28,7 @@ export function ModuleDetails({ink}:{ink:string}){
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:48}}>
      <Text accessibilityRole="header" style={{color,fontSize:24,fontWeight:'700'}}>{assembly.app} parts</Text>
      <Text selectable style={{color,marginVertical:12}}>{assembly.code} · {assembly.parts.length} source modules</Text>
+     <Text selectable style={{color,marginBottom:10}}>Dependencies · {dependencyStatus(assembly.parts)}</Text>
      {needle.length>0 && <Text accessibilityLiveRegion="polite" style={{color}}>{matches.length===0?'No matching parts':matches.length+' of '+assembly.parts.length}</Text>}
      {matches.map(p=><View key={p.id} style={{paddingVertical:12,borderTopWidth:1,borderColor:color}}>
       <Text style={{color,fontSize:17,fontWeight:'600'}}>{p.name}</Text>
