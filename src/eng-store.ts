@@ -1,3 +1,4 @@
+import {requiredText} from './foundation/contracts.ts';
 import type {BootstrapStep} from "./sqlite-bootstrap.ts";
 import {countedMemories,type ArchiveRecoveryKind} from "./plus-memory-limit.ts";
 import {initialRecoveredIds,retainedRecoveredIds,withinRecoveredAllowance} from "./recovered-memory-allowance.ts";
@@ -329,7 +330,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
       }
       const d=before.draft;
       if(!d||d.attempt!==attempt||d.memoryId!==memoryId)throw Error("Draft changed; reload before saving");
-      if(!d.title.trim()||(!d.answer.trim()&&!d.photos.length))throw Error("Add a name and either an answer or a photo");
+      if(!requiredText(d.title)||(!d.answer.trim()&&!d.photos.length))throw Error("Add a name and either an answer or a photo");
       if(d.due&&!validDay(d.due))throw Error("Use a complete reminder date (YYYY-MM-DD), or clear it. Your draft is kept.");
       await options.requireMemoryCapacity?.(countedMemories(before.data.memories));
       const next=clone(before);
@@ -461,7 +462,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
     renameTaxonomy:(kind:"space"|"category"|"location",labelId:string,name:string,revision:number)=>serial(()=>mutate(s=>{
       if(s.revision!==revision)throw Error("Organization changed; review again");
       const list=kind==="space"?s.data.spaces:kind==="category"?s.data.categories:(s.data.locations??=[]),label=list.find(x=>x.id===labelId);
-      if(!label)throw Error("Label unavailable");if(!name.trim()||name.trim().length>200)throw Error("Use a name up to 200 characters");
+      if(!label)throw Error("Label unavailable");if(!requiredText(name,200))throw Error("Use a name up to 200 characters");
       if(list.some(x=>x.id!==labelId&&(kind!=="location"||("spaceId" in x&&"spaceId" in label&&x.spaceId===label.spaceId))&&locationKey(x.name)===locationKey(name)))throw Error("That name already exists");
       if(kind==="location"){
         const location=label as import("./sb20-contract.ts").LocationLabel;
@@ -486,7 +487,7 @@ export function createEngStore(db:Database,files:EngFiles,migrate:()=>Promise<En
     restoreToken:()=>serial(async()=>{await init();return tokenFor(await rawPrimary());}),
     taxonomy:(kind:"space"|"category"|"location",name:string,revision?:number,spaceId:string|null=null)=>serial(()=>mutate(s=>{
       if(revision!==undefined&&s.revision!==revision)throw Error("Collection changed; keep edits and review before adding a label");
-      if(!name.trim()||name.trim().length>200)throw Error("Use a name up to 200 characters");
+      if(!requiredText(name,200))throw Error("Use a name up to 200 characters");
       const list=kind==="space"?s.data.spaces:kind==="category"?s.data.categories:(s.data.locations??=[]);
       if(kind==="location"&&spaceId!==null&&!s.data.spaces.some(x=>x.id===spaceId))throw Error("Space unavailable; choose a Space again");
       if(list.some(x=>(kind!=="location"||("spaceId" in x&&x.spaceId===spaceId))&&locationKey(x.name)===locationKey(name)))throw Error("That name already exists");

@@ -7,3 +7,6 @@ export function matchField(fields: readonly (readonly string[])[], term:string, 
   return /\d/.test(needle)?word===needle:word.startsWith(needle);
  }));
 }
+export function searchText(text:string,policy:'locale'|'simple'){
+ return policy==='locale'?text.normalize('NFC').toLocaleLowerCase():text.toLowerCase().normalize('NFC');
+}

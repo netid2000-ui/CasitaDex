@@ -4,3 +4,4 @@ export function photoPlan({width,height}:{width:number;height:number},limit:numb
  const longest=Math.max(width,height), edge=Math.min(limit,longest);
  return {resize:longest>limit,dimension:width>=height?{width:edge}:{height:edge}};
 }
+export const photoLimits={thumbnail:384,event:2560} as const;

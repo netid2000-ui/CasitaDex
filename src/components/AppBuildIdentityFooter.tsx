@@ -1,3 +1,4 @@
+import { ModuleDetails } from '../foundation/ModuleDetails';
 import React from 'react';
 import { Text, View } from 'react-native';
 import * as Application from 'expo-application';
@@ -11,6 +12,7 @@ export function AppBuildIdentityFooter({ foregroundColor, fontSize = 14 }: { for
       <Text testID="app-build-identity" accessibilityLabel={identity} style={{ color: foregroundColor, fontSize, textAlign: 'center' }}>
         {identity}
       </Text>
+      <ModuleDetails ink={foregroundColor} />
     </View>
   );
 }

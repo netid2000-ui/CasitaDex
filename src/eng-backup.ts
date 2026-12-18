@@ -1,3 +1,4 @@
+import {frameSize,frameFits} from './foundation/contracts.ts';
 import {decodeRecord} from './foundation/backup.ts';
 import { allEngMedia, legacyEngSnapshot, validateEngSnapshot } from "./eng-store.ts";
 import { verifyMediaBytes } from "./media-integrity.ts";
@@ -11,11 +12,11 @@ export async function encodeEngBackup(input:EngSnapshot,read:(path:string)=>Prom
   const entries=allEngMedia(snapshot);
   const size=10+header.length+entries.reduce((n,e)=>n+4+e.bytes,0);
   if(size>fullBackupLimit)throw Error("Full backup exceeds the current 154 MB limit. Nothing was exported.");
-  const raw=new Uint8Array(size),view=new DataView(raw.buffer);raw.set(magic);view.setUint32(6,header.length);raw.set(header,10);
+  const raw=new Uint8Array(size);raw.set(magic);raw.set(frameSize(header.length),6);raw.set(header,10);
   let at=10+header.length;
   for(const entry of entries){
     const bytes=await read(entry.path);await verifyMediaBytes(entry,bytes,hash);
-    view.setUint32(at,bytes.length);at+=4;raw.set(bytes,at);at+=bytes.length;
+    raw.set(frameSize(bytes.length),at);at+=4;raw.set(bytes,at);at+=bytes.length;
   }
   return raw;
 }
@@ -26,7 +27,7 @@ export async function decodeEngBackup(raw:Uint8Array,hash:(bytes:Uint8Array)=>Pr
     function next(limit:number){
       if(at+4>raw.length)throw Error("Truncated full backup");
       const length=view.getUint32(at);at+=4;
-      if(length>limit||at+length>raw.length)throw Error("Invalid full backup frame");
+      if(!frameFits(length,limit,raw.length-at))throw Error("Invalid full backup frame");
       const value=raw.slice(at,at+length);at+=length;return value;
     }
     const snapshot=validateEngSnapshot(JSON.parse(decoder.decode(next(4_000_000))));
@@ -42,7 +43,7 @@ export async function decodeEngBackup(raw:Uint8Array,hash:(bytes:Uint8Array)=>Pr
     function next(limit:number){
       if(at+4>raw.length)throw Error("Truncated legacy backup");
       const length=view.getUint32(at);at+=4;
-      if(length>limit||at+length>raw.length)throw Error("Invalid legacy backup frame");
+      if(!frameFits(length,limit,raw.length-at))throw Error("Invalid legacy backup frame");
       const value=raw.slice(at,at+length);at+=length;return value;
     }
     const text=decoder.decode(next(2_000_000)),manifest=JSON.parse(decoder.decode(next(2_000_000)));

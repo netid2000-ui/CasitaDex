@@ -1,4 +1,4 @@
-import {matchField} from './foundation/search.ts';
+import {matchField,searchText} from './foundation/search.ts';
 import type { DataV2, MemoryV2 } from './sb20-contract';
 export type FindFilter={lifecycle:MemoryV2['lifecycle'];space:'all'|string|null;categories:string[];uncategorized:boolean;confidence:string;reminder:string;attachment:string};
 export function findLifecycle(value:unknown):MemoryV2['lifecycle']{
@@ -6,7 +6,7 @@ export function findLifecycle(value:unknown):MemoryV2['lifecycle']{
 }
 export const defaultFilter=():FindFilter=>({lifecycle:'active',space:'all',categories:[],uncategorized:false,confidence:'all',reminder:'all',attachment:'all'});
 // Normalize numeric dimensions on both sides without loosening model-number identity.
-const tokens=(s:string)=>s.normalize('NFC').toLocaleLowerCase()
+const tokens=(s:string)=>searchText(s,'locale')
  .replace(/(?<![\p{L}\p{N}])\d+(?:\.\d+)?(?:\s*[x×✕]\s*\d+(?:\.\d+)?)+(?![\p{L}\p{N}])/gu,dimension=>dimension.replace(/\s*[x×✕]\s*/gu,' '))
  .match(/[\p{L}\p{N}]+(?:[-/.][\p{L}\p{N}]+)*/gu)??[];
 export function searchIndex(data:DataV2){
