@@ -1,7 +1,7 @@
 {
   "app": "CasitaDex",
-  "base": "8acf7ae7ece00c5e0889231ffe304bde6b9a6a21",
-  "code": "CD-08-04c830b878ca",
+  "base": "593b3d5880a5f8d2ba874155fb309b3611c46abb",
+  "code": "CD-09-ad827a38732f",
   "parts": [
     {
       "id": "FA-RN-001",
@@ -106,7 +106,7 @@
       ],
       "requires": {
         "FA-RN-001": "0.1.1",
-        "FA-RN-016": "0.8.0"
+        "FA-RN-016": "0.9.0"
       }
     },
     {
@@ -201,10 +201,10 @@
     {
       "id": "FA-RN-016",
       "name": "Parts inspector",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "platform": "Shared",
       "path": "src/foundation/ModuleDetails.tsx",
-      "sha256": "b98936770121271da08e48256deaa34a44d8d7e13e1407f36fb4c5c9defad2c1",
+      "sha256": "9a570f45c8f7f41d6275c78608a1abdc807c91e9a5b8af34ba81bb95efd2a5d8",
       "external": [
         "react",
         "react-native"
