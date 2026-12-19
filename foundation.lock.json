@@ -1,7 +1,7 @@
 {
   "app": "CasitaDex",
-  "base": "ae074fecdb14b4cc79267bcbbd6c3c28443bde50",
-  "code": "CD-10-658483c3092f",
+  "base": "4ec1c4aa4510cd862d1ee13145dc64e106c7df94",
+  "code": "CD-43-8370f5f63c68",
   "parts": [
     {
       "id": "FA-RN-001",
@@ -220,6 +220,16 @@
       "platform": "Shared",
       "path": "src/foundation/dependency.ts",
       "sha256": "c9552d3adf1e1e05cf7c8aa5782a24be4c3eb02d30ac17f7984f3d8ab60dd248",
+      "external": [],
+      "requires": {}
+    },
+    {
+      "id": "FA-TS-042B",
+      "name": "Spreadsheet CSV",
+      "version": "1.0.0",
+      "platform": "Shared",
+      "path": "src/foundation43/tableExport.ts",
+      "sha256": "8779967eb90522c36143669e7e92c18de28f3ae7d8e36fc9a589912eab358f60",
       "external": [],
       "requires": {}
     }

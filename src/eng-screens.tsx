@@ -29,6 +29,8 @@ import { getEngStore, chooseEngPhoto, engPhotoUri, writeEngBackup, lastVerifiedE
 import { newEngDraft, type RecoveryReview } from "./eng-store";
 import { listStandaloneReminders,saveStandaloneReminder,completeStandaloneReminder,deleteStandaloneReminder,requestStandaloneReminderAlerts,type StandaloneReminder } from "./standalone-reminders";
 import type { EngDraft, EngSnapshot } from "./eng-types";
+import { inventoryReport, confirmedInventory } from "./foundation43/report";
+import { saveInventory } from "./foundation43/save";
 import type { MemoryV2 } from "./sb20-contract";
 import { localDay, eventText, sharePreview, type ShareField } from "./eng-domain";
 import { defaultFilter, findMemories, searchIndex, homeMemories, type FindFilter } from "./eng-find";
@@ -508,6 +510,20 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
     {textReview?<View><Copy>PHOTOS EXCLUDED. Includes {textBackupPreview(textReview.snapshot).included} written-answer memories with lifecycle, labels, notes, source, history and reminders. Omits {textBackupPreview(textReview.snapshot).omitted.length} photo-only saved memories and all {textBackupPreview(textReview.snapshot).savedPhotos} saved / {textBackupPreview(textReview.snapshot).draftPhotos} draft photos. Draft text is retained; it may need a new photo before saving. Use a full backup for complete recovery.</Copy>{textBackupPreview(textReview.snapshot).omitted.map(m=><Copy key={m.id}>Excluded: {m.title} ({m.lifecycle})</Copy>)}<Button primary label="Confirm save limited text backup" disabled={e.busy} onPress={()=>void e.run(async store=>{await requirePlusBackup("full-backup");if(await store.restoreToken()!==textReview.token)throw Error("Collection changed. Review the text backup again.");e.setStatus(await writeEngText(createTextBackup(textReview.snapshot),true));setTextReview(null);},"")} /><Button label="Cancel text backup" onPress={()=>setTextReview(null)} /></View>:null}
     <Copy>A text report includes private notes, history and draft text. Use a full backup to restore memories and photos.</Copy>
     <Button disclosure label="Save text report (no photos; not a backup)" disabled={e.busy} onPress={()=>void e.run(async store=>{const b=await store.backup();const text=JSON.stringify({format:"CasitaDex readable text report — not restorable",exportedAt:new Date().toISOString(),memories:b.snapshot.data.memories,spaces:b.snapshot.data.spaces,categories:b.snapshot.data.categories,draft:b.snapshot.draft?{...b.snapshot.draft,photos:b.snapshot.draft.photos.map(p=>({id:p.id,note:"Photo bytes excluded"}))}:null},null,2);e.setStatus(await writeEngText(text));},"")} />
+    <Button disclosure label="Export inventory CSV" disabled={e.busy||!e.snapshot||!!incoming||!!textReview} onPress={()=>{
+      if(!e.snapshot)return;
+      try{
+        const report=inventoryReport(e.snapshot.data.memories);
+        Alert.alert("Export inventory CSV?",report.count+" active memories. Only titles and photo counts are included. Titles may contain private information. Choose a trusted destination. This report cannot restore a backup.",[
+          {text:"Cancel",style:"cancel"},
+          {text:"Continue",onPress:()=>void e.run(async store=>{
+            const current=await store.load();
+            const csv=confirmedInventory(current.data.memories,report.csv);
+            e.setStatus(await saveInventory(csv));
+          },"")},
+        ]);
+      }catch(error){e.setStatus(message(error));}
+    }} />
     <Copy>Before restoring, keep a second verified backup. You’ll review the file before replacing your collection. A full v4 restore also replaces standalone reminders.</Copy>
     <Button disclosure label="Choose backup to review" disabled={e.busy} onPress={()=>void e.run(async store=>{setIncoming(null);setRestoreIntent(false);setConflict(null);const backup=await pickEngBackup();if(!backup){e.setStatus("Backup selection canceled. Current data kept.");return;}try{const review=await store.reviewRestore(backup.snapshot);setIncoming({...backup,review});e.setStatus("Backup checked. Your current data has not been changed.");}catch(error){backup.dispose();throw error;}},"")} />
     {incoming&&!restoreIntent?<BackupReviewReceipt source={incoming.source} memoryCount={incoming.snapshot.data.memories.length} savedPhotoCount={incoming.snapshot.data.media.media.length} draftPhotoCount={incoming.snapshot.draft?.photos.length??0} hasDraft={!!incoming.snapshot.draft} standaloneReminderCount={incoming.reminders?.rows.length??null} busy={e.busy} onDone={()=>{setIncoming(null);setRestoreIntent(false);setConflict(null);e.setStatus("Backup check complete. Current collection and draft kept.");}} onContinue={()=>{setRestoreIntent(true);e.setStatus("Review what will be replaced before confirming restore.");}} />:null}
