@@ -75,6 +75,16 @@ async function run() {
   lowSpace = true;
   await assert.rejects(saveInventory(csv), /space/);
   lowSpace = false;
+  assert.throws(() => table.tableExport([['\0Bad header']]), /row 1, column 1/);
+  for (const title of ['A\0B','\0=1+1','A\0','\0']) {
+    const item = Object.freeze({ ...first, title });
+    assert.throws(() => inventoryReport([first, item]), /row 3, column 1/);
+    await assert.rejects(async () => saveInventory(confirmedInventory([item], csv)), /row 2, column 1/);
+    assert.deepEqual(log, []);
+    assert.equal(item.title, title);
+    assert.equal(inventoryReport([...items, { ...item, demo: true }]).csv, csv);
+  }
+  console.log('PASS invalid CSV field blocked before preparing an inventory file');
   available = false;
   await assert.rejects(saveInventory(csv), /unavailable/);
   assert.deepEqual(log, []);
