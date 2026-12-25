@@ -21,7 +21,7 @@ export async function saveInventory(csv: string): Promise<string> {
       await sharing.shareAsync(file.uri, {
         mimeType: 'text/csv', UTI: 'public.comma-separated-values-text', dialogTitle: 'Save inventory CSV',
       });
-      return 'Share sheet closed. Check your destination for the report.';
+      return 'Sharing closed. Check the destination for your CSV.';
     } finally {
       if (file.exists) file.delete();
     }

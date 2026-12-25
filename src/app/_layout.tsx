@@ -101,7 +101,7 @@ function Shell() {
          <Pressable accessibilityRole="button" accessibilityLabel={path==="/more"?"Back to Home":"CasitaDex logo, go to Home"} onPress={()=>guardedNavigate(()=>router.navigate("/"))} style={{minHeight:48,alignSelf:stackHeader?"flex-start":"center",justifyContent:"center"}}>{path==="/more"
            ? <Text style={{color:colors.ink,fontFamily:editorialFonts.body,fontSize:13}}>‹  Home</Text>
            : <HeaderLogo dark={dark}/>}</Pressable>
-         {isPrimaryTab?<View style={{alignItems:stackHeader?"flex-start":"flex-end",flexShrink:1,maxWidth:"100%"}}><HomeDate/><Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={()=>guardedNavigate(()=>router.navigate("/more"))} style={{minHeight:48,alignSelf:stackHeader?"flex-start":"center",justifyContent:"center"}}><Text maxFontSizeMultiplier={1.6} style={{fontFamily:editorialFonts.body,color:colors.ink,fontSize:13}}>Settings ›</Text></Pressable></View>:null}
+         {isPrimaryTab?<View style={{alignItems:stackHeader?"flex-start":"flex-end",flexShrink:1,maxWidth:"100%"}}><HomeDate/><Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={()=>guardedNavigate(()=>router.navigate("/more"))} style={{minHeight:48,minWidth:48,alignSelf:stackHeader?"flex-start":"center",justifyContent:"center"}}><Text maxFontSizeMultiplier={1.6} style={{fontFamily:editorialFonts.body,color:colors.ink,fontSize:13}}>Settings ›</Text></Pressable></View>:null}
         </View>:null}
         {primaryTitle?<Text accessibilityRole="header" style={{color:colors.ink,fontFamily:editorialFonts.heading,fontSize:fontScale>=2.3?16:compactHeader?20:path==="/photos"?52:48}}>{primaryTitle}</Text>:null}
       </View>:null}

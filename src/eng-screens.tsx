@@ -29,7 +29,7 @@ import { getEngStore, chooseEngPhoto, engPhotoUri, writeEngBackup, lastVerifiedE
 import { newEngDraft, type RecoveryReview } from "./eng-store";
 import { listStandaloneReminders,saveStandaloneReminder,completeStandaloneReminder,deleteStandaloneReminder,requestStandaloneReminderAlerts,type StandaloneReminder } from "./standalone-reminders";
 import type { EngDraft, EngSnapshot } from "./eng-types";
-import { inventoryReport, confirmedInventory } from "./foundation43/report";
+import { inventoryReport, confirmedInventory, inventoryDisclosure } from "./foundation43/report";
 import { saveInventory } from "./foundation43/save";
 import type { MemoryV2 } from "./sb20-contract";
 import { localDay, eventText, sharePreview, type ShareField } from "./eng-domain";
@@ -510,11 +510,12 @@ export function EngMore({initialAction}:{initialAction?:string}={}){
     {textReview?<View><Copy>PHOTOS EXCLUDED. Includes {textBackupPreview(textReview.snapshot).included} written-answer memories with lifecycle, labels, notes, source, history and reminders. Omits {textBackupPreview(textReview.snapshot).omitted.length} photo-only saved memories and all {textBackupPreview(textReview.snapshot).savedPhotos} saved / {textBackupPreview(textReview.snapshot).draftPhotos} draft photos. Draft text is retained; it may need a new photo before saving. Use a full backup for complete recovery.</Copy>{textBackupPreview(textReview.snapshot).omitted.map(m=><Copy key={m.id}>Excluded: {m.title} ({m.lifecycle})</Copy>)}<Button primary label="Confirm save limited text backup" disabled={e.busy} onPress={()=>void e.run(async store=>{await requirePlusBackup("full-backup");if(await store.restoreToken()!==textReview.token)throw Error("Collection changed. Review the text backup again.");e.setStatus(await writeEngText(createTextBackup(textReview.snapshot),true));setTextReview(null);},"")} /><Button label="Cancel text backup" onPress={()=>setTextReview(null)} /></View>:null}
     <Copy>A text report includes private notes, history and draft text. Use a full backup to restore memories and photos.</Copy>
     <Button disclosure label="Save text report (no photos; not a backup)" disabled={e.busy} onPress={()=>void e.run(async store=>{const b=await store.backup();const text=JSON.stringify({format:"CasitaDex readable text report — not restorable",exportedAt:new Date().toISOString(),memories:b.snapshot.data.memories,spaces:b.snapshot.data.spaces,categories:b.snapshot.data.categories,draft:b.snapshot.draft?{...b.snapshot.draft,photos:b.snapshot.draft.photos.map(p=>({id:p.id,note:"Photo bytes excluded"}))}:null},null,2);e.setStatus(await writeEngText(text));},"")} />
-    <Button disclosure label="Export inventory CSV" disabled={e.busy||!e.snapshot||!!incoming||!!textReview} onPress={()=>{
+    <Copy kind="small">Inventory CSV includes active memory titles and photo counts only. It cannot restore your collection.</Copy>
+    <Button compact disclosure label="Export inventory CSV" disabled={e.busy||!e.snapshot||!!incoming||!!textReview} onPress={()=>{
       if(!e.snapshot)return;
       try{
         const report=inventoryReport(e.snapshot.data.memories);
-        Alert.alert("Export inventory CSV?",report.count+" active memories. Only titles and photo counts are included. Titles may contain private information. Choose a trusted destination. This report cannot restore a backup.",[
+        Alert.alert("Export inventory CSV?",inventoryDisclosure(report.count),[
           {text:"Cancel",style:"cancel"},
           {text:"Continue",onPress:()=>void e.run(async store=>{
             const current=await store.load();

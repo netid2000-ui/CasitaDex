@@ -11,6 +11,11 @@ export function inventoryReport(items: readonly Item[]) {
   return { count: rows.length, csv: tableExport([['Memory title', 'Photo count'], ...rows]) };
 }
 
+export function inventoryDisclosure(count: number) {
+  const summary = count === 1 ? '1 active memory' : count + ' active memories';
+  return summary + '. Only titles and photo counts are included. Titles may contain private information. Choose a trusted destination. This report cannot restore a backup.';
+}
+
 export function confirmedInventory(items: readonly Item[], reviewed: string) {
   const current = inventoryReport(items);
   if (current.csv !== reviewed) throw Error('Inventory changed. Review the CSV again.');
